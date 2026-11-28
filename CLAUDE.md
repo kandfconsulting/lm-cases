@@ -1,6 +1,6 @@
 # lm-cases：案件データの置き場（社内専用）
 
-ListeningMindの基本フロー（プロセス1〜3）の案件データを、案件ごとのフォルダに置く。kit（スクリプト）は別リポジトリ kandfconsulting/lm_kit のタグから取る。
+ListeningMindの基本フロー（プロセス1〜3）の案件データを、案件ごとのフォルダに置く。kit（スクリプト）は別リポジトリ kandfconsulting/lm_kit の版のブランチ（release/v<版>）から取る。
 
 ## 1工程＝1会話
 - 会話は工程ごとに分ける。開始の一文は「【案件フォルダ名】プロセスN を開始」（例：【lepeel-mametetsu】プロセス2 を開始）。
