@@ -1,10 +1,9 @@
 ﻿Campaign,Ad Group,Keyword,Criterion Type,Status
-一般_比較検討・購入,脚痩せ_着圧の比較,ライザップ着圧ふくらはぎ,Exact,Enabled
-一般_比較検討・購入,脚痩せ_着圧の比較,ライザップ着圧ふくらはぎ,Phrase,Enabled
 一般_比較検討・購入,脚痩せ_着圧の比較,着圧タイツ脚やせ,Exact,Enabled
 一般_比較検討・購入,脚痩せ_着圧の比較,着圧タイツ脚やせ,Phrase,Enabled
 一般_比較検討・購入,脚痩せ_着圧の比較,脚やせ 着圧タイツ,Exact,Enabled
 一般_比較検討・購入,脚痩せ_着圧の比較,脚やせ 着圧タイツ,Phrase,Enabled
+一般_比較検討・購入,脚痩せ_着圧の比較,脚痩せ 器具 ランキング,Exact,Enabled
 一般_比較検討・購入,脚痩せ_着圧の比較,脚痩せ 器具 ランキング,Phrase,Enabled
 一般_比較検討・購入,脚痩せ_着圧の比較,着圧タイツ 足細くなる,Phrase,Enabled
 一般_比較検討・購入,脚痩せ_着圧の比較,脚痩せエステ おすすめ,Phrase,Enabled
@@ -182,7 +181,6 @@
 一般_課題認知テスト,脚痩せ_悩みの理解,エアロバイク脚痩せ 漕ぎ方,Phrase,Enabled
 一般_課題認知テスト,脚痩せ_悩みの理解,トランポリン 脚痩せ,Phrase,Enabled
 一般_課題認知テスト,脚痩せ_悩みの理解,バレリーナ 脚痩せ,Phrase,Enabled
-一般_課題認知テスト,脚痩せ_悩みの理解,ライザップ 脚痩せ,Phrase,Enabled
 一般_課題認知テスト,脚痩せ_悩みの理解,脚痩せ 学生,Phrase,Enabled
 一般_課題認知テスト,脚痩せ_悩みの理解,パーソナルジム 脚痩せ,Phrase,Enabled
 一般_課題認知テスト,脚痩せ_悩みの理解,マッサージガン 脚痩せ,Phrase,Enabled
@@ -1252,8 +1250,6 @@
 指名,指名_YB-LAB,yb lab,Phrase,Enabled
 指名,指名_YB-LAB,株式会社yb-lab.,Exact,Enabled
 指名,指名_YB-LAB,株式会社yb-lab.,Phrase,Enabled
-指名,指名_YB-LAB,yb lab ブラ,Exact,Enabled
-指名,指名_YB-LAB,yb lab ブラ,Phrase,Enabled
 指名,指名_YB-LAB,株式 会社 yb lab 評判,Exact,Enabled
 指名,指名_YB-LAB,株式 会社 yb lab 評判,Phrase,Enabled
 指名,指名_グラマラスパッツ,グラマラスパッツ,Exact,Enabled
@@ -1316,8 +1312,6 @@
 指名,指名_グラマラスパッツ,グラマラスパッツ ガードル,Phrase,Enabled
 指名,指名_グラマラスパッツ,グラマラスパッツ デイリー スリム,Exact,Enabled
 指名,指名_グラマラスパッツ,グラマラスパッツ デイリー スリム,Phrase,Enabled
-指名,指名_グラマラスパッツ,グラマラスパッツ ブラ,Exact,Enabled
-指名,指名_グラマラスパッツ,グラマラスパッツ ブラ,Phrase,Enabled
 指名,指名_グラマラスパッツ,グラマラスパッツ メディカル,Exact,Enabled
 指名,指名_グラマラスパッツ,グラマラスパッツ メディカル,Phrase,Enabled
 指名,指名_グラマラスパッツ,グラマラスパッツ 偽物 パッケージ,Exact,Enabled
@@ -1587,15 +1581,12 @@
 一般_比較検討・購入,着圧レギンス_比較,加圧インナー,Phrase,Enabled
 一般_比較検討・購入,着圧レギンス_比較,着圧 レギンス ランキング,Phrase,Enabled
 一般_比較検討・購入,着圧レギンス_比較,着圧 レギンス比較,Phrase,Enabled
-一般_比較検討・購入,着圧レギンス_比較,ライザップ 着圧,Phrase,Enabled
 一般_比較検討・購入,着圧レギンス_比較,レディース加圧インナー,Phrase,Enabled
 一般_比較検討・購入,着圧レギンス_比較,加圧インナーレディース,Phrase,Enabled
 一般_比較検討・購入,着圧レギンス_比較,rizap 着圧 レギンス,Phrase,Enabled
 一般_比較検討・購入,着圧レギンス_比較,ベルシリーズ 着圧 レギンス,Phrase,Enabled
 一般_比較検討・購入,着圧レギンス_比較,着圧レギンス 人気ランキング,Phrase,Enabled
-一般_比較検討・購入,着圧レギンス_比較,ライザップ 着圧タイツ,Phrase,Enabled
 一般_比較検討・購入,着圧レギンス_比較,着圧レギンススポーツ,Phrase,Enabled
-一般_比較検討・購入,着圧レギンス_比較,着圧レギンス ライザップ,Phrase,Enabled
 一般_比較検討・購入,着圧レギンス_比較,最強 着圧タイツ,Phrase,Enabled
 一般_比較検討・購入,着圧レギンス_比較,着圧タイツ 最強,Phrase,Enabled
 一般_比較検討・購入,着圧レギンス_比較,着圧キャミソール ランキング,Phrase,Enabled
@@ -1616,7 +1607,6 @@
 一般_比較検討・購入,着圧レギンス_比較,ベルシアー 着圧 レギンス,Phrase,Enabled
 一般_比較検討・購入,着圧レギンス_比較,加圧インナー おすすめ,Phrase,Enabled
 一般_比較検討・購入,着圧レギンス_比較,レディース着圧タイツ,Phrase,Enabled
-一般_比較検討・購入,着圧レギンス_比較,着圧タイツ ライザップ,Phrase,Enabled
 一般_比較検討・購入,着圧レギンス_比較,スポーツ用 着圧レギンス,Phrase,Enabled
 一般_比較検討・購入,着圧レギンス_比較,ドクターショール 着圧レギンス,Phrase,Enabled
 一般_比較検討・購入,着圧レギンス_比較,着圧 タイツ ランキング,Phrase,Enabled
@@ -1643,7 +1633,6 @@
 一般_比較検討・購入,着圧レギンス_効果・口コミ,着圧 レギンス 口コミ,Phrase,Enabled
 一般_比較検討・購入,着圧レギンス_効果・口コミ,加圧インナー 効果,Phrase,Enabled
 一般_比較検討・購入,着圧レギンス_効果・口コミ,ベルシリーズ着圧レギンス口コミ,Phrase,Enabled
-一般_比較検討・購入,着圧レギンス_効果・口コミ,着圧レギンス ライザップ 効果,Phrase,Enabled
 一般_比較検討・購入,着圧レギンス_効果・口コミ,着圧タイツかゆい,Phrase,Enabled
 一般_比較検討・購入,量販店の着圧レギンス,しまむら 着圧レギンス,Exact,Enabled
 一般_比較検討・購入,量販店の着圧レギンス,しまむら 着圧レギンス,Phrase,Enabled
