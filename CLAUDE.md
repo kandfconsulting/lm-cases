@@ -17,6 +17,7 @@ ListeningMindの基本フロー（共通のプロセス1〜4と、その先の�
 | プロセス4 | lm-opportunity-map（工程06） | p2・p3の出力 | p4/conf/・p4/施策機会DB_*.xlsx |
 | 検索広告・前段 | lm-sem-planner（前段） | 必須：p4の施策機会DB・p1の基本DB・p3の照合。あると使う：他の施策の出力（LP施策など） | ch/sem/SEM前段_*.xlsx・ch/sem/conf/（仕様は lm_kit/docs/07_sem_前段_仕様.md） |
 | 検索広告・後段（新規アカウント） | lm-sem-planner（後段） | 必須：ch/sem/SEM前段_*.xlsx | ch/sem/SEM後段_*.xlsx・ch/sem/upload/（仕様は lm_kit/docs/07_sem_後段_仕様.md） |
+| 検索広告・説明資料 | lm-sem-planner（説明資料） | 必須：p1〜p4 と ch/sem の前段・後段の出力 | ch/sem/explain/（説明サマリー.md・図）と、共有できるドキュメント（10ページ以内） |
 
 ## フォルダ
 ```
