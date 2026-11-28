@@ -13,6 +13,8 @@ ListeningMindの基本フロー（プロセス1〜3）の案件データを、�
 | プロセス1 | lm-search-kw-database | LP、conf/ | p1/conf/・p1/st/・p1/基本データベース_*.xlsx |
 | プロセス2 | lm-persona-cep → lm-common-brief | p1の基本DB | p2/ペルソナCEP_*.xlsx・p2/共通ブリーフ_*.xlsx |
 | プロセス3 | lm-business-db（または lm-product-db）→ lm-usp-match | p1・p2の出力 | p3/事業者側DB_*.xlsx・p3/照合_*.xlsx |
+| プロセス4 | lm-opportunity-map（工程06） | p2・p3の出力 | p4/conf/・p4/施策機会DB_*.xlsx |
+| プロセス5・6 | 施策別（07）：検索広告は前段＝プロセス5、後段＝プロセス6 | p4の出力・p1の基本DB・p3の照合 | p5/sem/（仕様は lm_kit/docs/07_sem_前段_仕様.md） |
 
 ## フォルダ
 ```
