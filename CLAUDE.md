@@ -28,7 +28,9 @@ cases/<案件>/
   p2/            ペルソナCEP・共通ブリーフ
   p3/            事業者側DB・照合
   p4/            施策機会DB
-  strategy/      戦略判断（人が決める。判断シート・strategies_*.tsv・decisions.md・REPORT 03）
+  strategy/      戦略判断（人が決める。判断シート・strategies_*.tsv・strategy_channel_*.tsv・decisions.md・REPORT 03）
+    base/        ②抜き出し（p1〜p4から自動で作る。手で直さない）
+    add/         ③追加データ（types.tsv＝種類の台帳、<種類>_YYYYMMDD.tsv。追記だけ。消すときは 状態＝取消 の行を足す）
   ch/<施策>/     施策ごとの工程（例：ch/sem/＝検索広告）
 templates/進捗.md  新しい案件の進捗の雛形
 ```
@@ -36,6 +38,12 @@ templates/進捗.md  新しい案件の進捗の雛形
 - 出力は日付つきのファイル名で足していく。古い版は消さない（git の履歴でも追えるが、ファイル名で並べる）。
 - ブランチは使わず main にpushする（1案件を同時に2つの会話で触らない）。
 - 旧名：2026-11-29 より前の案件は、検索広告を p5/sem/（プロセス5・6）に置いている。フォルダは移さず、そのまま使う（進捗.md に書いてある）。
+
+## 追加データ（strategy/add/）
+- SNS・自社のオファー・価格・外部データ・言い方・ルールの上書きなど、あとから足すデータは既存のファイルを書き換えず、strategy/add/ に種類ごとの新しいファイルで足す。ルールは lm_kit/docs/戦略判断_仕様.md（2026.11.29g 以降）。
+- 検査：`python3 -I lm_kit/lmkit/strategy/add.py check cases/<案件>`。判断シート・TSVを作るときは①〜③を重ねて読む。
+- 07以降は、strategy_channel_*.tsv の自施策の行（判断を通して届く）と、台帳の「使う施策」に自施策がある追加データ（素材として直接届く。`add.py merge … --channel <施策>`）を読む。施策の工程は add に書き込まない。
+- 事業者の事実（オファー・価格・保証）は add にまとめる。施策の設定（例：ch/sem/conf/business.tsv）と重なれば add を優先し、警告を出す。
 
 ## 扱い
 - 非公開。クライアントのデータを含むので、lm_kit（パートナーと共有）には入れない。
