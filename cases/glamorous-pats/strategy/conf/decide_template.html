@@ -91,8 +91,8 @@ pre{background:var(--tint);border-radius:10px;padding:14px;font-size:13px;overfl
 </head>
 <body>
 <section class="band"><div class="wrap">
-<h1 id="ttl">重点4テーマを3つの戦略に束ねる案。区分と束ね方を決めてください</h1>
-<p class="lead">着圧レギンス（グラマラスパッツ）。工程06の施策機会31件をもとに、ルールで出した推奨案を初期値にしています。区分・戦略・順番を変えると、図と数字と strategy.tsv がその場で変わります。</p>
+<h1 id="ttl">重点4テーマを3つの戦略に束ね、各戦略に比較（O3）を持たせると決めました</h1>
+<p class="lead">着圧レギンス（グラマラスパッツ）。工程06の施策機会31件をもとに、2026-11-29 に区分・束ね方・順番は推奨案のまま決め、hPaは戦略1と2で言い方を分けて使い、比較（O3）は各戦略に持たせました。ここで区分などを変えて試すこともできますが、正本はリポジトリの strategies_*.tsv です。</p>
 <div class="figs" id="figs"></div>
 <div class="top">
  <div class="fig" id="map" aria-label="テーマの規模と伸びの図"><svg id="svg" role="img"></svg></div>
@@ -129,8 +129,15 @@ pre{background:var(--tint);border-radius:10px;padding:14px;font-size:13px;overfl
 </div></section>
 
 <section class="band" style="background:var(--tint)"><div class="wrap">
-<h2>判断の結果（strategy.tsv）</h2>
-<p class="lead">この内容を案件の p4/conf/strategy.tsv として保存すると、施策ごとの工程（検索広告など）とREPORT 03が読みます。</p>
+<h2>判断4：戦略×施策の割当（strategy_channel.tsv）</h2>
+<p class="lead">決めた戦略ごとに、施策機会と施策の役割を割り当てました。役割は工程06の初期適性から（◎＝主、○＝補助、△＝候補で07が読む）。比較（O3）は規模が小さくても各戦略に入れています。施策ごとの工程（検索広告など）は自施策の行を読みます。</p>
+<div class="scroll"><table class="stack" id="asg"></table></div>
+<div class="fnd" id="asgnote"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>判断の結果（strategies.tsv）</h2>
+<p class="lead">正本は案件の strategy/strategies_*.tsv（最新の日付）と strategy/strategy_channel_*.tsv です。ここで変えて試した内容は、下のTSVをコピーして渡してください。</p>
 <div class="row"><button id="copy">TSVをコピー</button><button class="ghost" id="reset">推奨案に戻す</button><span class="small" id="msg" role="status"></span></div>
 <pre id="tsv"></pre>
 <p class="small" id="src"></p>
@@ -144,7 +151,7 @@ const CLASSES = ['重点','維持','商品課題','保留','見送り'];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt = n => n == null ? '－' : Number(n).toLocaleString('ja-JP');
 const pct = (x,d=1) => x == null ? '未計測' : (x*100).toFixed(d) + '%';
-const KEY = 'gp-strategy-v1';
+const KEY = 'gp-strategy-v2';
 const rec = () => ({
   cls: Object.fromEntries(D.themes.map(t => [t.id, t.cls])),
   st: Object.fromEntries(D.themes.map(t => [t.id, (D.strategies.find(s => s.themes.includes(t.id)) || {}).no || ''])),
@@ -294,9 +301,9 @@ function axes(){
     const blank = live.map(s => tsOf(s.no).filter(t => (t.weapons||[]).some(x => x.w==='誰も示していない情報')).length);
     live.forEach((s,i) => { if (!blank[i] && !tsOf(s.no).some(t => (t.diff||[]).length)) F.push(`<b>武器なし</b>　戦略${s.no}のテーマには差別化の候補も共通の空白もありません。`); });
   } else {
-    note = '行＝工程06の変化の型。セル＝主な施策機会（テーマ規模の10%以上）の月間検索数。施策機会どうしでKWが重なるため、足し合わせない。';
+    note = '行＝工程06の変化の型。セル＝主な施策機会（テーマ規模の10%以上と、判断4で割り当てたもの）の月間検索数。施策機会どうしでKWが重なるため、足し合わせない。';
     STAGES.forEach(([k,l]) => {
-      const cells = live.map(s => tsOf(s.no).flatMap(t => t.opps.filter(o => o.type===k && o.size >= t.size*0.1)));
+      const cells = live.map(s => tsOf(s.no).flatMap(t => t.opps.filter(o => o.type===k && (o.size >= t.size*0.1 || inA(o)))));
       const offs = off.flatMap(t => t.opps.filter(o => o.type===k && o.size >= t.size*0.1).map(o => ({...o, t})));
       const n = cells.filter(c => c.length).length;
       rows += `<tr><th>${k} ${esc(l)}</th>${cells.map(c => `<td class="cell ${c.length ? 'hit' : (k!=='O5' ? '' : '')}">${c.map(o => `<div>${esc(o.id)} <span class="small">${fmt(o.size)}</span></div>`).join('') || '<span class="small">－</span>'}</td>`).join('')}<td class="cell">${offs.map(o => `<div class="small">${esc(o.id)} ${fmt(o.size)}</div>`).join('') || '<span class="small">－</span>'}</td></tr>`;
@@ -311,7 +318,21 @@ function axes(){
 }
 document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => { AX = b.dataset.ax; try { localStorage.setItem(KEY+'-ax', AX); } catch(e) {} axes(); }));
 
-function all(){ figs(); draw(); table(); strats(); axes(); tsv(); save(); }
+const inA = o => (D.assign||[]).some(a => a.opp === o.id);
+function asg(){
+  const A = (D.assign||[]).filter(a => S.cls[a.theme]==='重点' && S.st[a.theme]===a.no);
+  const head = `<thead><tr><th>戦略</th><th>施策機会</th><th>変化の型</th><th>月間検索数</th>${CH.map(([k,l]) => `<th>${l}</th>`).join('')}<th>遷移先</th><th>入れた理由</th></tr></thead>`;
+  const lab = v => v.startsWith('◎') ? '◎主' : v.startsWith('○') ? '○補助' : v.startsWith('△') ? '△候補' : '－';
+  const body = A.map(a => `<tr><td data-l="戦略">戦略${a.no}</td><td data-l="施策機会">${esc(a.opp)}<div class="small">${esc((D.themes.find(t => t.id===a.theme)||{}).name)}</div></td><td data-l="変化の型">${esc(a.type)}</td><td data-l="月間検索数">${fmt(a.size)}</td>${CH.map(([k,l]) => `<td data-l="${l}">${lab(a.ch[k]||'－')}</td>`).join('')}<td data-l="遷移先">${esc(a.dest)}</td><td data-l="入れた理由" class="small">${esc(a.why)}</td></tr>`).join('');
+  document.getElementById('asg').innerHTML = head + '<tbody>' + body + '</tbody>';
+  const N = [];
+  Object.entries(D.hpa_say||{}).forEach(([no,v]) => N.push(`<b>hPaの言い方（戦略${no}）</b>　${esc(v)}`));
+  N.push('<b>購入の後押し（O4）</b>　重点テーマで O4 があるのは S01 だけ。戦略2・3の人が購入に進む受け皿は、戦略1の今のLP（S01-O4）です。S01-O4 は価格が未確認のため「未確定」のままです。');
+  N.push('<b>O3の規模</b>　C01-O3・C02-O3・C03-O3 は月間195〜946と小さく、検索広告では小さい広告グループになります。');
+  if ((D.assign||[]).length !== A.length) N.push('<b>試している内容</b>　区分・束ね方を変えたため、割当は決めた内容のうち今も重点の行だけを出しています。割当の作り直しは assign.py で行います。');
+  document.getElementById('asgnote').innerHTML = N.map(x => `<div>${x}</div>`).join('');
+}
+function all(){ figs(); draw(); table(); strats(); axes(); asg(); tsv(); save(); }
 document.addEventListener('change', e => {
   const el = e.target;
   if (el.classList.contains('scls')) { S.cls[el.dataset.t] = el.value; if (el.value==='重点' && !S.st[el.dataset.t]) S.st[el.dataset.t] = D.strategies[0].no; }
