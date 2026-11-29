@@ -18,7 +18,6 @@ ListeningMindの基本フロー（共通のプロセス1〜4と、その先の�
 | 戦略判断 | （スキル化前）lm_kit の lmkit/strategy（2026.11.29h 以降）：extract.py → assign.py → sheet.py。案件の文言は strategy/conf/（page_text・theme_text・weapons.tsv） | 必須：p2・p3・p4の出力。あると使う：指名・競合（p1）、外部データ | strategy/戦略判断シート_*.html・strategy/strategies_*.tsv（正本、最新の日付）・strategy/decisions.md（判断ログ）・strategy/REPORT03_*.pptx |
 | 検索広告・前段 | lm-sem-planner（前段） | 必須：p4の施策機会DB・p1の基本DB・p3の照合。あると使う：他の施策の出力（LP施策など） | ch/sem/SEM前段_*.xlsx・ch/sem/conf/（仕様は lm_kit/docs/07_sem_前段_仕様.md） |
 | 検索広告・後段（新規アカウント） | lm-sem-planner（後段） | 必須：ch/sem/SEM前段_*.xlsx | ch/sem/SEM後段_*.xlsx・ch/sem/upload/（仕様は lm_kit/docs/07_sem_後段_仕様.md） |
-| 検索広告・説明資料 | lm-sem-planner（説明資料） | 必須：p1〜p4 と ch/sem の前段・後段の出力 | ch/sem/explain/（説明サマリー.md・図）と、共有できるドキュメント（10ページ以内） |
 
 ## フォルダ
 ```
