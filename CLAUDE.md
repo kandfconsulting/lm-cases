@@ -19,7 +19,7 @@ ListeningMindの基本フロー（共通のプロセス1〜4と、その先の�
 | 戦略判断 | （スキル化前）lm_kit の lmkit/strategy（2026.11.29h 以降）：extract.py → assign.py → sheet.py。案件の文言は strategy/conf/（page_text・theme_text・weapons.tsv） | 必須：p2・p3・p4の出力。あると使う：指名・競合（p1）、外部データ | strategy/戦略判断シート_*.html・strategy/strategies_*.tsv（正本、最新の日付）・strategy/decisions.md（判断ログ）・strategy/REPORT03_*.pptx |
 | 検索広告・前段 | lm-sem-planner（前段） | 必須：p4の施策機会DB・p1の基本DB・p3の照合。あると使う：他の施策の出力（LP施策など） | ch/sem/SEM前段_*.xlsx・ch/sem/conf/（仕様は lm_kit/docs/07_sem_前段_仕様.md） |
 | LINE・前段 | lm-line-planner（前段、スキル化前。lm_kit の channel/line/line_pre.py、2026.11.30 以降） | 必須：p4の施策機会DB・p3の照合・p2の共通ブリーフとペルソナCEP。あると使う：p3の事業者側DB（LP一覧）・strategy_channel | ch/line/LINE前段_*.xlsx・.json・遷移図_*.html（アーティファクト）・ch/line/conf/（line_rules・line_text・lp_pages、選択_*.tsv）（仕様は lm_kit/docs/07_line_前段_仕様.md） |
-| LINE・後段 | （未作成） | 必須：ch/line/conf/選択_*.tsv と LINE前段の .json | ch/line/LINE後段_*.xlsx（KUZENの設計シート） |
+| LINE・後段 | lm-line-planner（後段、スキル化前。lm_kit の channel/line/line_post.py、2026.11.30h 以降） | 必須：ch/line/conf/選択_*.tsv と LINE前段の .json。あると使う：p3の事業者側DB（自社LPのパーツ。`--bdb`） | ch/line/LINE後段_*.xlsx（KUZENの設計シート）・ch/line/conf/line_post_*.tsv（Claudeが書く本文・診断・差し込み・遷移先）（仕様は lm_kit/docs/07_line_後段_仕様.md。シートの見本は references/LINE_KUZEN設計シート_見本_ラディール.xlsx） |
 | 検索広告・後段（新規アカウント） | lm-sem-planner（後段） | 必須：ch/sem/SEM前段_*.xlsx | ch/sem/SEM後段_*.xlsx・ch/sem/upload/（仕様は lm_kit/docs/07_sem_後段_仕様.md） |
 
 ## フォルダ
@@ -36,6 +36,7 @@ cases/<案件>/
     add/         ③追加データ（types.tsv＝種類の台帳、<種類>_YYYYMMDD.tsv。追記だけ。消すときは 状態＝取消 の行を足す）
   ch/<施策>/     施策ごとの工程（例：ch/sem/＝検索広告）
 templates/進捗.md  新しい案件の進捗の雛形
+references/        参考事例（見本。案件の作業では読むだけ）
 ```
 - 案件フォルダ名は英小文字とハイフン（例：lepeel-mametetsu）。ファイル名は日本語のままでよい。
 - 出力は日付つきのファイル名で足していく。古い版は消さない（git の履歴でも追えるが、ファイル名で並べる）。
