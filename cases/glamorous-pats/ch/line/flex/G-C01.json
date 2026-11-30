@@ -1,0 +1,66 @@
+{
+  "type": "flex",
+  "altText": "脚のラインを整えたい方へ",
+  "contents": {
+    "type": "bubble",
+    "header": {
+      "type": "box",
+      "layout": "vertical",
+      "contents": [
+        {
+          "type": "text",
+          "text": "脚のラインを整えたい方へ",
+          "weight": "bold",
+          "size": "md",
+          "wrap": true
+        }
+      ]
+    },
+    "body": {
+      "type": "box",
+      "layout": "vertical",
+      "contents": [
+        {
+          "type": "text",
+          "text": "脚のケアは、運動・ストレッチ・マッサージ・履くものの「組み合わせ」で考えるのがおすすめです✨",
+          "wrap": true,
+          "size": "sm",
+          "color": "#333333",
+          "margin": "md"
+        },
+        {
+          "type": "text",
+          "text": "・運動・ストレッチ：脚そのものに働きかける土台",
+          "wrap": true,
+          "size": "sm",
+          "color": "#333333",
+          "margin": "md"
+        },
+        {
+          "type": "text",
+          "text": "・マッサージ：重だるい日のケア",
+          "wrap": true,
+          "size": "sm",
+          "color": "#333333",
+          "margin": "md"
+        },
+        {
+          "type": "text",
+          "text": "・着圧レギンス：履いている間のラインを整える役割",
+          "wrap": true,
+          "size": "sm",
+          "color": "#333333",
+          "margin": "md"
+        },
+        {
+          "type": "text",
+          "text": "※着圧レギンスによる補整は着用中のものです。",
+          "wrap": true,
+          "size": "xs",
+          "color": "#888888",
+          "margin": "md"
+        }
+      ]
+    }
+  }
+}

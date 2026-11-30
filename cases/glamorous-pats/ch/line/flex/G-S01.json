@@ -1,0 +1,66 @@
+{
+  "type": "flex",
+  "altText": "着圧レギンスを選ぶときの3つの基準",
+  "contents": {
+    "type": "bubble",
+    "header": {
+      "type": "box",
+      "layout": "vertical",
+      "contents": [
+        {
+          "type": "text",
+          "text": "着圧レギンスを選ぶときの3つの基準",
+          "weight": "bold",
+          "size": "md",
+          "wrap": true
+        }
+      ]
+    },
+    "body": {
+      "type": "box",
+      "layout": "vertical",
+      "contents": [
+        {
+          "type": "text",
+          "text": "まずはこの3つをチェック💡",
+          "wrap": true,
+          "size": "sm",
+          "color": "#333333",
+          "margin": "md"
+        },
+        {
+          "type": "text",
+          "text": "① 着圧の強さの表示があるか",
+          "wrap": true,
+          "size": "sm",
+          "color": "#333333",
+          "margin": "md"
+        },
+        {
+          "type": "text",
+          "text": "② 足首から上へ弱くなる、段階的な圧か",
+          "wrap": true,
+          "size": "sm",
+          "color": "#333333",
+          "margin": "md"
+        },
+        {
+          "type": "text",
+          "text": "③ サイズが合うか（きつすぎるものは避ける）",
+          "wrap": true,
+          "size": "sm",
+          "color": "#333333",
+          "margin": "md"
+        },
+        {
+          "type": "text",
+          "text": "寝るときに使いたい場合は、就寝用と表示されたものを選んでください。",
+          "wrap": true,
+          "size": "sm",
+          "color": "#333333",
+          "margin": "md"
+        }
+      ]
+    }
+  }
+}

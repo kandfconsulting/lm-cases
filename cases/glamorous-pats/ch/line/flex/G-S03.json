@@ -1,0 +1,66 @@
+{
+  "type": "flex",
+  "altText": "寝るときに着圧を使う前に",
+  "contents": {
+    "type": "bubble",
+    "header": {
+      "type": "box",
+      "layout": "vertical",
+      "contents": [
+        {
+          "type": "text",
+          "text": "寝るときに着圧を使う前に",
+          "weight": "bold",
+          "size": "md",
+          "wrap": true
+        }
+      ]
+    },
+    "body": {
+      "type": "box",
+      "layout": "vertical",
+      "contents": [
+        {
+          "type": "text",
+          "text": "・寝るときは、就寝用と表示されたものを選ぶ",
+          "wrap": true,
+          "size": "sm",
+          "color": "#333333",
+          "margin": "md"
+        },
+        {
+          "type": "text",
+          "text": "・日中用を履いたまま寝ない",
+          "wrap": true,
+          "size": "sm",
+          "color": "#333333",
+          "margin": "md"
+        },
+        {
+          "type": "text",
+          "text": "・痛み・しびれが出たら、すぐに脱ぐ",
+          "wrap": true,
+          "size": "sm",
+          "color": "#333333",
+          "margin": "md"
+        },
+        {
+          "type": "text",
+          "text": "日中は日中用で見た目のラインを整え、夜は締めつけずに休む、という分け方もあります。",
+          "wrap": true,
+          "size": "sm",
+          "color": "#333333",
+          "margin": "md"
+        },
+        {
+          "type": "text",
+          "text": "※グラマラスパッツは就寝時の使用を表示していません。",
+          "wrap": true,
+          "size": "xs",
+          "color": "#888888",
+          "margin": "md"
+        }
+      ]
+    }
+  }
+}

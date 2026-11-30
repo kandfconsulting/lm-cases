@@ -1,0 +1,50 @@
+{
+  "type": "flex",
+  "altText": "足のむくみが気になる方へ",
+  "contents": {
+    "type": "bubble",
+    "header": {
+      "type": "box",
+      "layout": "vertical",
+      "contents": [
+        {
+          "type": "text",
+          "text": "足のむくみが気になる方へ",
+          "weight": "bold",
+          "size": "md",
+          "wrap": true
+        }
+      ]
+    },
+    "body": {
+      "type": "box",
+      "layout": "vertical",
+      "contents": [
+        {
+          "type": "text",
+          "text": "むくみやすいのは、長時間の立ち仕事や座りっぱなし、移動のあとです。",
+          "wrap": true,
+          "size": "sm",
+          "color": "#333333",
+          "margin": "md"
+        },
+        {
+          "type": "text",
+          "text": "着圧アイテムを使うときは、サイズが合うものを選び、痛み・しびれが出たらすぐ脱いでください。",
+          "wrap": true,
+          "size": "sm",
+          "color": "#333333",
+          "margin": "md"
+        },
+        {
+          "type": "text",
+          "text": "症状が続く・痛みがある場合は、着圧で様子を見ずに医師にご相談ください。",
+          "wrap": true,
+          "size": "sm",
+          "color": "#333333",
+          "margin": "md"
+        }
+      ]
+    }
+  }
+}

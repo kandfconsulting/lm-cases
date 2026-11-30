@@ -1,0 +1,58 @@
+{
+  "type": "flex",
+  "altText": "ダイエット中に着圧を使う考え方",
+  "contents": {
+    "type": "bubble",
+    "header": {
+      "type": "box",
+      "layout": "vertical",
+      "contents": [
+        {
+          "type": "text",
+          "text": "ダイエット中に着圧を使う考え方",
+          "weight": "bold",
+          "size": "md",
+          "wrap": true
+        }
+      ]
+    },
+    "body": {
+      "type": "box",
+      "layout": "vertical",
+      "contents": [
+        {
+          "type": "text",
+          "text": "・着圧で整うのは、履いている間の見た目のライン",
+          "wrap": true,
+          "size": "sm",
+          "color": "#333333",
+          "margin": "md"
+        },
+        {
+          "type": "text",
+          "text": "・脂肪を減らすのは、運動と食事",
+          "wrap": true,
+          "size": "sm",
+          "color": "#333333",
+          "margin": "md"
+        },
+        {
+          "type": "text",
+          "text": "・広告の「-○cm」などの表示は、どんな条件で測ったかを確かめてから読む",
+          "wrap": true,
+          "size": "sm",
+          "color": "#333333",
+          "margin": "md"
+        },
+        {
+          "type": "text",
+          "text": "役割を分けて、無理なく続けられる組み合わせを見つけてくださいね✨",
+          "wrap": true,
+          "size": "sm",
+          "color": "#333333",
+          "margin": "md"
+        }
+      ]
+    }
+  }
+}

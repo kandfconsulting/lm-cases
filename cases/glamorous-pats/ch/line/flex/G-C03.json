@@ -1,0 +1,50 @@
+{
+  "type": "flex",
+  "altText": "下半身全体を整えたい方へ",
+  "contents": {
+    "type": "bubble",
+    "header": {
+      "type": "box",
+      "layout": "vertical",
+      "contents": [
+        {
+          "type": "text",
+          "text": "下半身全体を整えたい方へ",
+          "weight": "bold",
+          "size": "md",
+          "wrap": true
+        }
+      ]
+    },
+    "body": {
+      "type": "box",
+      "layout": "vertical",
+      "contents": [
+        {
+          "type": "text",
+          "text": "下半身は、お尻だけでなく太もも・ふくらはぎもあわせて考えると、ぐっと続けやすくなります。",
+          "wrap": true,
+          "size": "sm",
+          "color": "#333333",
+          "margin": "md"
+        },
+        {
+          "type": "text",
+          "text": "体づくりは運動・ストレッチで、見た目のラインは履くもので整える——そんな分け方もおすすめです✨",
+          "wrap": true,
+          "size": "sm",
+          "color": "#333333",
+          "margin": "md"
+        },
+        {
+          "type": "text",
+          "text": "※履くもので整うのは着用中のラインです。",
+          "wrap": true,
+          "size": "xs",
+          "color": "#888888",
+          "margin": "md"
+        }
+      ]
+    }
+  }
+}
