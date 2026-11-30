@@ -20,6 +20,7 @@ ListeningMindの基本フロー（共通のプロセス1〜4と、その先の�
 | 検索広告・前段 | lm-sem-planner（前段） | 必須：p4の施策機会DB・p1の基本DB・p3の照合。あると使う：他の施策の出力（LP施策など） | ch/sem/SEM前段_*.xlsx・ch/sem/conf/（仕様は lm_kit/docs/07_sem_前段_仕様.md） |
 | LINE・前段 | lm-line-planner（前段。lm_kit の channel/line/line_pre.py、2026.11.30k 以降。手順は channel/line/docs/前段.md） | 必須：p4の施策機会DB・p3の照合・p2の共通ブリーフとペルソナCEP。あると使う：p3の事業者側DB（LP一覧）・strategy_channel | ch/line/LINE前段_*.xlsx・.json・遷移図_*.html（アーティファクト）・ch/line/conf/（line_rules・line_text・lp_pages、選択_*.tsv）（仕様は lm_kit/docs/07_line_前段_仕様.md） |
 | LINE・後段 | lm-line-planner（後段。lm_kit の channel/line/line_post.py、2026.11.30l 以降。手順は channel/line/docs/後段.md） | 必須：ch/line/conf/選択_*.tsv と LINE前段の .json（同じ前段から。後段はこの2つと ch/line/conf/ だけを読む） | ch/line/LINE後段_*.xlsx（KUZENの設計シート）・ch/line/conf/line_post_*.tsv（Claudeが書く本文・診断・差し込み・遷移先）（仕様は lm_kit/docs/07_line_後段_仕様.md。シートの見本は references/LINE_KUZEN設計シート_見本_ラディール.xlsx） |
+| LINE・遷移マップ | lm-line-planner（遷移マップ。lm_kit の channel/line/line_map.py、2026.11.30s 以降。手順は channel/line/docs/遷移マップ.md。後段とは別の会話） | 必須：ch/line/LINE後段_*.xlsx（これだけを読む。前段の .json・選択TSV・conf は読まない）。あると使う：前に図にした後段の xlsx（--prev で変更を表示） | ch/line/遷移マップ_*.html（アーティファクト。設計シートは直さない）（仕様は lm_kit/docs/07_line_遷移マップ_仕様.md） |
 | 検索広告・後段（新規アカウント） | lm-sem-planner（後段） | 必須：ch/sem/SEM前段_*.xlsx | ch/sem/SEM後段_*.xlsx・ch/sem/upload/（仕様は lm_kit/docs/07_sem_後段_仕様.md） |
 
 ## フォルダ
