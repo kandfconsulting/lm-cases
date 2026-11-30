@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LINE後段 遷移マップ（全パターン）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: light;
+  --bg:#EEF2F0; --surface:#FFFFFF; --surface-2:#F5F7F6; --ink:#1B2420; --ink-2:#56625C; --rule:#D5DDD9;
+  --web:#4F6175; --line:#0E9F4F; --cv:#A8325F; --ghost:#8C9892;
+  --th-1:#2F6FB3; --th-2:#13897A; --th-3:#8A5BB8; --th-4:#BC6A22; --th-5:#4250A8; --th-6:#B8475E; --th-7:#5E8C2E; --th-8:#9C6B3C; --th-NA:#7A847F;
+  --chat-bg:#8DA6C9; --bubble:#FFFFFF; --bubble-ink:#1B2420; --bubble-me:#9BE07B;
+  --warn:#8F5400; --warn-bg:#FFF2D2; --hold:#5B6670; --hold-bg:#E8ECEF; --mark:#FFE29A; --focus:#1F6FEB;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --bg:#121715; --surface:#1B2320; --surface-2:#222B28; --ink:#E5ECE8; --ink-2:#A2AFA8; --rule:#34403B;
+    --web:#9AACC0; --line:#38C477; --cv:#E07AA3; --ghost:#6F7B75;
+    --th-1:#73A6E6; --th-2:#4CC4B2; --th-3:#B892E0; --th-4:#E9A060; --th-5:#8C98E8; --th-6:#E58599; --th-7:#9DCB6A; --th-8:#D2A57A; --th-NA:#9AA59F;
+    --chat-bg:#2E3F57; --bubble:#2A3532; --bubble-ink:#E5ECE8; --bubble-me:#3E7A2C;
+    --warn:#F2C26B; --warn-bg:#3A2E14; --hold:#B9C3CC; --hold-bg:#2B3338; --mark:#6B5418; --focus:#79A8FF;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#121715; --surface:#1B2320; --surface-2:#222B28; --ink:#E5ECE8; --ink-2:#A2AFA8; --rule:#34403B;
+  --web:#9AACC0; --line:#38C477; --cv:#E07AA3; --ghost:#6F7B75;
+  --th-1:#73A6E6; --th-2:#4CC4B2; --th-3:#B892E0; --th-4:#E9A060; --th-5:#8C98E8; --th-6:#E58599; --th-7:#9DCB6A; --th-8:#D2A57A; --th-NA:#9AA59F;
+  --chat-bg:#2E3F57; --bubble:#2A3532; --bubble-ink:#E5ECE8; --bubble-me:#3E7A2C;
+  --warn:#F2C26B; --warn-bg:#3A2E14; --hold:#B9C3CC; --hold-bg:#2B3338; --mark:#6B5418; --focus:#79A8FF;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Zen Kaku Gothic New","Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif;
+  font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased}
+header.top{padding:20px 24px 10px}
+h1{margin:0;font-size:22px;font-weight:900;line-height:1.35}
+h1 small{display:block;font-size:13px;font-weight:500;color:var(--ink-2)}
+.summary{display:flex;flex-wrap:wrap;gap:6px;padding:0 24px 12px}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;line-height:1.5;padding:2px 9px;border-radius:999px;background:var(--surface);border:1px solid var(--rule)}
+.chip b{font-weight:700;color:var(--ink-2)}
+.chip.new{border-color:var(--line)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:16px;padding:0 16px 24px;align-items:start}
+.map{background:var(--surface);border:1px solid var(--rule);border-radius:12px;overflow:hidden}
+.tabs{display:flex;gap:2px;padding:10px 12px 0;border-bottom:1px solid var(--rule);background:var(--surface-2);overflow-x:auto}
+.tab{font:inherit;font-size:13.5px;padding:8px 14px;border:1px solid transparent;border-bottom:none;border-radius:8px 8px 0 0;background:none;color:var(--ink-2);cursor:pointer;white-space:nowrap;margin-bottom:-1px}
+.tab[aria-selected="true"]{background:var(--surface);border-color:var(--rule);color:var(--ink);font-weight:700}
+.tab:focus-visible{outline:3px solid var(--focus);outline-offset:-3px}
+.tabs .tabnote{font-size:12px;color:var(--ink-2);align-self:center;padding:0 10px 6px;white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;padding:10px 16px;border-bottom:1px solid var(--rule);font-size:12.5px;color:var(--ink-2)}
+.key{display:inline-flex;align-items:center;gap:6px}
+.key i{width:14px;height:10px;border-radius:2px;display:inline-block}
+.scroller{overflow:auto;-webkit-overflow-scrolling:touch;max-height:calc(100vh - 210px);min-height:420px}
+svg{display:block}
+.node{cursor:pointer}
+.node .box{stroke-width:1.5}
+.node:hover .box{stroke-width:2.6}
+.node:focus{outline:none}
+.node .ring{fill:none;opacity:0;stroke-width:3}
+.node:focus-visible .ring{opacity:1;stroke:var(--focus)}
+.node.sel .ring{opacity:1;stroke:var(--ink);stroke-width:2.5}
+.node text{pointer-events:none}
+.t-s{font-size:10.5px;fill:var(--ink-2)}
+.t-b{font-size:13px;font-weight:700;fill:var(--ink)}
+.t-bb{font-size:14px;font-weight:900;fill:var(--ink)}
+.ribbon{fill:none;transition:opacity .2s}
+.dim{opacity:.12}
+.col-h{font-size:12.5px;font-weight:700;fill:var(--ink)}
+.col-s{font-size:11px;fill:var(--ink-2)}
+.hint{padding:8px 16px 12px;font-size:12.5px;color:var(--ink-2)}
+
+.panel{background:var(--surface);border:1px solid var(--rule);border-radius:12px;position:sticky;top:calc(12px + env(safe-area-inset-top,0px));max-height:calc(100vh - 24px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;overflow:hidden}
+.p-head{padding:14px 18px 12px;border-bottom:1px solid var(--rule)}
+.p-kind{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:4px;color:#fff;margin-right:6px}
+.p-title{margin:6px 0 0;font-size:19px;font-weight:900;line-height:1.4}
+.p-meta{font-size:12.5px;color:var(--ink-2);margin-top:2px}
+.p-body{overflow-y:auto;padding:4px 18px 22px}
+.p-body h3{font-size:13px;font-weight:700;color:var(--ink-2);margin:18px 0 8px;padding-bottom:4px;border-bottom:1px solid var(--rule)}
+.chat{background:var(--chat-bg);border-radius:10px;padding:12px 10px;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:90%;align-self:flex-start}
+.msg.me{align-self:flex-end}
+.tagid{display:inline-block;font-size:10.5px;padding:0 6px;border-radius:3px;background:rgba(0,0,0,.3);color:#fff;margin:0 0 3px 4px}
+.cond{display:block;font-size:11px;color:#fff;margin:0 0 3px 4px;line-height:1.45}
+.bubble{background:var(--bubble);color:var(--bubble-ink);border-radius:14px;border-top-left-radius:4px;padding:9px 12px;font-size:13.5px;line-height:1.65;white-space:pre-wrap;word-break:break-word}
+.msg.me .bubble{background:var(--bubble-me);border-radius:14px;border-top-right-radius:4px}
+.bubble .btn{display:block;margin:10px -12px -9px;padding:9px 12px;border-top:1px solid var(--rule);text-align:center;color:var(--th-1);font-weight:700;font-size:13px}
+.msg.hold .bubble{opacity:.6;border:1.5px dashed var(--hold)}
+.badge{display:inline-block;font-size:10.5px;font-weight:700;padding:0 6px;border-radius:3px;margin-left:4px;background:var(--hold-bg);color:var(--hold)}
+.card .ch{background:var(--line);color:#fff;font-weight:700;padding:7px 12px;font-size:13px;border-radius:14px 14px 0 0}
+.card .bubble{border-radius:0 0 14px 14px}
+.sys{align-self:center;background:rgba(0,0,0,.28);color:#fff;font-size:12px;border-radius:999px;padding:3px 12px}
+.quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.quick span{font-size:12px;background:var(--bubble);color:var(--bubble-ink);border-radius:999px;padding:3px 10px}
+.quick span small{color:var(--ink-2);margin-left:4px}
+.browser{border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:var(--surface-2)}
+.browser .bar{font-size:11px;padding:6px 10px;background:var(--surface);border-bottom:1px solid var(--rule);color:var(--ink-2);word-break:break-all;line-height:1.5}
+.browser .page{padding:14px;font-size:13.5px}
+.popup{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:16px;box-shadow:0 8px 24px rgba(0,0,0,.18);max-width:320px;margin:6px auto}
+.popup .ph{font-weight:900;font-size:16px;line-height:1.45}
+.popup .ps{font-size:13px;color:var(--ink-2);margin:6px 0 12px}
+.popup .pb{display:block;text-align:center;background:var(--line);color:#fff;font-weight:700;border-radius:8px;padding:9px}
+dl.kv{margin:0;display:grid;grid-template-columns:7.5em 1fr;gap:6px 12px;font-size:13px}
+dl.kv dt{color:var(--ink-2)}
+dl.kv dd{margin:0;word-break:break-word;white-space:pre-wrap}
+.link{border:1px solid var(--rule);border-radius:8px;padding:10px 12px;margin-bottom:8px;font-size:13px;background:var(--surface-2)}
+.lid{display:inline-block;font-size:11.5px;font-weight:700;padding:0 6px;border-radius:3px;background:var(--surface);border:1px solid var(--rule);margin-right:6px}
+.lu{font-size:11.5px;color:var(--ink-2);word-break:break-all;margin-top:4px;line-height:1.5;user-select:all}
+.lc{margin-top:6px;white-space:pre-wrap;line-height:1.6}
+.note{font-size:13px;padding:8px 12px;border-radius:8px;margin-bottom:6px;line-height:1.6;white-space:pre-wrap}
+.note.warn{background:var(--warn-bg);color:var(--warn)}
+.note.info{background:var(--surface-2)}
+mark{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px}
+.ok{color:var(--line);font-weight:700;font-size:12.5px}
+.ng{color:var(--warn);font-weight:700;font-size:12.5px}
+.filters{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--rule);font-size:13px}
+.filters label{display:inline-flex;align-items:center;gap:6px;color:var(--ink-2)}
+.filters select{font:inherit;font-size:13px;padding:4px 8px;border-radius:6px;border:1px solid var(--rule);background:var(--surface);color:var(--ink)}
+.filters button,.views button{font:inherit;font-size:13px;padding:4px 12px;border-radius:6px;border:1px solid var(--rule);background:var(--surface-2);color:var(--ink);cursor:pointer}
+.filters button:focus-visible,.views button:focus-visible,.filters select:focus-visible{outline:3px solid var(--focus);outline-offset:1px}
+.views{display:inline-flex;gap:0;margin-left:auto}
+.views button{border-radius:0}
+.views button:first-child{border-radius:6px 0 0 6px}
+.views button:last-child{border-radius:0 6px 6px 0;border-left:none}
+.views button[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.ckl{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:12.5px;font-weight:700;cursor:pointer}
+.ckl input{width:16px;height:16px;accent-color:var(--line)}
+details.off{margin-top:8px;font-size:12.5px;color:var(--ink-2)}
+details.off summary{cursor:pointer}
+details.off li{margin:2px 0}
+.badge.maybe{background:var(--warn-bg);color:var(--warn)}
+.badge.yes{background:var(--line);color:#fff}
+.table-wrap{overflow:auto;max-height:calc(100vh - 250px);min-height:420px}
+table.mx{border-collapse:separate;border-spacing:0;font-size:12.5px;min-width:1100px;width:100%}
+table.mx th,table.mx td{border-bottom:1px solid var(--rule);border-right:1px solid var(--rule);padding:8px 10px;vertical-align:top;text-align:left}
+table.mx thead th{position:sticky;top:0;background:var(--surface);z-index:2;font-size:12.5px}
+table.mx thead th i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+table.mx tbody th{position:sticky;left:0;background:var(--surface);z-index:1;min-width:120px;font-weight:700}
+table.mx tbody th small{display:block;font-weight:400;color:var(--ink-2)}
+table.mx td{cursor:pointer;min-width:150px;background:var(--surface)}
+table.mx td:hover{background:var(--surface-2)}
+table.mx td.sel{outline:2.5px solid var(--ink);outline-offset:-3px}
+table.mx td:focus-visible{outline:3px solid var(--focus);outline-offset:-3px}
+table.mx td.na{opacity:.4}
+.cell-id{color:var(--ink-2);font-size:11px}
+.cell-b{font-weight:700;margin:1px 0}
+.cell-d{font-size:11.5px;color:var(--ink-2)}
+.cell-i{font-size:11px;margin-top:4px;color:var(--ink)}
+.cell-f{font-size:11px;font-weight:700;color:var(--warn)}
+header.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between}
+.loader{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:12.5px;color:var(--ink-2)}
+.loader button{font:inherit;font-size:13px;padding:6px 14px;border-radius:6px;border:1px solid var(--rule);background:var(--surface);color:var(--ink);cursor:pointer}
+.loader button.primary{background:var(--line);border-color:var(--line);color:#fff;font-weight:700}
+.loader button:focus-visible{outline:3px solid var(--focus);outline-offset:1px}
+.banner{margin:0 16px 12px;padding:10px 14px;border-radius:10px;font-size:13px;line-height:1.6;background:var(--surface);border:1px solid var(--rule)}
+.banner.err{background:var(--warn-bg);color:var(--warn);border-color:transparent}
+.banner summary{cursor:pointer;font-weight:700}
+.banner ul{margin:6px 0 0;padding-left:1.2em}
+.banner li{margin:2px 0}
+.banner small{color:var(--ink-2)}
+.flex .ch{background:var(--surface-2);color:var(--ink);border:1px solid var(--rule);border-bottom:none}
+.flex .ch span{display:block;font-size:10.5px;font-weight:500;color:var(--ink-2)}
+@media (max-width: 980px){
+  .layout{grid-template-columns:1fr}
+  .panel{position:static;max-height:none}
+  .scroller{max-height:70vh}
+}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1><span id="casename"></span>LINE後段 遷移マップ<small>来訪から購入まで、すべての入口とパターン（<span id="srcname"></span>）</small></h1>
+  <div class="loader">
+    <input type="file" id="file" accept=".xlsx" hidden>
+    <button class="primary" id="btn-load">設計書（Excel）を読み込む</button>
+    <button id="btn-reset" hidden>同梱の版に戻す</button>
+    <span>同じ形式のExcelで作り直します。ファイルはこのブラウザの中だけで読みます</span>
+  </div>
+</header>
+<div class="summary" id="summary"></div>
+<div id="banner"></div>
+<div id="notice"></div>
+<div class="layout">
+  <section class="map" aria-label="遷移図">
+    <div class="legend" id="legend"></div>
+    <div class="filters" id="filters"></div>
+    <div class="scroller" id="scroller"><svg id="svg" role="group" aria-label="遷移図のノード"></svg></div>
+    <div class="table-wrap" id="tablewrap" hidden></div>
+    <div class="hint">ノードを押すと、右にメッセージ本文・差し込み・リンク先が出ます。線の太さは構造を表すもので、人数ではありません。診断の回答を選ぶと届く差し込みが絞られ、パネルで「この人が押す」にチェックすると関心・配信日・B04が変わります。</div>
+  </section>
+  <aside class="panel" id="panel" aria-live="polite"></aside>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+const EMBED = {name:"LINE後段_グラマラスパッツ_20261130j.xlsx", data:{"概要": [{"項目": "案件", "内容": "グラマラスパッツ"}, {"項目": "元の前段", "内容": "LINE前段_グラマラスパッツ_20261130k.json"}, {"項目": "元の選択", "内容": "選択_20261130j2.tsv"}, {"項目": "前段から受け取ったもの", "内容": "LPのパーツ35・事実12・言い方3・禁止語9・トーン15（事業者側DB・strategy/add は読まない）"}, {"項目": "目的", "内容": "LP→離脱時のポップアップ→LINE友だち追加→友だち特典（診断・Q&Aなど）→シナリオ→LP→購入。流入元は分からないので、ポップアップのテーマと診断の回答で出し分ける"}, {"項目": "分岐の軸", "内容": "シナリオのテーマ（C01・C02・C03・S01・S03・C04）×入口。診断でペルソナ・重視・悩みのタグを足し、差し込み吹き出しで中身を変える"}, {"項目": "規模", "内容": "ポップアップ1・メッセージ37・差し込み20・遷移先21"}, {"項目": "診断の型", "内容": "Q1=テーマ（主）／Q2=ペルソナ／Q3=重視／Q4=悩み（設問・選択肢・タグは前段の .json と選択TSVの 設問）"}, {"項目": "配信する段階", "内容": "0（答える）友だち追加直後・1（共感する）翌日 20時・2（先回り）2日後 20時・4（選ぶ理由）5日後 20時・5（背中を押す）7日後 20時・6（後追い）14日後 20時（以降は月2回まで）"}, {"項目": "送らない段階", "内容": "3（不安を解く）：次の段階へ進む（日数は詰めない）"}, {"項目": "CV", "内容": "KUZENタグで購入完了ページの到達を取り、シナリオを止める（購入後のシナリオは別途）"}, {"項目": "空欄・要決定", "内容": "【事業者に確認】・【要確認】"}, {"項目": "読む順番", "内容": "①体験の流れ（例）→②シナリオ骨格・メッセージ・差し込み吹き出し→③遷移先コンテンツ・LPとの対応→④流入経路・タグ設計・診断アンケート・分岐（KUZENの設定）→⑤確認事項・検査"}, {"項目": "警告", "内容": "遷移先 LP-6 のLPアンカー：パーツ6にアンカーを付ける（【要設定】）"}, {"項目": "警告", "内容": "遷移先 LP-7 のLPアンカー：パーツ7にアンカーを付ける（【要設定】）"}, {"項目": "警告", "内容": "遷移先 LP-12 のLPアンカー：パーツ12にアンカーを付ける（【要設定】）"}, {"項目": "警告", "内容": "遷移先 LP-14 のLPアンカー：パーツ14にアンカーを付ける（【要設定】）"}, {"項目": "警告", "内容": "遷移先 LP-18 のLPアンカー：パーツ18にアンカーを付ける（【要設定】）"}, {"項目": "警告", "内容": "遷移先 LP-19 のLPアンカー：パーツ19にアンカーを付ける（【要設定】）"}, {"項目": "警告", "内容": "遷移先 LP-21 のLPアンカー：パーツ21にアンカーを付ける（【要設定】）"}, {"項目": "警告", "内容": "遷移先 LP-25 のLPアンカー：パーツ25にアンカーを付ける（【要設定】）"}, {"項目": "警告", "内容": "遷移先 LP-28 のLPアンカー：パーツ28にアンカーを付ける（【要設定】）"}, {"項目": "警告", "内容": "遷移先 LP-29 のLPアンカー：パーツ29にアンカーを付ける（【要設定】）"}, {"項目": "警告", "内容": "遷移先 LP-31 のLPアンカー：パーツ31にアンカーを付ける（【要設定】）"}, {"項目": "警告", "内容": "遷移先 LP-5 のLPアンカー：パーツ5にアンカーを付ける（【要設定】）"}], "ポップアップ": [{"ポップアップID": "pp_diag_c01", "入口": "診断", "テーマ": "C01 脚痩せ（太もも・ふくらはぎ）", "見出し（22字以内）": "脚のライン、何から始める？30秒診断", "字数": 43, "サブ（70字以内）": "4つの質問に答えると、脚が気になる理由に合わせたケアの考え方をLINEでお届けします。", "ボタン": "LINEで診断する", "友だち追加先（流入経路）": "ln_diag_c01", "ニーズ（最大100）": 100, "出し方": "共通（1テーマ）", "表示条件": "離脱の兆候（PC：カーソルが画面上端へ／スマホ：戻る操作・上方向への素早いスクロール）。同じ人に7日間で1回まで"}], "流入経路": [{"流入経路名": "ln_diag_c01", "付けるタグ（入口）": "入口:診断", "付けるタグ（テーマ）": "テーマ:C01", "開始するシナリオ": "段階0（診断×C01）", "補足": "診断の回答でテーマ（Q1）を上書きし、ペルソナ・重視・悩みのタグを足す"}], "タグ設計": [{"分類": "入口", "タグ": "入口:診断", "付けるタイミング": "流入経路", "使い道": "段階0の出し分け"}, {"分類": "テーマ", "タグ": "テーマ:C01（脚痩せ（太もも・ふくらはぎ））", "付けるタイミング": "流入経路、診断Q1（Q1の回答で上書き）", "使い道": "シナリオの振り分け、リッチメニュー"}, {"分類": "テーマ", "タグ": "テーマ:C02（むくみ）", "付けるタイミング": "流入経路、診断Q1（Q1の回答で上書き）", "使い道": "シナリオの振り分け、リッチメニュー"}, {"分類": "テーマ", "タグ": "テーマ:C03（下半身・お尻）", "付けるタイミング": "流入経路、診断Q1（Q1の回答で上書き）", "使い道": "シナリオの振り分け、リッチメニュー"}, {"分類": "テーマ", "タグ": "テーマ:S01（カテゴリ全般）", "付けるタイミング": "流入経路、診断Q1（Q1の回答で上書き）", "使い道": "シナリオの振り分け、リッチメニュー"}, {"分類": "テーマ", "タグ": "テーマ:S03（夜用・寝ながら）", "付けるタイミング": "流入経路、診断Q1（Q1の回答で上書き）", "使い道": "シナリオの振り分け、リッチメニュー"}, {"分類": "テーマ", "タグ": "テーマ:C04（ダイエット全般）", "付けるタイミング": "流入経路、診断Q1（Q1の回答で上書き）", "使い道": "シナリオの振り分け、リッチメニュー"}, {"分類": "ペルソナ", "タグ": "ペルソナ:P1", "付けるタイミング": "診断Q2「脚やむくみを自分でケアしたい」", "使い道": "ins_P1（ペルソナ）"}, {"分類": "ペルソナ", "タグ": "ペルソナ:P2", "付けるタイミング": "診断Q2「妊娠中・産後のむくみをケアしたい」", "使い道": "ins_P2safe（ペルソナ）、ins_P2（ペルソナ）"}, {"分類": "重視", "タグ": "重視:着圧", "付けるタイミング": "診断Q3「着圧の強さ・設計」", "使い道": "res_c1（結果（重視））"}, {"分類": "重視", "タグ": "重視:サイズ", "付けるタイミング": "診断Q3「サイズが合うか」", "使い道": "res_c2（結果（重視））"}, {"分類": "重視", "タグ": "重視:快適さ", "付けるタイミング": "診断Q3「履き心地・普段使い」", "使い道": "res_c3（結果（重視））"}, {"分類": "重視", "タグ": "重視:価格", "付けるタイミング": "診断Q3「価格・まとめ買い」", "使い道": "res_c4（結果（重視））"}, {"分類": "重視", "タグ": "重視:口コミ", "付けるタイミング": "診断Q3「口コミ・実績」", "使い道": "res_c5（結果（重視））"}, {"分類": "悩み", "タグ": "悩み:半信半疑", "付けるタイミング": "診断Q4「本当に変わるのか分からない」", "使い道": "ins_n1（悩み）、res_n1（結果（悩み））"}, {"分類": "悩み", "タグ": "悩み:締めつけ", "付けるタイミング": "診断Q4「締めつけが苦しくないか心配」", "使い道": "ins_n2（悩み）、res_n2（結果（悩み））"}, {"分類": "悩み", "タグ": "悩み:続かない", "付けるタイミング": "診断Q4「運動や食事が続かない」", "使い道": "ins_n3（悩み）、res_n3（結果（悩み））"}, {"分類": "悩み", "タグ": "悩み:なし", "付けるタイミング": "診断Q4「特にない」", "使い道": "差し込みなし（使わない）"}, {"分類": "関心", "タグ": "関心:サイズ", "付けるタイミング": "URLクリック（m2_c02、m5_c02、m2_s01、m5_s03、ins_c2、res_c2）。最後にクリックしたもので上書き（1つだけ持つ）", "使い道": "ins_c2。同じ段階・同じ種類の差し込みは1つまで。関心（最後にクリックしたリンクの中身）を重視（診断Q3）より優先する"}, {"分類": "関心", "タグ": "関心:価格", "付けるタイミング": "URLクリック（m5_c01、m5_c03、m5_s01、m5_c04、ins_c4、res_c4）。最後にクリックしたもので上書き（1つだけ持つ）", "使い道": "ins_c4。同じ段階・同じ種類の差し込みは1つまで。関心（最後にクリックしたリンクの中身）を重視（診断Q3）より優先する"}, {"分類": "関心", "タグ": "関心:口コミ", "付けるタイミング": "URLクリック（m1_c01、m1_c02、m1_c03、m1_s01、m1_s03、m1_c04、ins_c5、res_c5）。最後にクリックしたもので上書き（1つだけ持つ）", "使い道": "ins_c5。同じ段階・同じ種類の差し込みは1つまで。関心（最後にクリックしたリンクの中身）を重視（診断Q3）より優先する"}, {"分類": "関心", "タグ": "関心:快適さ", "付けるタイミング": "URLクリック（m4_s01、m4_s03、ins_c3、res_c3）。最後にクリックしたもので上書き（1つだけ持つ）", "使い道": "ins_c3。同じ段階・同じ種類の差し込みは1つまで。関心（最後にクリックしたリンクの中身）を重視（診断Q3）より優先する"}, {"分類": "関心", "タグ": "関心:着圧", "付けるタイミング": "URLクリック（m2_c01、m2_c03、m4_c01、m4_c02、m4_c03、m2_c04、m4_c04、ins_c1、res_c1）。最後にクリックしたもので上書き（1つだけ持つ）", "使い道": "ins_c1。同じ段階・同じ種類の差し込みは1つまで。関心（最後にクリックしたリンクの中身）を重視（診断Q3）より優先する"}, {"分類": "段階", "タグ": "段階:0", "付けるタイミング": "ステップ配信の進行", "使い道": "次の段階の送る条件、今どこまで進んだか"}, {"分類": "段階", "タグ": "段階:1", "付けるタイミング": "ステップ配信の進行", "使い道": "次の段階の送る条件、今どこまで進んだか"}, {"分類": "段階", "タグ": "段階:2", "付けるタイミング": "ステップ配信の進行", "使い道": "次の段階の送る条件、今どこまで進んだか"}, {"分類": "段階", "タグ": "段階:4", "付けるタイミング": "ステップ配信の進行", "使い道": "次の段階の送る条件、今どこまで進んだか"}, {"分類": "段階", "タグ": "段階:5", "付けるタイミング": "ステップ配信の進行", "使い道": "次の段階の送る条件、今どこまで進んだか"}, {"分類": "段階", "タグ": "段階:6", "付けるタイミング": "ステップ配信の進行", "使い道": "次の段階の送る条件、今どこまで進んだか"}, {"分類": "行動", "タグ": "行動:診断完了", "付けるタイミング": "アンケート完了", "使い道": "診断への誘いを止める、診断の完了率"}, {"分類": "行動", "タグ": "行動:リンククリック", "付けるタイミング": "URLクリック測定（ボタン）", "使い道": "B01 前倒し・B04 反応なしの判定"}, {"分類": "行動", "タグ": "行動:購入ページ閲覧", "付けるタイミング": "KUZENタグ（購入ページ）", "使い道": "B02"}, {"分類": "行動", "タグ": "行動:購入完了", "付けるタイミング": "KUZENタグ（購入完了ページ）", "使い道": "B05 シナリオを止め、購入後のシナリオへ"}, {"分類": "状態", "タグ": "段階6切り替え", "付けるタイミング": "B04の判定時", "使い道": "どのテーマに切り替えたかの記録"}], "診断アンケート": [{"設問": "Q1 いちばん気になることは？", "選択肢（ボタン）": "太もも・ふくらはぎが気になる", "付けるタグ": "テーマ:C01", "メモ": ""}, {"設問": "Q1 いちばん気になることは？", "選択肢（ボタン）": "足のむくみが気になる", "付けるタグ": "テーマ:C02", "メモ": ""}, {"設問": "Q1 いちばん気になることは？", "選択肢（ボタン）": "お尻・下半身全体が気になる", "付けるタグ": "テーマ:C03", "メモ": ""}, {"設問": "Q1 いちばん気になることは？", "選択肢（ボタン）": "どれを選べばいいか迷っている", "付けるタグ": "テーマ:S01", "メモ": ""}, {"設問": "Q1 いちばん気になることは？", "選択肢（ボタン）": "寝るときに履きたい", "付けるタグ": "テーマ:S03", "メモ": ""}, {"設問": "Q1 いちばん気になることは？", "選択肢（ボタン）": "ダイエット中で体型が気になる", "付けるタグ": "テーマ:C04", "メモ": ""}, {"設問": "Q2 あなたに近いものは？", "選択肢（ボタン）": "脚やむくみを自分でケアしたい", "付けるタグ": "ペルソナ:P1", "メモ": ""}, {"設問": "Q2 あなたに近いものは？", "選択肢（ボタン）": "妊娠中・産後のむくみをケアしたい", "付けるタグ": "ペルソナ:P2", "メモ": ""}, {"設問": "Q3 選ぶときに重視することは？", "選択肢（ボタン）": "着圧の強さ・設計", "付けるタグ": "重視:着圧", "メモ": "照合 S01_K1・C02_K1（自社○）"}, {"設問": "Q3 選ぶときに重視することは？", "選択肢（ボタン）": "サイズが合うか", "付けるタグ": "重視:サイズ", "メモ": "照合 S01_K3（自社○）"}, {"設問": "Q3 選ぶときに重視することは？", "選択肢（ボタン）": "履き心地・普段使い", "付けるタグ": "重視:快適さ", "メモ": "LP パーツ21・27"}, {"設問": "Q3 選ぶときに重視することは？", "選択肢（ボタン）": "価格・まとめ買い", "付けるタグ": "重視:価格", "メモ": "セット価格はLP（単品は未確認）"}, {"設問": "Q3 選ぶときに重視することは？", "選択肢（ボタン）": "口コミ・実績", "付けるタグ": "重視:口コミ", "メモ": "照合 S01_R（自社○）。No.1は使わない"}, {"設問": "Q4 今のケアの悩みは？", "選択肢（ボタン）": "本当に変わるのか分からない", "付けるタグ": "悩み:半信半疑", "メモ": "CEP C01 生の声"}, {"設問": "Q4 今のケアの悩みは？", "選択肢（ボタン）": "締めつけが苦しくないか心配", "付けるタグ": "悩み:締めつけ", "メモ": "CEP C02 生の声・LP パーツ19"}, {"設問": "Q4 今のケアの悩みは？", "選択肢（ボタン）": "運動や食事が続かない", "付けるタグ": "悩み:続かない", "メモ": "CEP C03 生の声"}, {"設問": "Q4 今のケアの悩みは？", "選択肢（ボタン）": "特にない", "付けるタグ": "悩み:なし", "メモ": "差し込みなし（使わない）"}], "シナリオ骨格": [{"段階": 0, "目的": "答える", "タイミング": "友だち追加直後", "扱い": "配信", "進む条件": "友だち追加直後", "止める条件": "購入完了、ブロック"}, {"段階": 1, "目的": "共感する", "タイミング": "翌日 20時", "扱い": "配信", "進む条件": "段階0の配信後、日数、またはリンククリック（B01）", "止める条件": "購入完了、ブロック"}, {"段階": 2, "目的": "先回り", "タイミング": "2日後 20時", "扱い": "配信", "進む条件": "段階1の配信後、日数、またはリンククリック（B01）", "止める条件": "購入完了、ブロック"}, {"段階": 3, "目的": "不安を解く", "タイミング": "（送らない）", "扱い": "次の段階へ進む", "進む条件": "", "止める条件": ""}, {"段階": 4, "目的": "選ぶ理由", "タイミング": "5日後 20時", "扱い": "配信", "進む条件": "段階2の配信後、日数、またはリンククリック（B01）", "止める条件": "購入完了、ブロック"}, {"段階": 5, "目的": "背中を押す", "タイミング": "7日後 20時", "扱い": "配信", "進む条件": "段階4の配信後、日数、またはリンククリック（B01）、または購入ページ閲覧（B02）", "止める条件": "購入完了、ブロック"}, {"段階": 6, "目的": "後追い", "タイミング": "14日後 20時（以降は月2回まで）", "扱い": "配信", "進む条件": "段階5の配信後、日数", "止める条件": "購入完了、ブロック"}], "メッセージ": [{"メッセージID": "m0_diag_c01", "段階": "0", "入口": "診断", "テーマ": "C01", "本文（テキスト）": "友だち追加ありがとうございます！グラマラスパッツ公式です✨\n特典の「30秒診断」で、脚が気になる理由にぴったりのケアの考え方をお届けします。\n4つの質問に、ボタンで答えるだけでOKです。\n回答は、お届けする内容を選ぶためだけに使います。", "文字数": 115, "ボタン": "Q1に答える", "遷移先ID": "", "リンク": "", "目的": "入口の約束", "根拠にしたデータ": "入口の流れ（診断）", "送る条件（KUZEN）": "流入経路 ln_diag_c01 で友だち追加した直後", "配信日": "友だち追加直後", "形式": "テキスト＋クイックリプライ（診断Q1）", "クリックで付くタグ": "", "検査": "OK"}, {"メッセージID": "R-C01", "段階": "0", "入口": "診断結果", "テーマ": "C01", "本文（テキスト）": "あなたは「脚のラインを整えたい」タイプです！\n脚が太く見える理由は、むくみ・脂肪・姿勢などさまざま。理由に合わせたケアと、履いている間のラインを整えるアイテムを組み合わせるのがおすすめです。\n明日から、選ぶ前に知っておきたいことを少しずつお届けしますね。", "文字数": 125, "ボタン": "ケアの考え方を見る", "遷移先ID": "G-C01", "リンク": "ポストバック → LINE内カード G-C01（Flex：flex/G-C01.json）", "目的": "結果を渡す", "根拠にしたデータ": "ブリーフ11・12（C01）", "送る条件（KUZEN）": "診断Q1の回答＝C01", "配信日": "友だち追加直後", "形式": "診断結果カード（ボタンはポストバック→G-C01 のFlexを返す）", "クリックで付くタグ": "", "検査": "OK"}, {"メッセージID": "R-C02", "段階": "0", "入口": "診断結果", "テーマ": "C02", "本文（テキスト）": "あなたは「足のむくみをケアしたい」タイプです！\nむくみやすい場面と、着圧を使うときに気をつけたいことをまとめました。\n明日から、使う前に知っておきたいことを順番にお届けしますね。", "文字数": 87, "ボタン": "むくみのケアを見る", "遷移先ID": "G-C02", "リンク": "ポストバック → LINE内カード G-C02（Flex：flex/G-C02.json）", "目的": "結果を渡す", "根拠にしたデータ": "ブリーフ11・12（C02）", "送る条件（KUZEN）": "診断Q1の回答＝C02", "配信日": "友だち追加直後", "形式": "診断結果カード（ボタンはポストバック→G-C02 のFlexを返す）", "クリックで付くタグ": "", "検査": "OK"}, {"メッセージID": "R-C03", "段階": "0", "入口": "診断結果", "テーマ": "C03", "本文（テキスト）": "あなたは「下半身全体を整えたい」タイプです！\nお尻だけでなく、太もも・ふくらはぎもあわせて考えると、ぐっと続けやすくなります。\n明日から、無理なく続けられる方法を少しずつお届けしますね。", "文字数": 91, "ボタン": "ケアの考え方を見る", "遷移先ID": "G-C03", "リンク": "ポストバック → LINE内カード G-C03（Flex：flex/G-C03.json）", "目的": "結果を渡す", "根拠にしたデータ": "ブリーフ11・12（C03）", "送る条件（KUZEN）": "診断Q1の回答＝C03", "配信日": "友だち追加直後", "形式": "診断結果カード（ボタンはポストバック→G-C03 のFlexを返す）", "クリックで付くタグ": "", "検査": "OK"}, {"メッセージID": "m1_c01", "段階": "1", "入口": "全入口", "テーマ": "C01", "本文（テキスト）": "脚のことが気になり始めると、広告や口コミがたくさん目に入りますよね。\n「本当に変わるの？」「口コミは信じていいの？」「この値段に見合う？」——迷うのは自然なことです。\n同じように感じている方の悩みをまとめたので、のぞいてみてください💡", "文字数": 115, "ボタン": "ほかの方の悩みを見る", "遷移先ID": "LP-12", "リンク": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_c01&utm_content=st1#【要設定：パーツ12】", "目的": "共感", "根拠にしたデータ": "ブリーフ07・CEP 生の声（C01）", "送る条件（KUZEN）": "タグ「テーマ:C01」かつ 段階:0 を配信済み、購入完了なし", "配信日": "翌日 20時", "形式": "テキスト＋ボタン1つ（後に ins_悩み）", "クリックで付くタグ": "関心:口コミ", "検査": "OK"}, {"メッセージID": "m1_c02", "段階": "1", "入口": "全入口", "テーマ": "C02", "本文（テキスト）": "夕方になると足がパンパン、立ち仕事や長い移動のあとは重だるい——そんな日が続くと、早く楽になりたいですよね。\n一方で「締めつけて大丈夫？」と気になる方も多いんです。同じ声と、それに合わせた作りをまとめました。", "文字数": 103, "ボタン": "同じ声を見る", "遷移先ID": "LP-19", "リンク": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_c02&utm_content=st1#【要設定：パーツ19】", "目的": "共感", "根拠にしたデータ": "ブリーフ07・CEP 生の声（C02）", "送る条件（KUZEN）": "タグ「テーマ:C02」かつ 段階:0 を配信済み、購入完了なし", "配信日": "翌日 20時", "形式": "テキスト＋ボタン1つ（後に ins_悩み）", "クリックで付くタグ": "関心:口コミ", "検査": "OK"}, {"メッセージID": "m1_c03", "段階": "1", "入口": "全入口", "テーマ": "C03", "本文（テキスト）": "運動は苦手、でも下半身は気になる。産後から体型が戻らない気がする——そう感じている方は、実はたくさんいます。\n同じように感じている方の悩みをまとめたので、のぞいてみてください。", "文字数": 87, "ボタン": "ほかの方の悩みを見る", "遷移先ID": "LP-12", "リンク": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_c03&utm_content=st1#【要設定：パーツ12】", "目的": "共感", "根拠にしたデータ": "ブリーフ07・CEP 生の声（C03）", "送る条件（KUZEN）": "タグ「テーマ:C03」かつ 段階:0 を配信済み、購入完了なし", "配信日": "翌日 20時", "形式": "テキスト＋ボタン1つ（後に ins_悩み）", "クリックで付くタグ": "関心:口コミ", "検査": "OK"}, {"メッセージID": "m2_c01", "段階": "2", "入口": "全入口", "テーマ": "C01", "本文（テキスト）": "脚のケアを調べていると、運動やマッサージの情報にも行き着きますよね。おすすめは「組み合わせ」で考えることです💡\n・運動・ストレッチ：脚そのものに働きかける土台\n・マッサージ：むくみが気になる日のケア\n・着圧レギンス：履いている間のラインを整える役割\n※着圧レギンスによる補整は着用中のものです。", "文字数": 143, "ボタン": "整うところを見る", "遷移先ID": "LP-18", "リンク": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_c01&utm_content=st2#【要設定：パーツ18】", "目的": "先回り", "根拠にしたデータ": "CEP 次の行動（S02 手段）／C01-O1", "送る条件（KUZEN）": "タグ「テーマ:C01」かつ 段階:1 を配信済み、購入完了なし", "配信日": "2日後 20時", "形式": "テキスト＋ボタン1つ", "クリックで付くタグ": "関心:着圧", "検査": "OK"}, {"メッセージID": "m2_c02", "段階": "2", "入口": "全入口", "テーマ": "C02", "本文（テキスト）": "着圧アイテムは、次の3点を見ておくと迷いにくくなります。\n① 着圧の強さの表示と、足首から上へ弱くなる段階的な圧か\n② 使う場面（日中・就寝時）に合った表示があるか\n③ サイズが合うか（きつすぎるものは避ける）\n症状が続く・痛みがある場合は、着圧で様子を見ずに医師にご相談ください。", "文字数": 137, "ボタン": "サイズの選び方を見る", "遷移先ID": "LP-6", "リンク": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_c02&utm_content=st2#【要設定：パーツ6】", "目的": "先回り", "根拠にしたデータ": "CEP 次の行動（S01 カテゴリ全般）／C02-O1", "送る条件（KUZEN）": "タグ「テーマ:C02」かつ 段階:1 を配信済み、購入完了なし", "配信日": "2日後 20時", "形式": "テキスト＋ボタン1つ", "クリックで付くタグ": "関心:サイズ", "検査": "OK"}, {"メッセージID": "m2_c03", "段階": "2", "入口": "全入口", "テーマ": "C03", "本文（テキスト）": "下半身のケアは、お尻だけでなく太もも・ふくらはぎもあわせて考えると続けやすくなります。\n体づくりは食事や運動で、見た目のラインは履くもので整える——そんな分け方もおすすめです✨\n※履くもので整うのは着用中のラインです。", "文字数": 107, "ボタン": "整える部位を見る", "遷移先ID": "LP-31", "リンク": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_c03&utm_content=st2#【要設定：パーツ31】", "目的": "先回り", "根拠にしたデータ": "CEP 次の行動（C01・C04）／C03-O1", "送る条件（KUZEN）": "タグ「テーマ:C03」かつ 段階:1 を配信済み、購入完了なし", "配信日": "2日後 20時", "形式": "テキスト＋ボタン1つ", "クリックで付くタグ": "関心:着圧", "検査": "OK"}, {"メッセージID": "m4_c01", "段階": "4", "入口": "全入口", "テーマ": "C01", "本文（テキスト）": "グラマラスパッツは、太ももとふくらはぎを分けて締めるテーピング加工と、足首から上へ少しずつ弱くなる段階圧で、脚のラインをスラっと補整する設計です✨\n※着用中の補整作用です。", "文字数": 85, "ボタン": "設計を見る", "遷移先ID": "LP-29", "リンク": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_c01&utm_content=st4#【要設定：パーツ29】", "目的": "選ぶ理由", "根拠にしたデータ": "C01-O3（C01#1、条件 C01_K1）", "送る条件（KUZEN）": "タグ「テーマ:C01」かつ 段階:2 を配信済み、購入完了なし", "配信日": "5日後 20時", "形式": "テキスト＋ボタン1つ（後に ins_重視）", "クリックで付くタグ": "関心:着圧", "検査": "OK"}, {"メッセージID": "m4_c02", "段階": "4", "入口": "全入口", "テーマ": "C02", "本文（テキスト）": "グラマラスパッツの着圧は、足首から上へ段階的に弱くなる設計です。\n足首23hPa → ふくらはぎ20hPa → 太もも14hPa（【測定条件：事業者に確認】）\n下から上へ圧が変わるしくみを、数値で確かめてから選べるのがうれしいポイントです。\n症状が続く・痛みがある場合は、医師にご相談ください。", "文字数": 144, "ボタン": "着圧の設計を見る", "遷移先ID": "LP-25", "リンク": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_c02&utm_content=st4#【要設定：パーツ25】", "目的": "選ぶ理由", "根拠にしたデータ": "C02-O3（C02#1、条件 C02_K1）", "送る条件（KUZEN）": "タグ「テーマ:C02」かつ 段階:2 を配信済み、購入完了なし", "配信日": "5日後 20時", "形式": "テキスト＋ボタン1つ（後に ins_重視）", "クリックで付くタグ": "関心:着圧", "検査": "注意：空欄あり（【事業者に確認】）"}, {"メッセージID": "m4_c03", "段階": "4", "入口": "全入口", "テーマ": "C03", "本文（テキスト）": "グラマラスパッツは、ハイウエスト、骨盤まわり360度のサポート、お尻を丸く整える設計など6つのアプローチで、お腹からお尻・脚まで下半身全体をまるごと補整します✨\n※着用中の補整作用です。", "文字数": 92, "ボタン": "6つの設計を見る", "遷移先ID": "LP-28", "リンク": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_c03&utm_content=st4#【要設定：パーツ28】", "目的": "選ぶ理由", "根拠にしたデータ": "C03-O3（C03#1、条件 C03_K1）", "送る条件（KUZEN）": "タグ「テーマ:C03」かつ 段階:2 を配信済み、購入完了なし", "配信日": "5日後 20時", "形式": "テキスト＋ボタン1つ（後に ins_重視）", "クリックで付くタグ": "関心:着圧", "検査": "OK"}, {"メッセージID": "m6_c01", "段階": "6", "入口": "全入口", "テーマ": "C01", "本文（テキスト）": "「太もも・ふくらはぎ」のヒントをお届けします💡\n脚が太く見える理由（むくみ・脂肪・姿勢）によって、合うケアは変わります。理由に合わせて、運動・マッサージ・履くものを組み合わせてみてくださいね。\n履くもので整えられるのは、着用中のラインです。", "文字数": 118, "ボタン": "グラマラスパッツを見る", "遷移先ID": "LP-TOP", "リンク": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_c01&utm_content=st6", "目的": "後追い", "根拠にしたデータ": "診断Q2・CEP 次の行動（C01）", "送る条件（KUZEN）": "タグ「テーマ:C01」かつ 段階:5 を配信済み、購入完了なし", "配信日": "14日後 20時（以降は月2回まで）", "形式": "テキスト＋ボタン1つ", "クリックで付くタグ": "", "検査": "OK"}, {"メッセージID": "m6_c02", "段階": "6", "入口": "全入口", "テーマ": "C02", "本文（テキスト）": "「足のむくみ」のヒントをお届けします💡\nむくみやすいのは、立ち仕事・座りっぱなし・移動のあと。7〜9月は気になる方が増える時期です。\n着圧を使うときは、長時間はき続けない、痛みやしびれが出たらすぐ脱ぐ、を目安にしてください。", "文字数": 110, "ボタン": "グラマラスパッツを見る", "遷移先ID": "LP-TOP", "リンク": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_c02&utm_content=st6", "目的": "後追い", "根拠にしたデータ": "CEP 時期（8月・9月・7月）", "送る条件（KUZEN）": "タグ「テーマ:C02」かつ 段階:5 を配信済み、購入完了なし", "配信日": "14日後 20時（以降は月2回まで）", "形式": "テキスト＋ボタン1つ", "クリックで付くタグ": "", "検査": "OK"}, {"メッセージID": "m6_c03", "段階": "6", "入口": "全入口", "テーマ": "C03", "本文（テキスト）": "「お尻・下半身全体」のヒントをお届けします💡\nお尻だけでなく、太もも・ふくらはぎもあわせてケアすると続けやすくなります。\n見た目のラインは履くもので整える、という分け方もおすすめです。履くもので整うのは着用中のラインです。", "文字数": 109, "ボタン": "グラマラスパッツを見る", "遷移先ID": "LP-TOP", "リンク": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_c03&utm_content=st6", "目的": "後追い", "根拠にしたデータ": "CEP 次の行動（C03）", "送る条件（KUZEN）": "タグ「テーマ:C03」かつ 段階:5 を配信済み、購入完了なし", "配信日": "14日後 20時（以降は月2回まで）", "形式": "テキスト＋ボタン1つ", "クリックで付くタグ": "", "検査": "OK"}, {"メッセージID": "R-S01", "段階": "0", "入口": "診断結果", "テーマ": "S01", "本文（テキスト）": "あなたは「どれを選べばいいか迷っている」タイプです！\n着圧レギンスは、着圧の強さの表示、足首から上へ弱くなる段階的な圧か、サイズが合うか——この3点を見ると、ぐっと比べやすくなります。\n明日から、選ぶときに知っておきたいことを少しずつお届けしますね。", "文字数": 123, "ボタン": "選び方を見る", "遷移先ID": "G-S01", "リンク": "ポストバック → LINE内カード G-S01（Flex：flex/G-S01.json）", "目的": "結果を渡す", "根拠にしたデータ": "ブリーフ11・12（S01）", "送る条件（KUZEN）": "診断Q1の回答＝S01", "配信日": "友だち追加直後", "形式": "診断結果カード（ボタンはポストバック→G-S01 のFlexを返す）", "クリックで付くタグ": "", "検査": "OK"}, {"メッセージID": "R-S03", "段階": "0", "入口": "診断結果", "テーマ": "S03", "本文（テキスト）": "あなたは「寝るときに履きたい」タイプです！\n寝ているときに着圧アイテムを使うなら、就寝用と表示されたものを選び、痛み・しびれが出たらすぐ脱いでください。\nグラマラスパッツは日中に履く補整インナーで、就寝時の使用は表示していません。\n明日から、日中と夜の分け方など、知っておきたいことをお届けしますね🌙", "文字数": 147, "ボタン": "夜と日中の違いを見る", "遷移先ID": "G-S03", "リンク": "ポストバック → LINE内カード G-S03（Flex：flex/G-S03.json）", "目的": "結果を渡す", "根拠にしたデータ": "ブリーフ11・12（S03）／表現の注意（寝ながら履けると書かない）", "送る条件（KUZEN）": "診断Q1の回答＝S03", "配信日": "友だち追加直後", "形式": "診断結果カード（ボタンはポストバック→G-S03 のFlexを返す）", "クリックで付くタグ": "", "検査": "注意：補整に着用中の注記がない"}, {"メッセージID": "R-C04", "段階": "0", "入口": "診断結果", "テーマ": "C04", "本文（テキスト）": "あなたは「ダイエット中の体型が気になる」タイプです！\n着圧で整うのは、履いている間の見た目のライン。脂肪が減るわけではないので、運動・食事と組み合わせるのがおすすめです。\n明日から、無理なく続けるための考え方をお届けしますね。", "文字数": 111, "ボタン": "考え方を見る", "遷移先ID": "G-C04", "リンク": "ポストバック → LINE内カード G-C04（Flex：flex/G-C04.json）", "目的": "結果を渡す", "根拠にしたデータ": "ブリーフ11・12（C04）／表現の注意（痩身に読める表現を使わない）", "送る条件（KUZEN）": "診断Q1の回答＝C04", "配信日": "友だち追加直後", "形式": "診断結果カード（ボタンはポストバック→G-C04 のFlexを返す）", "クリックで付くタグ": "", "検査": "OK"}, {"メッセージID": "m5_c01", "段階": "5", "入口": "全入口", "テーマ": "C01", "本文（テキスト）": "そろそろ試してみようかな、と迷っている方へ🎁\nグラマラスパッツは、シリーズ累計720万枚（2025年11月時点、シリーズ累計）。\n初めてのご購入は50%オフです【条件・対象・期間：事業者に確認】。\nまとめて試したい方にうれしいセットもご用意しています。", "文字数": 123, "ボタン": "セットを見る", "遷移先ID": "LP-7", "リンク": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_c01&utm_content=st5#【要設定：パーツ7】", "目的": "背中を押す", "根拠にしたデータ": "共通で受ける（S01#3 実績）・不足 S01_O のメモ（初回購入50%オフ）", "送る条件（KUZEN）": "タグ「テーマ:C01」かつ 段階:4 を配信済み、購入完了なし", "配信日": "7日後 20時", "形式": "テキスト＋ボタン1つ（後に ins_ペルソナ）", "クリックで付くタグ": "関心:価格", "検査": "注意：空欄あり（【事業者に確認】）"}, {"メッセージID": "m5_c02", "段階": "5", "入口": "全入口", "テーマ": "C02", "本文（テキスト）": "サイズが合うか不安で迷っている方へ。\n到着から30日以内の未開封品なら、枚数に関係なくサイズ交換ができます（返送料はお客様負担）。\n初めてのご購入は50%オフです【条件・対象・期間：事業者に確認】。\nシリーズ累計720万枚（2025年11月時点、シリーズ累計）。", "文字数": 128, "ボタン": "サイズ交換の条件を見る", "遷移先ID": "LP-8", "リンク": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_c02&utm_content=st5#【要設定：パーツ8】", "目的": "背中を押す", "根拠にしたデータ": "共通で受ける（S01#3 実績）・不足 S01_O のメモ（初回購入50%オフ）・LP パーツ8", "送る条件（KUZEN）": "タグ「テーマ:C02」かつ 段階:4 を配信済み、購入完了なし", "配信日": "7日後 20時", "形式": "テキスト＋ボタン1つ（後に ins_ペルソナ）", "クリックで付くタグ": "関心:サイズ", "検査": "注意：空欄あり（【事業者に確認】）"}, {"メッセージID": "m5_c03", "段階": "5", "入口": "全入口", "テーマ": "C03", "本文（テキスト）": "そろそろ試してみようかな、と迷っている方へ✨\nグラマラスパッツは、シリーズ累計720万枚（2025年11月時点、シリーズ累計）。\n初めてのご購入は50%オフです【条件・対象・期間：事業者に確認】。\nまとめて試したい方にうれしいセットもご用意しています。", "文字数": 123, "ボタン": "セットを見る", "遷移先ID": "LP-7", "リンク": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_c03&utm_content=st5#【要設定：パーツ7】", "目的": "背中を押す", "根拠にしたデータ": "共通で受ける（S01#3 実績）・不足 S01_O のメモ（初回購入50%オフ）", "送る条件（KUZEN）": "タグ「テーマ:C03」かつ 段階:4 を配信済み、購入完了なし", "配信日": "7日後 20時", "形式": "テキスト＋ボタン1つ（後に ins_ペルソナ）", "クリックで付くタグ": "関心:価格", "検査": "注意：空欄あり（【事業者に確認】）"}, {"メッセージID": "m1_s01", "段階": "1", "入口": "全入口", "テーマ": "S01", "本文（テキスト）": "着圧レギンスを調べ始めると、種類が多くて迷いますよね。\n「本当に変わるの？」と比べたくなるのも自然なことです。\n実際に使った方の声をまとめました😊（個人の感想です）", "文字数": 80, "ボタン": "使った方の声を見る", "遷移先ID": "LP-5", "リンク": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_s01&utm_content=st1#【要設定：パーツ5】", "目的": "共感", "根拠にしたデータ": "ブリーフ07（S01）", "送る条件（KUZEN）": "タグ「テーマ:S01」かつ 段階:0 を配信済み、購入完了なし", "配信日": "翌日 20時", "形式": "テキスト＋ボタン1つ（後に ins_悩み）", "クリックで付くタグ": "関心:口コミ", "検査": "OK"}, {"メッセージID": "m2_s01", "段階": "2", "入口": "全入口", "テーマ": "S01", "本文（テキスト）": "比べる前に「何のために履くか」を決めておくと、ぐっと迷いにくくなります💡\n・むくみが気になる\n・ダイエット中の見た目のラインを整えたい\n・寝るときに使いたい（就寝用と表示されたものを選ぶ）\nどれを選ぶにしても、いちばん大事なのはサイズが合うこと。きつすぎるものは避けてくださいね。", "文字数": 136, "ボタン": "サイズの選び方を見る", "遷移先ID": "LP-6", "リンク": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_s01&utm_content=st2#【要設定：パーツ6】", "目的": "先回り", "根拠にしたデータ": "CEP 次の行動（S03・C04・C02）", "送る条件（KUZEN）": "タグ「テーマ:S01」かつ 段階:1 を配信済み、購入完了なし", "配信日": "2日後 20時", "形式": "テキスト＋ボタン1つ", "クリックで付くタグ": "関心:サイズ", "検査": "OK"}, {"メッセージID": "m4_s01", "段階": "4", "入口": "全入口", "テーマ": "S01", "本文（テキスト）": "グラマラスパッツは、足首23・ふくらはぎ20・太もも14・お腹まわり13・ウエスト4hPaと、部位ごとに圧を変えた段階圧の設計です（【測定条件：事業者に確認】）。\n股部分の改良、4サイズ展開、吸水速乾・抗菌防臭加工など、毎日快適に履くための8つのポイントが詰まっています✨\nシリーズ累計720万枚（2025年11月時点、シリーズ累計）。", "文字数": 166, "ボタン": "8つのポイントを見る", "遷移先ID": "LP-21", "リンク": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_s01&utm_content=st4#【要設定：パーツ21】", "目的": "選ぶ理由", "根拠にしたデータ": "S01-O3（S01#1・S01#3、条件 S01_K1・S01_R）／言い方 WD01（自社の数値を示すだけにした）", "送る条件（KUZEN）": "タグ「テーマ:S01」かつ 段階:2 を配信済み、購入完了なし", "配信日": "5日後 20時", "形式": "テキスト＋ボタン1つ（後に ins_重視）", "クリックで付くタグ": "関心:快適さ", "検査": "注意：空欄あり（【事業者に確認】）"}, {"メッセージID": "m5_s01", "段階": "5", "入口": "全入口", "テーマ": "S01", "本文（テキスト）": "どれにするか、最後に迷っている方へ🎁\nグラマラスパッツは、シリーズ累計720万枚（2025年11月時点、シリーズ累計）。\n初めてのご購入は50%オフです【条件・対象・期間：事業者に確認】。\n3着＋1着無料（13,068円・税込）、5着＋2着無料（21,978円・税込）のセットは送料無料です。", "文字数": 143, "ボタン": "セットを見る", "遷移先ID": "LP-7", "リンク": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_s01&utm_content=st5#【要設定：パーツ7】", "目的": "背中を押す", "根拠にしたデータ": "S01-O4（S01#3 実績）・不足 S01_O のメモ（初回購入50%オフ）・事実（価格（セット））", "送る条件（KUZEN）": "タグ「テーマ:S01」かつ 段階:4 を配信済み、購入完了なし", "配信日": "7日後 20時", "形式": "テキスト＋ボタン1つ（後に ins_ペルソナ）", "クリックで付くタグ": "関心:価格", "検査": "注意：空欄あり（【事業者に確認】）"}, {"メッセージID": "m6_s01", "段階": "6", "入口": "全入口", "テーマ": "S01", "本文（テキスト）": "「着圧レギンスの選び方」のヒントをお届けします💡\n冬に向けて、着圧アイテムを調べる方が増える時期です。\n迷ったら、①何のために履くか ②着圧の強さの表示と段階的な圧か ③サイズが合うか、の順に見てみてくださいね。", "文字数": 104, "ボタン": "グラマラスパッツを見る", "遷移先ID": "LP-TOP", "リンク": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_s01&utm_content=st6", "目的": "後追い", "根拠にしたデータ": "CEP 時期（12月・11月）・次の行動（S01）", "送る条件（KUZEN）": "タグ「テーマ:S01」かつ 段階:5 を配信済み、購入完了なし", "配信日": "14日後 20時（以降は月2回まで）", "形式": "テキスト＋ボタン1つ", "クリックで付くタグ": "", "検査": "OK"}, {"メッセージID": "m1_s03", "段階": "1", "入口": "全入口", "テーマ": "S03", "本文（テキスト）": "寝ている間に脚のケアができたら…と思いますよね。\n一方で「日中用を履いたまま寝ても大丈夫？」と気になる方も多いんです。\nほかの方がどんな身体の悩みを持っているか、調査をまとめました🌙", "文字数": 89, "ボタン": "ほかの方の悩みを見る", "遷移先ID": "LP-12", "リンク": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_s03&utm_content=st1#【要設定：パーツ12】", "目的": "共感", "根拠にしたデータ": "ブリーフ07（S03）", "送る条件（KUZEN）": "タグ「テーマ:S03」かつ 段階:0 を配信済み、購入完了なし", "配信日": "翌日 20時", "形式": "テキスト＋ボタン1つ（後に ins_悩み）", "クリックで付くタグ": "関心:口コミ", "検査": "OK"}, {"メッセージID": "m2_s03", "段階": "2", "入口": "全入口", "テーマ": "S03", "本文（テキスト）": "夜のケアを調べると、いろいろな商品が見つかりますよね。比べるときは、まず就寝用の表示があるかを確かめてください。\n日中は日中用で見た目のラインを整え、夜は締めつけずにゆっくり休む——そんな分け方もおすすめです🌙", "文字数": 104, "ボタン": "日中用の快適さを見る", "遷移先ID": "LP-20", "リンク": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_s03&utm_content=st2#【要設定：パーツ20】", "目的": "先回り", "根拠にしたデータ": "CEP 次の行動（競合・C04・S01）／表現の注意（寝ながら履けると書かない）", "送る条件（KUZEN）": "タグ「テーマ:S03」かつ 段階:1 を配信済み、購入完了なし", "配信日": "2日後 20時", "形式": "テキスト＋ボタン1つ", "クリックで付くタグ": "", "検査": "OK"}, {"メッセージID": "m4_s03", "段階": "4", "入口": "全入口", "テーマ": "S03", "本文（テキスト）": "日中に履くものを選ぶなら、圧のかかり方と履き心地をチェックしてみてください。\nグラマラスパッツは、足首23・ふくらはぎ20・太もも14・お腹まわり13・ウエスト4hPaの段階圧の設計です（【測定条件：事業者に確認】）。吸水速乾・抗菌防臭加工など、日中も快適に履き続けるための8つのポイントがあります✨\nシリーズ累計720万枚（2025年11月時点、シリーズ累計）。", "文字数": 180, "ボタン": "8つのポイントを見る", "遷移先ID": "LP-21", "リンク": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_s03&utm_content=st4#【要設定：パーツ21】", "目的": "選ぶ理由", "根拠にしたデータ": "共通で受ける（S01#1・S01#3）／表現の注意（就寝時に使えると書かない）", "送る条件（KUZEN）": "タグ「テーマ:S03」かつ 段階:2 を配信済み、購入完了なし", "配信日": "5日後 20時", "形式": "テキスト＋ボタン1つ（後に ins_重視）", "クリックで付くタグ": "関心:快適さ", "検査": "注意：空欄あり（【事業者に確認】）"}, {"メッセージID": "m5_s03", "段階": "5", "入口": "全入口", "テーマ": "S03", "本文（テキスト）": "日中のケアから始めてみたい方へ☀️\nグラマラスパッツは、シリーズ累計720万枚（2025年11月時点、シリーズ累計）の補整インナーです。\n就寝時の使用は表示していないので、寝るときは就寝用と表示されたものをお使いください。", "文字数": 109, "ボタン": "詳しく見る", "遷移先ID": "LP-8", "リンク": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_s03&utm_content=st5#【要設定：パーツ8】", "目的": "背中を押す", "根拠にしたデータ": "条件 S03_R（実績）／表現の注意（寝ながら履けると書かない）", "送る条件（KUZEN）": "タグ「テーマ:S03」かつ 段階:4 を配信済み、購入完了なし", "配信日": "7日後 20時", "形式": "テキスト＋ボタン1つ（後に ins_ペルソナ）", "クリックで付くタグ": "関心:サイズ", "検査": "注意：補整に着用中の注記がない"}, {"メッセージID": "m6_s03", "段階": "6", "入口": "全入口", "テーマ": "S03", "本文（テキスト）": "「夜のケア」のヒントをお届けします🌙\n寒くなると、脚の冷えや重だるさが気になる方が増える時期です。\n寝るときは就寝用と表示されたものを、日中は日中用を——使う時間帯で分けてみてくださいね。痛み・しびれが出たら、すぐに脱いでください。", "文字数": 114, "ボタン": "グラマラスパッツを見る", "遷移先ID": "LP-TOP", "リンク": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_s03&utm_content=st6", "目的": "後追い", "根拠にしたデータ": "CEP 時期（11月・12月）・次の行動（S03）", "送る条件（KUZEN）": "タグ「テーマ:S03」かつ 段階:5 を配信済み、購入完了なし", "配信日": "14日後 20時（以降は月2回まで）", "形式": "テキスト＋ボタン1つ", "クリックで付くタグ": "", "検査": "OK"}, {"メッセージID": "m1_c04", "段階": "1", "入口": "全入口", "テーマ": "C04", "本文（テキスト）": "運動や食事制限なしで体型が変わったら……と思う一方で、「履くだけ」の表示は本当？と気になりますよね。\n迷うのは自然なことです。同じように感じている方の身体の悩みをまとめました。", "文字数": 87, "ボタン": "ほかの方の悩みを見る", "遷移先ID": "LP-12", "リンク": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_c04&utm_content=st1#【要設定：パーツ12】", "目的": "共感", "根拠にしたデータ": "ブリーフ07・CEP 生の声（C04）", "送る条件（KUZEN）": "タグ「テーマ:C04」かつ 段階:0 を配信済み、購入完了なし", "配信日": "翌日 20時", "形式": "テキスト＋ボタン1つ（後に ins_悩み）", "クリックで付くタグ": "関心:口コミ", "検査": "OK"}, {"メッセージID": "m2_c04", "段階": "2", "入口": "全入口", "テーマ": "C04", "本文（テキスト）": "ダイエット中は、体重だけでなく見た目のラインも気になりますよね。\n体づくりは運動と食事で、見た目のラインは履くもので整える——役割を分けると、ぐっと続けやすくなります✨\n※履くもので整うのは着用中のラインです。", "文字数": 103, "ボタン": "整える部位を見る", "遷移先ID": "LP-18", "リンク": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_c04&utm_content=st2#【要設定：パーツ18】", "目的": "先回り", "根拠にしたデータ": "CEP 次の行動（S01・C07・C01）", "送る条件（KUZEN）": "タグ「テーマ:C04」かつ 段階:1 を配信済み、購入完了なし", "配信日": "2日後 20時", "形式": "テキスト＋ボタン1つ", "クリックで付くタグ": "関心:着圧", "検査": "OK"}, {"メッセージID": "m4_c04", "段階": "4", "入口": "全入口", "テーマ": "C04", "本文（テキスト）": "グラマラスパッツは、くびれ・お腹・骨盤・お尻・太もも・ふくらはぎの6つの設計で、下半身のラインをまるごと補整します✨\nシリーズ累計720万枚（2025年11月時点、シリーズ累計）。\n※着用中の補整作用です。", "文字数": 101, "ボタン": "6つの設計を見る", "遷移先ID": "LP-31", "リンク": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_c04&utm_content=st4#【要設定：パーツ31】", "目的": "選ぶ理由", "根拠にしたデータ": "条件 C04_R（実績）・事実（形・丈・部位の機能）", "送る条件（KUZEN）": "タグ「テーマ:C04」かつ 段階:2 を配信済み、購入完了なし", "配信日": "5日後 20時", "形式": "テキスト＋ボタン1つ（後に ins_重視）", "クリックで付くタグ": "関心:着圧", "検査": "OK"}, {"メッセージID": "m5_c04", "段階": "5", "入口": "全入口", "テーマ": "C04", "本文（テキスト）": "まとめて試したい方へ🎁\n3着＋1着無料（13,068円・税込）、5着＋2着無料（21,978円・税込）のセットは送料無料です。\n到着から30日以内の未開封品は、サイズ交換もできます（返送料はお客様負担）。", "文字数": 100, "ボタン": "セットを見る", "遷移先ID": "LP-7", "リンク": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_c04&utm_content=st5#【要設定：パーツ7】", "目的": "背中を押す", "根拠にしたデータ": "条件 C04_O（今の内容のまま伝える）・事実（価格（セット）・オファー）", "送る条件（KUZEN）": "タグ「テーマ:C04」かつ 段階:4 を配信済み、購入完了なし", "配信日": "7日後 20時", "形式": "テキスト＋ボタン1つ（後に ins_ペルソナ）", "クリックで付くタグ": "関心:価格", "検査": "OK"}, {"メッセージID": "m6_c04", "段階": "6", "入口": "全入口", "テーマ": "C04", "本文（テキスト）": "「ダイエット中の体型」のヒントをお届けします💡\n体づくりは運動と食事、見た目のラインは履くもの——役割を分けて、無理なく続けてみてくださいね。\n履くもので整うのは着用中のラインです。", "文字数": 89, "ボタン": "グラマラスパッツを見る", "遷移先ID": "LP-TOP", "リンク": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_c04&utm_content=st6", "目的": "後追い", "根拠にしたデータ": "CEP 時期（11月）・次の行動（C04）", "送る条件（KUZEN）": "タグ「テーマ:C04」かつ 段階:5 を配信済み、購入完了なし", "配信日": "14日後 20時（以降は月2回まで）", "形式": "テキスト＋ボタン1つ", "クリックで付くタグ": "", "検査": "OK"}], "差し込み吹き出し": [{"ID": "ins_P2safe", "種類": "ペルソナ", "送る条件（タグ）": "ペルソナ:P2", "段階": "指定 段階0", "送るタイミング": "C01：段階0（C01-0）の直後／C02：段階0（C02-0）の直後／C03：段階0（C03-0）の直後／S01：段階0（S01-0）の直後／S03：段階0（S03-0）の直後／C04：段階0（C04-0）の直後", "本文": "妊娠中・産後の方は、着圧アイテムを使う前に、かかりつけの医師・助産師にご相談ください。", "ボタン": "", "遷移先ID": "", "リンク": "", "メモ": "段階0。診断結果カード → 結果（悩み）→ 結果（重視）→ この順", "検査": "OK"}, {"ID": "ins_P1", "種類": "ペルソナ", "送る条件（タグ）": "ペルソナ:P1", "段階": "選択 段階5", "送るタイミング": "C01：段階5（C01-5）の直後／C02：段階5（C02-5）の直後／C03：段階5（C03-5）の直後／S01：段階5（S01-5）の直後／S03：段階5（S03-5）の直後／C04：段階5（C04-5）の直後", "本文": "まずは日中の数時間から履いてみると、続けやすいですよ。きつい・痛いと感じたら、無理せず脱いでくださいね。", "ボタン": "", "遷移先ID": "", "リンク": "", "メモ": "段階5（選択TSVの差し込み。前の版は段階4）", "検査": "OK"}, {"ID": "ins_P2", "種類": "ペルソナ", "送る条件（タグ）": "ペルソナ:P2", "段階": "選択 段階5", "送るタイミング": "C01：段階5（C01-5）の直後／C02：段階5（C02-5）の直後／C03：段階5（C03-5）の直後／S01：段階5（S01-5）の直後／S03：段階5（S03-5）の直後／C04：段階5（C04-5）の直後", "本文": "体調は日によって変わります。妊娠中・産後は、医師・助産師に相談しながら、無理のない範囲でお使いください。", "ボタン": "", "遷移先ID": "", "リンク": "", "メモ": "段階5（選択TSVの差し込み。前の版は段階4）", "検査": "OK"}, {"ID": "ins_c1", "種類": "重視", "送る条件（タグ）": "関心:着圧、または（関心のタグなし かつ 重視:着圧）", "段階": "選択 段階4", "送るタイミング": "C01：段階4（C01-4）の直後／C02：段階4（C02-4）の直後／C03：段階4（C03-4）の直後／S01：段階4（S01-4）の直後／S03：段階4（S03-4）の直後／C04：段階4（C04-4）の直後", "本文": "着圧の強さで選びたい方へ📏 グラマラスパッツの部位ごとの圧（足首23・ふくらはぎ20・太もも14・お腹まわり13・ウエスト4hPa、【測定条件：事業者に確認】）をまとめました。", "ボタン": "着圧の設計を見る", "遷移先ID": "LP-25", "リンク": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_{テーマ}&utm_content=st4#【要設定：パーツ25】", "メモ": "測定条件が分かるまで送らない", "検査": "注意：空欄あり（【事業者に確認】）"}, {"ID": "ins_c2", "種類": "重視", "送る条件（タグ）": "関心:サイズ、または（関心のタグなし かつ 重視:サイズ）", "段階": "選択 段階4", "送るタイミング": "C01：段階4（C01-4）の直後／C02：段階4（C02-4）の直後／C03：段階4（C03-4）の直後／S01：段階4（S01-4）の直後／S03：段階4（S03-4）の直後／C04：段階4（C04-4）の直後", "本文": "サイズで選びたい方へ。S-M〜プラスサイズの4サイズと、身長・ウエスト・ヒップで選べるサイズチャートがあります。到着から30日以内の未開封品は、サイズ交換もできます（返送料はお客様負担）。", "ボタン": "サイズの選び方を見る", "遷移先ID": "LP-6", "リンク": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_{テーマ}&utm_content=st4#【要設定：パーツ6】", "メモ": "", "検査": "OK"}, {"ID": "ins_c3", "種類": "重視", "送る条件（タグ）": "関心:快適さ、または（関心のタグなし かつ 重視:快適さ）", "段階": "選択 段階4", "送るタイミング": "C01：段階4（C01-4）の直後／C02：段階4（C02-4）の直後／C03：段階4（C03-4）の直後／S01：段階4（S01-4）の直後／S03：段階4（S03-4）の直後／C04：段階4（C04-4）の直後", "本文": "普段使いのしやすさで選びたい方へ✨ 破れにくくした股部分、吸水速乾・抗菌防臭の素材、UVカットなど、毎日快適に履くための機能をまとめました。", "ボタン": "機能を見る", "遷移先ID": "LP-21", "リンク": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_{テーマ}&utm_content=st4#【要設定：パーツ21】", "メモ": "", "検査": "OK"}, {"ID": "ins_c4", "種類": "重視", "送る条件（タグ）": "関心:価格、または（関心のタグなし かつ 重視:価格）", "段階": "選択 段階4", "送るタイミング": "C01：段階4（C01-4）の直後／C02：段階4（C02-4）の直後／C03：段階4（C03-4）の直後／S01：段階4（S01-4）の直後／S03：段階4（S03-4）の直後／C04：段階4（C04-4）の直後", "本文": "価格で選びたい方へ。3着＋1着無料のセットは13,068円、5着＋2着無料のセットは21,978円です（いずれも税込・送料無料）。単品の価格は【要確認】。", "ボタン": "セットを見る", "遷移先ID": "LP-7", "リンク": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_{テーマ}&utm_content=st4#【要設定：パーツ7】", "メモ": "単品の価格が分かったら足す", "検査": "注意：空欄あり（【要確認】）"}, {"ID": "ins_c5", "種類": "重視", "送る条件（タグ）": "関心:口コミ、または（関心のタグなし かつ 重視:口コミ）", "段階": "選択 段階4", "送るタイミング": "C01：段階4（C01-4）の直後／C02：段階4（C02-4）の直後／C03：段階4（C03-4）の直後／S01：段階4（S01-4）の直後／S03：段階4（S03-4）の直後／C04：段階4（C04-4）の直後", "本文": "口コミで選びたい方へ😊 シリーズ累計720万枚（2025年11月時点、シリーズ累計）。使った方の声をまとめました（個人の感想です）。", "ボタン": "使った方の声を見る", "遷移先ID": "LP-14", "リンク": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_{テーマ}&utm_content=st4#【要設定：パーツ14】", "メモ": "No.1は使わない", "検査": "OK"}, {"ID": "ins_n1", "種類": "悩み", "送る条件（タグ）": "悩み:半信半疑", "段階": "選択 段階1", "送るタイミング": "C01：段階1（C01-1）の直後／C02：段階1（C02-1）の直後／C03：段階1（C03-1）の直後／S01：段階1（S01-1）の直後／S03：段階1（S03-1）の直後／C04：段階1（C04-1）の直後", "本文": "「本当に変わるのか分からない」と答えてくださった方へ。着圧レギンスでできるのは、履いている間のラインを整えること。口コミや「-○cm」などの表示は、測った条件を確かめてから読むのがおすすめです。", "ボタン": "", "遷移先ID": "", "リンク": "", "メモ": "", "検査": "OK"}, {"ID": "ins_n2", "種類": "悩み", "送る条件（タグ）": "悩み:締めつけ", "段階": "選択 段階1", "送るタイミング": "C01：段階1（C01-1）の直後／C02：段階1（C02-1）の直後／C03：段階1（C03-1）の直後／S01：段階1（S01-1）の直後／S03：段階1（S03-1）の直後／C04：段階1（C04-1）の直後", "本文": "「締めつけが苦しくないか心配」と答えてくださった方へ。着圧アイテムは、足首がいちばん強く、上に行くほど弱くなる段階的な圧が一般的です。痛み・しびれが出たら、すぐに脱いでください。", "ボタン": "", "遷移先ID": "", "リンク": "", "メモ": "", "検査": "OK"}, {"ID": "ins_n3", "種類": "悩み", "送る条件（タグ）": "悩み:続かない", "段階": "選択 段階1", "送るタイミング": "C01：段階1（C01-1）の直後／C02：段階1（C02-1）の直後／C03：段階1（C03-1）の直後／S01：段階1（S01-1）の直後／S03：段階1（S03-1）の直後／C04：段階1（C04-1）の直後", "本文": "「運動や食事が続かない」と答えてくださった方へ。まずは無理なく続けられることを1つだけ、始めてみませんか？履くもので見た目のラインを整えながら、ストレッチなどを少しずつ足していく考え方もありますよ。", "ボタン": "", "遷移先ID": "", "リンク": "", "メモ": "", "検査": "OK"}, {"ID": "res_n1", "種類": "結果（悩み）", "送る条件（タグ）": "悩み:半信半疑", "段階": "選択 段階0", "送るタイミング": "C01：段階0（C01-0）の直後／C02：段階0（C02-0）の直後／C03：段階0（C03-0）の直後／S01：段階0（S01-0）の直後／S03：段階0（S03-0）の直後／C04：段階0（C04-0）の直後", "本文": "「本当に変わるのか分からない」とのこと。明日、表示や口コミの読み方からお届けしますね。", "ボタン": "", "遷移先ID": "", "リンク": "", "メモ": "診断結果カードの直後。翌日の ins_n1 の予告", "検査": "OK"}, {"ID": "res_n2", "種類": "結果（悩み）", "送る条件（タグ）": "悩み:締めつけ", "段階": "選択 段階0", "送るタイミング": "C01：段階0（C01-0）の直後／C02：段階0（C02-0）の直後／C03：段階0（C03-0）の直後／S01：段階0（S01-0）の直後／S03：段階0（S03-0）の直後／C04：段階0（C04-0）の直後", "本文": "「締めつけが心配」とのこと。明日、圧のかかり方と使うときの注意からお届けしますね。", "ボタン": "", "遷移先ID": "", "リンク": "", "メモ": "診断結果カードの直後。翌日の ins_n2 の予告", "検査": "OK"}, {"ID": "res_n3", "種類": "結果（悩み）", "送る条件（タグ）": "悩み:続かない", "段階": "選択 段階0", "送るタイミング": "C01：段階0（C01-0）の直後／C02：段階0（C02-0）の直後／C03：段階0（C03-0）の直後／S01：段階0（S01-0）の直後／S03：段階0（S03-0）の直後／C04：段階0（C04-0）の直後", "本文": "「運動や食事が続かない」とのこと。明日、無理なく続けるための考え方からお届けしますね。", "ボタン": "", "遷移先ID": "", "リンク": "", "メモ": "診断結果カードの直後。翌日の ins_n3 の予告", "検査": "OK"}, {"ID": "res_c1", "種類": "結果（重視）", "送る条件（タグ）": "重視:着圧", "段階": "選択 段階0", "送るタイミング": "C01：段階0（C01-0）の直後／C02：段階0（C02-0）の直後／C03：段階0（C03-0）の直後／S01：段階0（S01-0）の直後／S03：段階0（S03-0）の直後／C04：段階0（C04-0）の直後", "本文": "着圧の強さを重視するあなたへ。部位ごとの圧のかかり方は、こちらで確かめられます！", "ボタン": "着圧の設計を見る", "遷移先ID": "LP-25", "リンク": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_{テーマ}&utm_content=st0#【要設定：パーツ25】", "メモ": "クリックで 関心:着圧", "検査": "OK"}, {"ID": "res_c2", "種類": "結果（重視）", "送る条件（タグ）": "重視:サイズ", "段階": "選択 段階0", "送るタイミング": "C01：段階0（C01-0）の直後／C02：段階0（C02-0）の直後／C03：段階0（C03-0）の直後／S01：段階0（S01-0）の直後／S03：段階0（S03-0）の直後／C04：段階0（C04-0）の直後", "本文": "サイズを重視するあなたへ。身長・ウエスト・ヒップで選べるサイズチャートは、こちらです！", "ボタン": "サイズの選び方を見る", "遷移先ID": "LP-6", "リンク": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_{テーマ}&utm_content=st0#【要設定：パーツ6】", "メモ": "クリックで 関心:サイズ", "検査": "OK"}, {"ID": "res_c3", "種類": "結果（重視）", "送る条件（タグ）": "重視:快適さ", "段階": "選択 段階0", "送るタイミング": "C01：段階0（C01-0）の直後／C02：段階0（C02-0）の直後／C03：段階0（C03-0）の直後／S01：段階0（S01-0）の直後／S03：段階0（S03-0）の直後／C04：段階0（C04-0）の直後", "本文": "履き心地を重視するあなたへ。毎日快適に履くための機能は、こちらにまとめています！", "ボタン": "機能を見る", "遷移先ID": "LP-21", "リンク": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_{テーマ}&utm_content=st0#【要設定：パーツ21】", "メモ": "クリックで 関心:快適さ", "検査": "OK"}, {"ID": "res_c4", "種類": "結果（重視）", "送る条件（タグ）": "重視:価格", "段階": "選択 段階0", "送るタイミング": "C01：段階0（C01-0）の直後／C02：段階0（C02-0）の直後／C03：段階0（C03-0）の直後／S01：段階0（S01-0）の直後／S03：段階0（S03-0）の直後／C04：段階0（C04-0）の直後", "本文": "価格を重視するあなたへ。セットの価格は、こちらで確かめられます！", "ボタン": "セットを見る", "遷移先ID": "LP-7", "リンク": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_{テーマ}&utm_content=st0#【要設定：パーツ7】", "メモ": "クリックで 関心:価格", "検査": "OK"}, {"ID": "res_c5", "種類": "結果（重視）", "送る条件（タグ）": "重視:口コミ", "段階": "選択 段階0", "送るタイミング": "C01：段階0（C01-0）の直後／C02：段階0（C02-0）の直後／C03：段階0（C03-0）の直後／S01：段階0（S01-0）の直後／S03：段階0（S03-0）の直後／C04：段階0（C04-0）の直後", "本文": "口コミを重視するあなたへ。使った方の声は、こちらです（個人の感想です）。", "ボタン": "使った方の声を見る", "遷移先ID": "LP-14", "リンク": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_{テーマ}&utm_content=st0#【要設定：パーツ14】", "メモ": "クリックで 関心:口コミ", "検査": "OK"}, {"ID": "ins_inv", "種類": "誘い", "送る条件（タグ）": "行動:診断完了 なし", "段階": "選択 段階1", "送るタイミング": "C01：段階1（C01-1）の直後／C02：段階1（C02-1）の直後／C03：段階1（C03-1）の直後／S01：段階1（S01-1）の直後／S03：段階1（S03-1）の直後／C04：段階1（C04-1）の直後", "本文": "まだ診断に答えていない方へ✨ あなたにぴったりのケアの考え方を、30秒の診断でお届けします。4つの質問に、ボタンで答えるだけでOKです。\n回答は、お届けする内容を選ぶためだけに使います。", "ボタン": "診断する", "遷移先ID": "", "リンク": "", "メモ": "段階1の直後に、診断していない人へもう一度だけ誘う（入口は診断だけになったため 入口:不安Q&A の条件を外した）", "検査": "OK"}], "遷移先コンテンツ": [{"ID": "LP-TOP", "コンテンツ": "LP：トップ", "作り方": "既存のLP", "リンク（雛形）": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_{テーマ}&utm_content=st{段階}", "使うメッセージ": "m6_c01、m6_c02、m6_c03、m6_s01、m6_s03、m6_c04", "補う条件": "", "中身（下書き）": "LPのトップ", "検査": "OK"}, {"ID": "LP-6", "コンテンツ": "LP：サイズの選び方（SIZE CHART）（クリックで 関心:サイズ）", "作り方": "既存のLP（アンカーを付ける）（パーツ6：あなたに合った着圧スパッツの選び方 SIZE CHART）", "リンク（雛形）": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_{テーマ}&utm_content=st{段階}#【要設定：パーツ6】", "使うメッセージ": "m2_c02、m2_s01、ins_c2、res_c2", "補う条件": "", "中身（下書き）": "LPの該当箇所にアンカーを付けて、リンク先にする", "検査": "OK"}, {"ID": "LP-7", "コンテンツ": "LP：セット価格（クリックで 関心:価格）", "作り方": "既存のLP（アンカーを付ける）（パーツ7：セット購入で最大2着分が無料！）", "リンク（雛形）": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_{テーマ}&utm_content=st{段階}#【要設定：パーツ7】", "使うメッセージ": "m5_c01、m5_c03、m5_s01、m5_c04、ins_c4、res_c4", "補う条件": "", "中身（下書き）": "LPの該当箇所にアンカーを付けて、リンク先にする", "検査": "OK"}, {"ID": "LP-12", "コンテンツ": "LP：引き締めたい悩みの調査（クリックで 関心:口コミ）", "作り方": "既存のLP（アンカーを付ける）（パーツ12：引き締めたいと思う身体の悩みは？）", "リンク（雛形）": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_{テーマ}&utm_content=st{段階}#【要設定：パーツ12】", "使うメッセージ": "m1_c01、m1_c03、m1_s03、m1_c04", "補う条件": "", "中身（下書き）": "LPの該当箇所にアンカーを付けて、リンク先にする", "検査": "OK"}, {"ID": "LP-14", "コンテンツ": "LP：口コミ（Instagram）（クリックで 関心:口コミ）", "作り方": "既存のLP（アンカーを付ける）（パーツ14：Instagramでの投稿数〇万件突破！）", "リンク（雛形）": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_{テーマ}&utm_content=st{段階}#【要設定：パーツ14】", "使うメッセージ": "ins_c5、res_c5", "補う条件": "", "中身（下書き）": "LPの該当箇所にアンカーを付けて、リンク先にする（個人の感想の注記）", "検査": "OK"}, {"ID": "LP-18", "コンテンツ": "LP：補整する部位（クリックで 関心:着圧）", "作り方": "既存のLP（アンカーを付ける）（パーツ18：女性のスタイル悩みに応えてしっかり補整してくれるから！）", "リンク（雛形）": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_{テーマ}&utm_content=st{段階}#【要設定：パーツ18】", "使うメッセージ": "m2_c01、m2_c04", "補う条件": "", "中身（下書き）": "LPの該当箇所にアンカーを付けて、リンク先にする", "検査": "OK"}, {"ID": "LP-19", "コンテンツ": "LP：お客様の声（苦しいのはイヤ等）（クリックで 関心:口コミ）", "作り方": "既存のLP（アンカーを付ける）（パーツ19：しかし一方でこのようなお声も）", "リンク（雛形）": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_{テーマ}&utm_content=st{段階}#【要設定：パーツ19】", "使うメッセージ": "m1_c02", "補う条件": "", "中身（下書き）": "LPの該当箇所にアンカーを付けて、リンク先にする", "検査": "OK"}, {"ID": "LP-21", "コンテンツ": "LP：8つのPOINT（クリックで 関心:快適さ）", "作り方": "既存のLP（アンカーを付ける）（パーツ21：POINT（8つ））", "リンク（雛形）": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_{テーマ}&utm_content=st{段階}#【要設定：パーツ21】", "使うメッセージ": "m4_s01、m4_s03、ins_c3、res_c3", "補う条件": "", "中身（下書き）": "LPの該当箇所にアンカーを付けて、リンク先にする", "検査": "OK"}, {"ID": "LP-25", "コンテンツ": "LP：部位ごとの段階圧（クリックで 関心:着圧）", "作り方": "既存のLP（アンカーを付ける）（パーツ25：部位に適した段階圧設計を採用！）", "リンク（雛形）": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_{テーマ}&utm_content=st{段階}#【要設定：パーツ25】", "使うメッセージ": "m4_c02、ins_c1、res_c1", "補う条件": "", "中身（下書き）": "LPの該当箇所にアンカーを付けて、リンク先にする（測定条件の記載がない【要確認】）", "検査": "注意：空欄あり（【要確認】）"}, {"ID": "LP-28", "コンテンツ": "LP：6つのアプローチ（クリックで 関心:着圧）", "作り方": "既存のLP（アンカーを付ける）（パーツ28：独自開発の設計が美シルエットに導く6つのアプローチ）", "リンク（雛形）": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_{テーマ}&utm_content=st{段階}#【要設定：パーツ28】", "使うメッセージ": "m4_c03", "補う条件": "", "中身（下書き）": "LPの該当箇所にアンカーを付けて、リンク先にする", "検査": "OK"}, {"ID": "LP-29", "コンテンツ": "LP：テーピング加工（クリックで 関心:着圧）", "作り方": "既存のLP（アンカーを付ける）（パーツ29：独自設計のテーピング加工）", "リンク（雛形）": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_{テーマ}&utm_content=st{段階}#【要設定：パーツ29】", "使うメッセージ": "m4_c01", "補う条件": "", "中身（下書き）": "LPの該当箇所にアンカーを付けて、リンク先にする", "検査": "OK"}, {"ID": "LP-31", "コンテンツ": "LP：6つの着圧設計（部位）（クリックで 関心:着圧）", "作り方": "既存のLP（アンカーを付ける）（パーツ31：6つの着圧設計が引き締めたいところをすべて補整して美しいスタイルに！）", "リンク（雛形）": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_{テーマ}&utm_content=st{段階}#【要設定：パーツ31】", "使うメッセージ": "m2_c03、m4_c04", "補う条件": "", "中身（下書き）": "LPの該当箇所にアンカーを付けて、リンク先にする", "検査": "OK"}, {"ID": "LP-5", "コンテンツ": "LP：ユーザー体験企画の声（クリックで 関心:口コミ）", "作り方": "既存のLP（アンカーを付ける）（パーツ5：実際にユーザー様体験企画で大絶賛！）", "リンク（雛形）": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_{テーマ}&utm_content=st{段階}#【要設定：パーツ5】", "使うメッセージ": "m1_s01", "補う条件": "", "中身（下書き）": "LPの該当箇所にアンカーを付けて、リンク先にする", "検査": "OK"}, {"ID": "LP-8", "コンテンツ": "LP：30日間サイズ交換（クリックで 関心:サイズ）", "作り方": "既存のLP（アンカーを付ける）（パーツ8：安心の30日間サイズ交換保証付き）", "リンク（雛形）": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_{テーマ}&utm_content=st{段階}#【要設定：パーツ8】", "使うメッセージ": "m5_c02、m5_s03", "補う条件": "", "中身（下書き）": "LPの該当箇所にアンカーを付けて、リンク先にする", "検査": "OK"}, {"ID": "LP-20", "コンテンツ": "LP：快適さの追求（スタイル補整）", "作り方": "既存のLP（アンカーを付ける）（パーツ20：かつてない快適さを追求して スタイル補整機能をグレードアップ）", "リンク（雛形）": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_{テーマ}&utm_content=st{段階}#【要設定：パーツ20】", "使うメッセージ": "m2_s03", "補う条件": "", "中身（下書き）": "LPの該当箇所にアンカーを付けて、リンク先にする（パーツ内の効能の表示にはLINEで触れない）", "検査": "OK"}, {"ID": "G-C01", "コンテンツ": "ガイド：脚のラインを整えたい方へ", "作り方": "新規（LINE内カード：Flexメッセージ。見出し＋本文、画像は任意。診断結果カードのボタンをポストバックにし、押されたらKUZENでこのカードを返す。Flexの下書きは ch/line/flex/<ID>.json）", "リンク（雛形）": "ポストバック → Flex（flex/G-C01.json）", "使うメッセージ": "R-C01", "補う条件": "", "中身（下書き）": "脚のケアは、運動・ストレッチ・マッサージ・履くものの「組み合わせ」で考えるのがおすすめです✨\n・運動・ストレッチ：脚そのものに働きかける土台\n・マッサージ：重だるい日のケア\n・着圧レギンス：履いている間のラインを整える役割\n※着圧レギンスによる補整は着用中のものです。", "検査": "OK"}, {"ID": "G-C02", "コンテンツ": "ガイド：足のむくみが気になる方へ", "作り方": "新規（LINE内カード：Flexメッセージ。見出し＋本文、画像は任意。診断結果カードのボタンをポストバックにし、押されたらKUZENでこのカードを返す。Flexの下書きは ch/line/flex/<ID>.json）", "リンク（雛形）": "ポストバック → Flex（flex/G-C02.json）", "使うメッセージ": "R-C02", "補う条件": "", "中身（下書き）": "むくみやすいのは、長時間の立ち仕事や座りっぱなし、移動のあとです。\n着圧アイテムを使うときは、サイズが合うものを選び、痛み・しびれが出たらすぐ脱いでください。\n症状が続く・痛みがある場合は、着圧で様子を見ずに医師にご相談ください。", "検査": "OK"}, {"ID": "G-C03", "コンテンツ": "ガイド：下半身全体を整えたい方へ", "作り方": "新規（LINE内カード：Flexメッセージ。見出し＋本文、画像は任意。診断結果カードのボタンをポストバックにし、押されたらKUZENでこのカードを返す。Flexの下書きは ch/line/flex/<ID>.json）", "リンク（雛形）": "ポストバック → Flex（flex/G-C03.json）", "使うメッセージ": "R-C03", "補う条件": "", "中身（下書き）": "下半身は、お尻だけでなく太もも・ふくらはぎもあわせて考えると、ぐっと続けやすくなります。\n体づくりは運動・ストレッチで、見た目のラインは履くもので整える——そんな分け方もおすすめです✨\n※履くもので整うのは着用中のラインです。", "検査": "OK"}, {"ID": "G-S01", "コンテンツ": "ガイド：着圧レギンスを選ぶときの3つの基準", "作り方": "新規（LINE内カード：Flexメッセージ。見出し＋本文、画像は任意。診断結果カードのボタンをポストバックにし、押されたらKUZENでこのカードを返す。Flexの下書きは ch/line/flex/<ID>.json）", "リンク（雛形）": "ポストバック → Flex（flex/G-S01.json）", "使うメッセージ": "R-S01", "補う条件": "", "中身（下書き）": "まずはこの3つをチェック💡\n① 着圧の強さの表示があるか\n② 足首から上へ弱くなる、段階的な圧か\n③ サイズが合うか（きつすぎるものは避ける）\n寝るときに使いたい場合は、就寝用と表示されたものを選んでください。", "検査": "OK"}, {"ID": "G-S03", "コンテンツ": "ガイド：寝るときに着圧を使う前に", "作り方": "新規（LINE内カード：Flexメッセージ。見出し＋本文、画像は任意。診断結果カードのボタンをポストバックにし、押されたらKUZENでこのカードを返す。Flexの下書きは ch/line/flex/<ID>.json）", "リンク（雛形）": "ポストバック → Flex（flex/G-S03.json）", "使うメッセージ": "R-S03", "補う条件": "", "中身（下書き）": "・寝るときは、就寝用と表示されたものを選ぶ\n・日中用を履いたまま寝ない\n・痛み・しびれが出たら、すぐに脱ぐ\n日中は日中用で見た目のラインを整え、夜は締めつけずに休む、という分け方もあります。\n※グラマラスパッツは就寝時の使用を表示していません。", "検査": "OK"}, {"ID": "G-C04", "コンテンツ": "ガイド：ダイエット中に着圧を使う考え方", "作り方": "新規（LINE内カード：Flexメッセージ。見出し＋本文、画像は任意。診断結果カードのボタンをポストバックにし、押されたらKUZENでこのカードを返す。Flexの下書きは ch/line/flex/<ID>.json）", "リンク（雛形）": "ポストバック → Flex（flex/G-C04.json）", "使うメッセージ": "R-C04", "補う条件": "", "中身（下書き）": "・着圧で整うのは、履いている間の見た目のライン\n・脂肪を減らすのは、運動と食事\n・広告の「-○cm」などの表示は、どんな条件で測ったかを確かめてから読む\n役割を分けて、無理なく続けられる組み合わせを見つけてくださいね✨", "検査": "OK"}], "LPとの対応": [{"LPのパーツ": 1, "パーツ種別": "メインビジュアル", "テーマ": "C01・C03・C07", "関心タグ": "", "見出し（原文）": "オールインワンの補整力×履き心地", "要点（原文）": "シリーズ累計720万枚突破・楽天ジャンル賞・楽天215冠・Qoo10 AWARDS。待望のリニューアル8つのNEW SPEC。履いた瞬間痩せ見え。気になる悩みをまとめてシェイプ", "LINEでの使い道": "LP-1（未使用）", "注意": "LINEでは使わない語：痩"}, {"LPのパーツ": 2, "パーツ種別": "購入導線・フッター", "テーマ": "", "関心タグ": "", "見出し（原文）": "グレードアップしたグラマラスパッツを今すぐ購入する", "要点（原文）": "まとめ買いで最大2着無料（5着+2着セット）", "LINEでの使い道": "LP-2（未使用）", "注意": ""}, {"LPのパーツ": 3, "パーツ種別": "特長", "テーマ": "C05・S06", "関心タグ": "", "見出し（原文）": "皆さまのお声から改良！“王道”オールインワン加圧インナーがリニューアル", "要点（原文）": "股部分を改良（破れにくい）／足首までフィット／2サイズ追加で全4サイズ／黄金比設計の段階圧／美容成分CICAを生地に配合", "LINEでの使い道": "LP-3（未使用）", "注意": ""}, {"LPのパーツ": 4, "パーツ種別": "機能一覧", "テーマ": "S05", "関心タグ": "", "見出し（原文）": "さらに嬉しい機能も追加！", "要点（原文）": "抗菌防臭加工／吸水速乾素材／UVカット99.9%・UPF50+", "LINEでの使い道": "LP-4（未使用）", "注意": ""}, {"LPのパーツ": 5, "パーツ種別": "口コミ", "テーマ": "C01", "関心タグ": "口コミ", "見出し（原文）": "実際にユーザー様体験企画で大絶賛！", "要点（原文）": "リニューアル版が良いと回答した方100%。旧タイプより足首まで細く見える、破れやすく他社に変えたがまた使いたい", "LINEでの使い道": "LP-5（m1_s01）", "注意": ""}, {"LPのパーツ": 6, "パーツ種別": "商品選択ガイド", "テーマ": "C05", "関心タグ": "サイズ", "見出し（原文）": "あなたに合った着圧スパッツの選び方 SIZE CHART", "要点（原文）": "S-M〜プラスサイズの身長・ウエスト・ヒップ。身長・体重を入れるとおすすめのサイズが分かる", "LINEでの使い道": "LP-6（m2_c02、m2_s01、ins_c2、res_c2）", "注意": ""}, {"LPのパーツ": 7, "パーツ種別": "商品・価格カード", "テーマ": "", "関心タグ": "価格", "見出し（原文）": "セット購入で最大2着分が無料！", "要点（原文）": "8割以上が3枚SET。3着+1着無料 11,880円（税別）・1枚あたり2,970円／5着+2着無料 19,980円（税別）・1枚あたり2,854円。送料無料", "LINEでの使い道": "LP-7（m5_c01、m5_c03、m5_s01、m5_c04、ins_c4、res_c4）", "注意": ""}, {"LPのパーツ": 8, "パーツ種別": "商品・価格カード", "テーマ": "C05", "関心タグ": "サイズ", "見出し（原文）": "安心の30日間サイズ交換保証付き", "要点（原文）": "到着から30日以内の未開封品は枚数に関係なくサイズ交換可。返送料はお客様負担", "LINEでの使い道": "LP-8（m5_c02、m5_s03）", "注意": ""}, {"LPのパーツ": 9, "パーツ種別": "権威づけ", "テーマ": "", "関心タグ": "口コミ", "見出し（原文）": "シリーズ累計販売枚数720万0,000枚突破", "要点（原文）": "楽天デイリー1位・ジャンル賞、Qoo10累積金額順2位、Amazonベストセラー・おすすめ", "LINEでの使い道": "LP-9（未使用）", "注意": ""}, {"LPのパーツ": 10, "パーツ種別": "権威づけ", "テーマ": "C01", "関心タグ": "", "見出し（原文）": "美容分野の専門家100名が選ぶ着圧レギンス部門でNo.1", "要点（原文）": "ボディメイクに使いたい・脚がきれいに見える・コスパなど6項目で第1位", "LINEでの使い道": "LP-10（未使用）", "注意": "LINEでは使わない語：No.1"}, {"LPのパーツ": 11, "パーツ種別": "権威づけ", "テーマ": "C07・C01", "関心タグ": "", "見出し（原文）": "体のことを熟知する専門トレーナーも推薦！体型を変える優れたスパッツです", "要点（原文）": "ストレッチ屋さん代表のコメント：履くだけでくびれから脚にかけて6個の機能", "LINEでの使い道": "LP-11（未使用）", "注意": ""}, {"LPのパーツ": 12, "パーツ種別": "キャッチコピー", "テーマ": "C03・C07", "関心タグ": "口コミ", "見出し（原文）": "引き締めたいと思う身体の悩みは？", "要点（原文）": "1位下半身の太さ31%／2位ブヨブヨな贅肉／3位垂れたお尻／4位ウエスト付近。解消に使っているのは着圧アイテム約60%", "LINEでの使い道": "LP-12（m1_c01、m1_c03、m1_s03、m1_c04）", "注意": "LINEでは使わない語：解消"}, {"LPのパーツ": 13, "パーツ種別": "キャッチコピー", "テーマ": "", "関心タグ": "", "見出し（原文）": "そんな悩みにアプローチするオススメの機能性インナーは グラマラスパッツ一択！", "要点（原文）": "", "LINEでの使い道": "LP-13（未使用）", "注意": ""}, {"LPのパーツ": 14, "パーツ種別": "口コミ", "テーマ": "C06・C05・S03・S02", "関心タグ": "口コミ", "見出し（原文）": "Instagramでの投稿数〇万件突破！", "要点（原文）": "産後から使っている／デニムの下に／宅トレ中に／太めな人ほどプラスサイズが嬉しい／寝る時も履いていられそう", "LINEでの使い道": "LP-14（ins_c5、res_c5）", "注意": ""}, {"LPのパーツ": 15, "パーツ種別": "口コミ", "テーマ": "C05", "関心タグ": "口コミ", "見出し（原文）": "公式ECサイトでも高評価の口コミが盛りだくさん", "要点（原文）": "お風呂以外ずっと履いている／在宅勤務で太ってしまい、元に戻れるよう頑張る", "LINEでの使い道": "LP-15（未使用）", "注意": ""}, {"LPのパーツ": 16, "パーツ種別": "権威づけ", "テーマ": "", "関心タグ": "", "見出し（原文）": "展示会にも多数出展しております！", "要点（原文）": "Rakuten GirlsAward 2024・SAITAMA子育てフェスタ・恵比寿ガーデンプレイス", "LINEでの使い道": "LP-16（未使用）", "注意": ""}, {"LPのパーツ": 17, "パーツ種別": "権威づけ", "テーマ": "C01・C07", "関心タグ": "", "見出し（原文）": "有名女性誌でも多数掲載！", "要点（原文）": "MORE・JJ・CLASSY・ar ほか。美脚・くびれを作る話題の多機能加圧インナー", "LINEでの使い道": "LP-17（未使用）", "注意": "LINEでは使わない語：女性"}, {"LPのパーツ": 18, "パーツ種別": "特長", "テーマ": "C03・C01", "関心タグ": "着圧", "見出し（原文）": "女性のスタイル悩みに応えてしっかり補整してくれるから！", "要点（原文）": "ググっと持ち上げるヒップライン／引き締める／太ももラインをスラっと補整", "LINEでの使い道": "LP-18（m2_c01、m2_c04）", "注意": "LINEでは使わない語：女性"}, {"LPのパーツ": 19, "パーツ種別": "キャッチコピー", "テーマ": "S06", "関心タグ": "口コミ", "見出し（原文）": "しかし一方でこのようなお声も", "要点（原文）": "もっと丈夫に／着圧が強すぎて苦しいのは正直イヤ／普段使いでもっと動きやすく", "LINEでの使い道": "LP-19（m1_c02）", "注意": ""}, {"LPのパーツ": 20, "パーツ種別": "キャッチコピー", "テーマ": "", "関心タグ": "", "見出し（原文）": "かつてない快適さを追求して スタイル補整機能をグレードアップ", "要点（原文）": "筋肉活動量もサポート", "LINEでの使い道": "LP-20（m2_s03）", "注意": "LINEでは使わない語：筋肉活動量"}, {"LPのパーツ": 21, "パーツ種別": "機能一覧", "テーマ": "C05・S06・S05", "関心タグ": "快適さ", "見出し（原文）": "POINT（8つ）", "要点（原文）": "股部分改良／足首までフィット／全4サイズ／黄金比設計の段階圧／CICA／抗菌防臭／吸水速乾／UVカット", "LINEでの使い道": "LP-21（m4_s01、m4_s03、ins_c3、res_c3）", "注意": ""}, {"LPのパーツ": 22, "パーツ種別": "技術", "テーマ": "", "関心タグ": "", "見出し（原文）": "股部分の設計を改良！", "要点（原文）": "股の摩擦で破れる声に対し、股部分を改良・内側の素材をブラックに統一・伸縮率1.5倍", "LINEでの使い道": "LP-22（未使用）", "注意": ""}, {"LPのパーツ": 23, "パーツ種別": "技術", "テーマ": "C01", "関心タグ": "", "見出し（原文）": "足首にまでフィット感を追加！", "要点（原文）": "足首のたるみをなくし細く見せたい足首まで着圧", "LINEでの使い道": "LP-23（未使用）", "注意": ""}, {"LPのパーツ": 24, "パーツ種別": "商品選択ガイド", "テーマ": "C05", "関心タグ": "サイズ", "見出し（原文）": "新たに2サイズを追加！", "要点（原文）": "私の体型に合ったサイズがない声に対し、S-Mとプラスサイズを追加し4サイズ展開", "LINEでの使い道": "LP-24（未使用）", "注意": ""}, {"LPのパーツ": 25, "パーツ種別": "技術", "テーマ": "S06・C07", "関心タグ": "着圧", "見出し（原文）": "部位に適した段階圧設計を採用！", "要点（原文）": "ウエスト4・お腹まわり13・太もも14・ふくらはぎ20・足首23hPa。お腹だけがキツい声に対応", "LINEでの使い道": "LP-25（m4_c02、ins_c1、res_c1）", "注意": ""}, {"LPのパーツ": 26, "パーツ種別": "成分", "テーマ": "", "関心タグ": "", "見出し（原文）": "生地に美容成分CICAを配合！", "要点（原文）": "着圧以外にも同時にできたら…の声に。肌悩みの根源にアプローチ", "LINEでの使い道": "LP-26（未使用）", "注意": ""}, {"LPのパーツ": 27, "パーツ種別": "機能一覧", "テーマ": "S05", "関心タグ": "快適さ", "見出し（原文）": "汗やニオイ、紫外線にも徹底対策！", "要点（原文）": "抗菌防臭加工／吸水速乾素材／UVカット99.9%・UPF50+", "LINEでの使い道": "LP-27（未使用）", "注意": ""}, {"LPのパーツ": 28, "パーツ種別": "技術", "テーマ": "C07・C03", "関心タグ": "着圧", "見出し（原文）": "独自開発の設計が美シルエットに導く6つのアプローチ", "要点（原文）": "くびれを作る（特殊ダイヤデザイン）／ポッコリお腹をシェイプ（ハイウエスト）／骨盤をサポート（360度）／お尻を丸く整えシェイプアップ", "LINEでの使い道": "LP-28（m4_c03）", "注意": ""}, {"LPのパーツ": 29, "パーツ種別": "技術", "テーマ": "C01", "関心タグ": "着圧", "見出し（原文）": "独自設計のテーピング加工", "要点（原文）": "ふくらはぎ&太ももを引き締める", "LINEでの使い道": "LP-29（m4_c01）", "注意": ""}, {"LPのパーツ": 30, "パーツ種別": "特長", "テーマ": "C07・C04", "関心タグ": "", "見出し（原文）": "ハイウエスト着圧だから", "要点（原文）": "お腹までしっかり着圧。ただ履くだけで無意識に食べ過ぎ防止をサポート", "LINEでの使い道": "LP-30（未使用）", "注意": "LINEでは使わない語：食べ過ぎ"}, {"LPのパーツ": 31, "パーツ種別": "キャッチコピー", "テーマ": "C01・C03・C07", "関心タグ": "着圧", "見出し（原文）": "6つの着圧設計が引き締めたいところをすべて補整して美しいスタイルに！", "要点（原文）": "くびれ・お腹・骨盤・お尻・太もも・ふくらはぎ", "LINEでの使い道": "LP-31（m2_c03、m4_c04）", "注意": ""}, {"LPのパーツ": 32, "パーツ種別": "技術", "テーマ": "C04・C03", "関心タグ": "", "見出し（原文）": "ただ履くだけで筋肉活動量がアップ！", "要点（原文）": "脱いだら元の体型？の声に。すね（前脛骨筋）の筋電位84.1%UP・約1.8倍。筋肉量が少ないと下半身の血流が悪くなり下半身太りの原因に", "LINEでの使い道": "LP-32（未使用）", "注意": "LINEでは使わない語：筋肉活動量"}, {"LPのパーツ": 33, "パーツ種別": "口コミ", "テーマ": "C04・C02", "関心タグ": "", "見出し（原文）": "どこまで変わる？！1.5ヶ月ダイエットプロジェクト", "要点（原文）": "3名の着用前後の写真。体重-2.9kg・ウエスト-5.8cm・太もも-3.7cmなど。むくみでパンパンだった脚がスッキリ・食べ過ぎ防止", "LINEでの使い道": "LP-33（未使用）", "注意": "LINEでは使わない語：食べ過ぎ"}, {"LPのパーツ": 34, "パーツ種別": "使い方", "テーマ": "", "関心タグ": "", "見出し（原文）": "お手入れカンタン ネットに入れれば洗濯機で洗えます", "要点（原文）": "洗い替え用に、こまめに洗う派は3着以上・週末まとめて洗う派は5着以上がおすすめ", "LINEでの使い道": "LP-34（未使用）", "注意": ""}, {"LPのパーツ": 35, "パーツ種別": "キャッチコピー", "テーマ": "", "関心タグ": "", "見出し（原文）": "“グラマラスパッツ”で、わたしはスタイルを変える", "要点（原文）": "オシャレを楽しみながら気軽に引き締め。6つの着圧設計×8つの快適性能", "LINEでの使い道": "LP-35（未使用）", "注意": ""}], "分岐": [{"分岐ID": "B01", "きっかけ": "LINE内のリンクをクリック", "動き": "次の段階を翌日に前倒し", "採用": "○", "KUZENでの設定": "URLクリック測定 → 次の段階の配信日を翌日20時に", "この案件での扱い": "次に採用している段階を翌日に"}, {"分岐ID": "B02", "きっかけ": "購入ページのURLを見た", "動き": "段階5を翌日に送る", "採用": "○", "KUZENでの設定": "KUZENタグ（W03）→ 行動:購入ページ閲覧 → ステップを移動", "この案件での扱い": "行き先：C01→段階5・C02→段階5・C03→段階5・S01→段階5・S03→段階5・C04→段階5。URL未確定のあいだは設定しない"}, {"分岐ID": "B03", "きっかけ": "テーマの付いたページのURLを見た", "動き": "そのテーマを段階6の切り替え先にする", "採用": "○", "KUZENでの設定": "KUZENタグ（テーマの付いたページ）→ 段階6の切り替え先のタグ（切替:テーマ）を付ける", "この案件での扱い": "テーマの付いたページがない → 今は動かない"}, {"分岐ID": "B04", "きっかけ": "段階3まで反応がない", "動き": "段階6を次の行動のテーマ（採用しているもの）に切り替える", "採用": "○", "KUZENでの設定": "タグ「行動:リンククリック」なしの人を抽出 → 段階6の本文を切り替え", "この案件での扱い": "C01：段階4の配信前に判定→C03・C02：段階4の配信前に判定→S01・C03：段階4の配信前に判定→C01・S01：段階4の配信前に判定→S03・S03：段階4の配信前に判定→C04・C04：段階4の配信前に判定→S01"}, {"分岐ID": "B05", "きっかけ": "購入完了のURLに着いた", "動き": "シナリオを止める", "採用": "○", "KUZENでの設定": "KUZENタグ（W04）→ 行動:購入完了 → シナリオ停止、購入後のシナリオへ", "この案件での扱い": "URL未確定のあいだは自動で止まらない。注文データの取り込みなど別の方法を事業者と決める"}, {"分岐ID": "B06", "きっかけ": "ブロック", "動き": "シナリオを止める", "採用": "○", "KUZENでの設定": "ブロックで自動停止", "この案件での扱い": ""}], "計測とKPI": [{"段階": "ポップアップ", "指標": "表示→クリック率", "計算": "クリック÷表示", "どこで測るか": "ポップアップのツール", "見方": ""}, {"段階": "友だち追加", "指標": "追加率", "計算": "追加÷クリック", "どこで測るか": "KUZEN（流入経路）", "見方": ""}, {"段階": "段階0", "指標": "診断の完了率", "計算": "診断完了÷追加", "どこで測るか": "KUZEN（アンケート）", "見方": "テーマ×段階別。低いところから直す"}, {"段階": "段階1〜6", "指標": "リンクのクリック率", "計算": "クリック÷配信", "どこで測るか": "KUZEN（URLクリック測定）", "見方": "テーマ×段階別。低いところから直す"}, {"段階": "全体", "指標": "ブロック率", "計算": "ブロック÷追加", "どこで測るか": "KUZEN", "見方": ""}, {"段階": "CV", "指標": "購入率", "計算": "購入完了÷追加", "どこで測るか": "KUZENタグ（購入完了）", "見方": ""}], "確認事項": [{"区分": "空欄", "対象": "m4_c02", "内容": "【測定条件：事業者に確認】"}, {"区分": "空欄", "対象": "m5_c01", "内容": "【条件・対象・期間：事業者に確認】"}, {"区分": "空欄", "対象": "m5_c02", "内容": "【条件・対象・期間：事業者に確認】"}, {"区分": "空欄", "対象": "m5_c03", "内容": "【条件・対象・期間：事業者に確認】"}, {"区分": "空欄", "対象": "m4_s01", "内容": "【測定条件：事業者に確認】"}, {"区分": "空欄", "対象": "m5_s01", "内容": "【条件・対象・期間：事業者に確認】"}, {"区分": "空欄", "対象": "m4_s03", "内容": "【測定条件：事業者に確認】"}, {"区分": "空欄", "対象": "ins_c1", "内容": "【測定条件：事業者に確認】"}, {"区分": "空欄", "対象": "ins_c4", "内容": "【要確認】"}, {"区分": "空欄", "対象": "LP-25", "内容": "【要確認】"}, {"区分": "警告", "対象": "遷移先 LP-6 のLPアンカー", "内容": "パーツ6にアンカーを付ける（【要設定】）"}, {"区分": "警告", "対象": "遷移先 LP-7 のLPアンカー", "内容": "パーツ7にアンカーを付ける（【要設定】）"}, {"区分": "警告", "対象": "遷移先 LP-12 のLPアンカー", "内容": "パーツ12にアンカーを付ける（【要設定】）"}, {"区分": "警告", "対象": "遷移先 LP-14 のLPアンカー", "内容": "パーツ14にアンカーを付ける（【要設定】）"}, {"区分": "警告", "対象": "遷移先 LP-18 のLPアンカー", "内容": "パーツ18にアンカーを付ける（【要設定】）"}, {"区分": "警告", "対象": "遷移先 LP-19 のLPアンカー", "内容": "パーツ19にアンカーを付ける（【要設定】）"}, {"区分": "警告", "対象": "遷移先 LP-21 のLPアンカー", "内容": "パーツ21にアンカーを付ける（【要設定】）"}, {"区分": "警告", "対象": "遷移先 LP-25 のLPアンカー", "内容": "パーツ25にアンカーを付ける（【要設定】）"}, {"区分": "警告", "対象": "遷移先 LP-28 のLPアンカー", "内容": "パーツ28にアンカーを付ける（【要設定】）"}, {"区分": "警告", "対象": "遷移先 LP-29 のLPアンカー", "内容": "パーツ29にアンカーを付ける（【要設定】）"}, {"区分": "警告", "対象": "遷移先 LP-31 のLPアンカー", "内容": "パーツ31にアンカーを付ける（【要設定】）"}, {"区分": "警告", "対象": "遷移先 LP-5 のLPアンカー", "内容": "パーツ5にアンカーを付ける（【要設定】）"}, {"区分": "警告", "対象": "遷移先 LP-8 のLPアンカー", "内容": "パーツ8にアンカーを付ける（【要設定】）"}, {"区分": "警告", "対象": "遷移先 LP-20 のLPアンカー", "内容": "パーツ20にアンカーを付ける（【要設定】）"}, {"区分": "警告", "対象": "トーン TN14（絵文字・言い換える）", "内容": "m0_diag_c01（絵文字）／m1_c01（絵文字）／m2_c01（絵文字）／m2_c03（絵文字）／m4_c01（絵文字）／m4_c03（絵文字）／m6_c01（絵文字）／m6_c02（絵文字）／m6_c03（絵文字）／R-S03（絵文字）／m5_c01（絵文字）／m5_c03（絵文字）／m1_s01（絵文字）／m2_s01（絵文字）／m4_s01（絵文字）／m5_s01（絵文字）／m6_s01（絵文字）／m1_s03（絵文字）／m2_s03（絵文字）／m4_s03（絵文字）／m5_s03（絵文字）／m6_s03（絵文字）／m2_c04（絵文字）／m4_c04（絵文字）／m5_c04（絵文字）／m6_c04（絵文字）／ins_c1（絵文字）／ins_c3（絵文字）／ins_c5（絵文字）／ins_inv（絵文字）／遷移先 G-C01（絵文字）／遷移先 G-C03（絵文字）／遷移先 G-S01（絵文字）／遷移先 G-C04（絵文字）"}, {"区分": "警告", "対象": "トーン TN16（ダイエットの言い方・言い換える）", "内容": "R-C04（ダイエット）／m2_s01（ダイエット）／m2_c04（ダイエット）／m6_c04（ダイエット）"}, {"区分": "警告", "対象": "B02 購入ページのURL", "内容": "W03"}, {"区分": "警告", "対象": "B03 テーマの付いたページ", "内容": "今は動かない"}, {"区分": "警告", "対象": "B05 購入完了のURL", "内容": "購入者に配信が続く"}, {"区分": "不足（メモ欄の対応を採用）", "対象": "S01_O", "内容": "初回購入50%オフ／オファー・価格が弱み：初めてでも試しやすい（返金・返品保証、お試し、解約・回数の縛りなし）（C01-5・C02-5・C03-5・S01-5）"}, {"区分": "事業者に確認", "対象": "W03", "内容": "URLが未確定：購入ページのURL（カート・購入手続きのURL（事業者に確認））（分岐：B02）"}, {"区分": "事業者に確認", "対象": "W04", "内容": "URLが未確定：購入完了のURL（サンクスページのURL（事業者に確認））（分岐：B05）"}, {"区分": "送らない段階", "対象": "C01-3", "内容": "対応：次の段階へ進む／申し送り：不安を解く｜使える条件0件のため送らない（後段で決定）"}, {"区分": "送らない段階", "対象": "C02-3", "内容": "対応：次の段階へ進む／申し送り：不安を解く｜使える条件0件のため送らない（後段で決定）"}, {"区分": "送らない段階", "対象": "C03-3", "内容": "対応：次の段階へ進む／申し送り：不安を解く｜使える条件0件のため送らない（後段で決定）"}, {"区分": "送らない段階", "対象": "S01-3", "内容": "対応：次の段階へ進む／申し送り：不安を解く｜使える条件0件のため送らない（後段で決定）"}, {"区分": "送らない段階", "対象": "S03-3", "内容": "対応：次の段階へ進む／申し送り：不安を解く｜使える条件0件のため送らない（後段で決定）"}, {"区分": "送らない段階", "対象": "C04-3", "内容": "対応：次の段階へ進む／申し送り：不安を解く｜使える条件0件のため送らない（後段で決定）"}]}};
+const EMBED_PREV = {name:"LINE後段_グラマラスパッツ_20261130i.xlsx", data:{"概要": [{"項目": "案件", "内容": "グラマラスパッツ"}, {"項目": "元の前段", "内容": "LINE前段_グラマラスパッツ_20261130k.json"}, {"項目": "元の選択", "内容": "選択_20261130j2.tsv"}, {"項目": "前段から受け取ったもの", "内容": "LPのパーツ35・事実12・言い方3・禁止語9・トーン15（事業者側DB・strategy/add は読まない）"}, {"項目": "目的", "内容": "LP→離脱時のポップアップ→LINE友だち追加→友だち特典（診断・Q&Aなど）→シナリオ→LP→購入。流入元は分からないので、ポップアップのテーマと診断の回答で出し分ける"}, {"項目": "分岐の軸", "内容": "シナリオのテーマ（C01・C02・C03・S01・S03・C04）×入口。診断でペルソナ・重視・悩みのタグを足し、差し込み吹き出しで中身を変える"}, {"項目": "規模", "内容": "ポップアップ1・メッセージ37・差し込み20・遷移先21"}, {"項目": "診断の型", "内容": "Q1=テーマ（主）／Q2=ペルソナ／Q3=重視／Q4=悩み（設問・選択肢・タグは前段の .json と選択TSVの 設問）"}, {"項目": "配信する段階", "内容": "0（答える）友だち追加直後・1（共感する）翌日 20時・2（先回り）2日後 20時・4（選ぶ理由）5日後 20時・5（背中を押す）7日後 20時・6（後追い）14日後 20時（以降は月2回まで）"}, {"項目": "送らない段階", "内容": "3（不安を解く）：次の段階へ進む（日数は詰めない）"}, {"項目": "CV", "内容": "KUZENタグで購入完了ページの到達を取り、シナリオを止める（購入後のシナリオは別途）"}, {"項目": "空欄・要決定", "内容": "【事業者に確認】・【要確認】"}, {"項目": "読む順番", "内容": "①体験の流れ（例）→②シナリオ骨格・メッセージ・差し込み吹き出し→③遷移先コンテンツ・LPとの対応→④流入経路・タグ設計・診断アンケート・分岐（KUZENの設定）→⑤確認事項・検査"}, {"項目": "警告", "内容": "遷移先 LP-6 のLPアンカー：パーツ6にアンカーを付ける（【要設定】）"}, {"項目": "警告", "内容": "遷移先 LP-7 のLPアンカー：パーツ7にアンカーを付ける（【要設定】）"}, {"項目": "警告", "内容": "遷移先 LP-12 のLPアンカー：パーツ12にアンカーを付ける（【要設定】）"}, {"項目": "警告", "内容": "遷移先 LP-14 のLPアンカー：パーツ14にアンカーを付ける（【要設定】）"}, {"項目": "警告", "内容": "遷移先 LP-18 のLPアンカー：パーツ18にアンカーを付ける（【要設定】）"}, {"項目": "警告", "内容": "遷移先 LP-19 のLPアンカー：パーツ19にアンカーを付ける（【要設定】）"}, {"項目": "警告", "内容": "遷移先 LP-21 のLPアンカー：パーツ21にアンカーを付ける（【要設定】）"}, {"項目": "警告", "内容": "遷移先 LP-25 のLPアンカー：パーツ25にアンカーを付ける（【要設定】）"}, {"項目": "警告", "内容": "遷移先 LP-28 のLPアンカー：パーツ28にアンカーを付ける（【要設定】）"}, {"項目": "警告", "内容": "遷移先 LP-29 のLPアンカー：パーツ29にアンカーを付ける（【要設定】）"}, {"項目": "警告", "内容": "遷移先 LP-31 のLPアンカー：パーツ31にアンカーを付ける（【要設定】）"}, {"項目": "警告", "内容": "遷移先 LP-5 のLPアンカー：パーツ5にアンカーを付ける（【要設定】）"}], "ポップアップ": [{"ポップアップID": "pp_diag_c01", "入口": "診断", "テーマ": "C01 脚痩せ（太もも・ふくらはぎ）", "見出し（22字以内）": "脚のライン、何から始める？30秒診断", "字数": 43, "サブ（70字以内）": "4つの質問に答えると、脚が気になる理由に合わせたケアの考え方をLINEでお届けします。", "ボタン": "LINEで診断する", "友だち追加先（流入経路）": "ln_diag_c01", "ニーズ（最大100）": 100, "出し方": "共通（1テーマ）", "表示条件": "離脱の兆候（PC：カーソルが画面上端へ／スマホ：戻る操作・上方向への素早いスクロール）。同じ人に7日間で1回まで"}], "流入経路": [{"流入経路名": "ln_diag_c01", "付けるタグ（入口）": "入口:診断", "付けるタグ（テーマ）": "テーマ:C01", "開始するシナリオ": "段階0（診断×C01）", "補足": "診断の回答でテーマ（Q1）を上書きし、ペルソナ・重視・悩みのタグを足す"}], "タグ設計": [{"分類": "入口", "タグ": "入口:診断", "付けるタイミング": "流入経路", "使い道": "段階0の出し分け"}, {"分類": "テーマ", "タグ": "テーマ:C01（脚痩せ（太もも・ふくらはぎ））", "付けるタイミング": "流入経路、診断Q1（Q1の回答で上書き）", "使い道": "シナリオの振り分け、リッチメニュー"}, {"分類": "テーマ", "タグ": "テーマ:C02（むくみ）", "付けるタイミング": "流入経路、診断Q1（Q1の回答で上書き）", "使い道": "シナリオの振り分け、リッチメニュー"}, {"分類": "テーマ", "タグ": "テーマ:C03（下半身・お尻）", "付けるタイミング": "流入経路、診断Q1（Q1の回答で上書き）", "使い道": "シナリオの振り分け、リッチメニュー"}, {"分類": "テーマ", "タグ": "テーマ:S01（カテゴリ全般）", "付けるタイミング": "流入経路、診断Q1（Q1の回答で上書き）", "使い道": "シナリオの振り分け、リッチメニュー"}, {"分類": "テーマ", "タグ": "テーマ:S03（夜用・寝ながら）", "付けるタイミング": "流入経路、診断Q1（Q1の回答で上書き）", "使い道": "シナリオの振り分け、リッチメニュー"}, {"分類": "テーマ", "タグ": "テーマ:C04（ダイエット全般）", "付けるタイミング": "流入経路、診断Q1（Q1の回答で上書き）", "使い道": "シナリオの振り分け、リッチメニュー"}, {"分類": "ペルソナ", "タグ": "ペルソナ:P1", "付けるタイミング": "診断Q2「脚やむくみを自分でケアしたい」", "使い道": "ins_P1（ペルソナ）"}, {"分類": "ペルソナ", "タグ": "ペルソナ:P2", "付けるタイミング": "診断Q2「妊娠中・産後のむくみをケアしたい」", "使い道": "ins_P2safe（ペルソナ）、ins_P2（ペルソナ）"}, {"分類": "重視", "タグ": "重視:着圧", "付けるタイミング": "診断Q3「着圧の強さ・設計」", "使い道": "res_c1（結果（重視））"}, {"分類": "重視", "タグ": "重視:サイズ", "付けるタイミング": "診断Q3「サイズが合うか」", "使い道": "res_c2（結果（重視））"}, {"分類": "重視", "タグ": "重視:快適さ", "付けるタイミング": "診断Q3「履き心地・普段使い」", "使い道": "res_c3（結果（重視））"}, {"分類": "重視", "タグ": "重視:価格", "付けるタイミング": "診断Q3「価格・まとめ買い」", "使い道": "res_c4（結果（重視））"}, {"分類": "重視", "タグ": "重視:口コミ", "付けるタイミング": "診断Q3「口コミ・実績」", "使い道": "res_c5（結果（重視））"}, {"分類": "悩み", "タグ": "悩み:半信半疑", "付けるタイミング": "診断Q4「本当に変わるのか分からない」", "使い道": "ins_n1（悩み）、res_n1（結果（悩み））"}, {"分類": "悩み", "タグ": "悩み:締めつけ", "付けるタイミング": "診断Q4「締めつけが苦しくないか心配」", "使い道": "ins_n2（悩み）、res_n2（結果（悩み））"}, {"分類": "悩み", "タグ": "悩み:続かない", "付けるタイミング": "診断Q4「運動や食事が続かない」", "使い道": "ins_n3（悩み）、res_n3（結果（悩み））"}, {"分類": "悩み", "タグ": "悩み:なし", "付けるタイミング": "診断Q4「特にない」", "使い道": "差し込みなし（使わない）"}, {"分類": "関心", "タグ": "関心:サイズ", "付けるタイミング": "URLクリック（m2_c02、m5_c02、m2_s01、m5_s03、ins_c2、res_c2）。最後にクリックしたもので上書き（1つだけ持つ）", "使い道": "ins_c2。同じ段階・同じ種類の差し込みは1つまで。関心（最後にクリックしたリンクの中身）を重視（診断Q3）より優先する"}, {"分類": "関心", "タグ": "関心:価格", "付けるタイミング": "URLクリック（m5_c01、m5_c03、m5_s01、m5_c04、ins_c4、res_c4）。最後にクリックしたもので上書き（1つだけ持つ）", "使い道": "ins_c4。同じ段階・同じ種類の差し込みは1つまで。関心（最後にクリックしたリンクの中身）を重視（診断Q3）より優先する"}, {"分類": "関心", "タグ": "関心:口コミ", "付けるタイミング": "URLクリック（m1_c01、m1_c02、m1_c03、m1_s01、m1_s03、m1_c04、ins_c5、res_c5）。最後にクリックしたもので上書き（1つだけ持つ）", "使い道": "ins_c5。同じ段階・同じ種類の差し込みは1つまで。関心（最後にクリックしたリンクの中身）を重視（診断Q3）より優先する"}, {"分類": "関心", "タグ": "関心:快適さ", "付けるタイミング": "URLクリック（m4_s01、m4_s03、ins_c3、res_c3）。最後にクリックしたもので上書き（1つだけ持つ）", "使い道": "ins_c3。同じ段階・同じ種類の差し込みは1つまで。関心（最後にクリックしたリンクの中身）を重視（診断Q3）より優先する"}, {"分類": "関心", "タグ": "関心:着圧", "付けるタイミング": "URLクリック（m2_c01、m2_c03、m4_c01、m4_c02、m4_c03、m2_c04、m4_c04、ins_c1、res_c1）。最後にクリックしたもので上書き（1つだけ持つ）", "使い道": "ins_c1。同じ段階・同じ種類の差し込みは1つまで。関心（最後にクリックしたリンクの中身）を重視（診断Q3）より優先する"}, {"分類": "段階", "タグ": "段階:0", "付けるタイミング": "ステップ配信の進行", "使い道": "次の段階の送る条件、今どこまで進んだか"}, {"分類": "段階", "タグ": "段階:1", "付けるタイミング": "ステップ配信の進行", "使い道": "次の段階の送る条件、今どこまで進んだか"}, {"分類": "段階", "タグ": "段階:2", "付けるタイミング": "ステップ配信の進行", "使い道": "次の段階の送る条件、今どこまで進んだか"}, {"分類": "段階", "タグ": "段階:4", "付けるタイミング": "ステップ配信の進行", "使い道": "次の段階の送る条件、今どこまで進んだか"}, {"分類": "段階", "タグ": "段階:5", "付けるタイミング": "ステップ配信の進行", "使い道": "次の段階の送る条件、今どこまで進んだか"}, {"分類": "段階", "タグ": "段階:6", "付けるタイミング": "ステップ配信の進行", "使い道": "次の段階の送る条件、今どこまで進んだか"}, {"分類": "行動", "タグ": "行動:診断完了", "付けるタイミング": "アンケート完了", "使い道": "診断への誘いを止める、診断の完了率"}, {"分類": "行動", "タグ": "行動:リンククリック", "付けるタイミング": "URLクリック測定（ボタン）", "使い道": "B01 前倒し・B04 反応なしの判定"}, {"分類": "行動", "タグ": "行動:購入ページ閲覧", "付けるタイミング": "KUZENタグ（購入ページ）", "使い道": "B02"}, {"分類": "行動", "タグ": "行動:購入完了", "付けるタイミング": "KUZENタグ（購入完了ページ）", "使い道": "B05 シナリオを止め、購入後のシナリオへ"}, {"分類": "状態", "タグ": "段階6切り替え", "付けるタイミング": "B04の判定時", "使い道": "どのテーマに切り替えたかの記録"}], "診断アンケート": [{"設問": "Q1 いちばん気になることは？", "選択肢（ボタン）": "太もも・ふくらはぎが気になる", "付けるタグ": "テーマ:C01", "メモ": ""}, {"設問": "Q1 いちばん気になることは？", "選択肢（ボタン）": "足のむくみが気になる", "付けるタグ": "テーマ:C02", "メモ": ""}, {"設問": "Q1 いちばん気になることは？", "選択肢（ボタン）": "お尻・下半身全体が気になる", "付けるタグ": "テーマ:C03", "メモ": ""}, {"設問": "Q1 いちばん気になることは？", "選択肢（ボタン）": "どれを選べばいいか迷っている", "付けるタグ": "テーマ:S01", "メモ": ""}, {"設問": "Q1 いちばん気になることは？", "選択肢（ボタン）": "寝るときに履きたい", "付けるタグ": "テーマ:S03", "メモ": ""}, {"設問": "Q1 いちばん気になることは？", "選択肢（ボタン）": "ダイエット中で体型が気になる", "付けるタグ": "テーマ:C04", "メモ": ""}, {"設問": "Q2 あなたに近いものは？", "選択肢（ボタン）": "脚やむくみを自分でケアしたい", "付けるタグ": "ペルソナ:P1", "メモ": ""}, {"設問": "Q2 あなたに近いものは？", "選択肢（ボタン）": "妊娠中・産後のむくみをケアしたい", "付けるタグ": "ペルソナ:P2", "メモ": ""}, {"設問": "Q3 選ぶときに重視することは？", "選択肢（ボタン）": "着圧の強さ・設計", "付けるタグ": "重視:着圧", "メモ": "照合 S01_K1・C02_K1（自社○）"}, {"設問": "Q3 選ぶときに重視することは？", "選択肢（ボタン）": "サイズが合うか", "付けるタグ": "重視:サイズ", "メモ": "照合 S01_K3（自社○）"}, {"設問": "Q3 選ぶときに重視することは？", "選択肢（ボタン）": "履き心地・普段使い", "付けるタグ": "重視:快適さ", "メモ": "LP パーツ21・27"}, {"設問": "Q3 選ぶときに重視することは？", "選択肢（ボタン）": "価格・まとめ買い", "付けるタグ": "重視:価格", "メモ": "セット価格はLP（単品は未確認）"}, {"設問": "Q3 選ぶときに重視することは？", "選択肢（ボタン）": "口コミ・実績", "付けるタグ": "重視:口コミ", "メモ": "照合 S01_R（自社○）。No.1は使わない"}, {"設問": "Q4 今のケアの悩みは？", "選択肢（ボタン）": "本当に変わるのか分からない", "付けるタグ": "悩み:半信半疑", "メモ": "CEP C01 生の声"}, {"設問": "Q4 今のケアの悩みは？", "選択肢（ボタン）": "締めつけが苦しくないか心配", "付けるタグ": "悩み:締めつけ", "メモ": "CEP C02 生の声・LP パーツ19"}, {"設問": "Q4 今のケアの悩みは？", "選択肢（ボタン）": "運動や食事が続かない", "付けるタグ": "悩み:続かない", "メモ": "CEP C03 生の声"}, {"設問": "Q4 今のケアの悩みは？", "選択肢（ボタン）": "特にない", "付けるタグ": "悩み:なし", "メモ": "差し込みなし（使わない）"}], "シナリオ骨格": [{"段階": 0, "目的": "答える", "タイミング": "友だち追加直後", "扱い": "配信", "進む条件": "友だち追加直後", "止める条件": "購入完了、ブロック"}, {"段階": 1, "目的": "共感する", "タイミング": "翌日 20時", "扱い": "配信", "進む条件": "段階0の配信後、日数、またはリンククリック（B01）", "止める条件": "購入完了、ブロック"}, {"段階": 2, "目的": "先回り", "タイミング": "2日後 20時", "扱い": "配信", "進む条件": "段階1の配信後、日数、またはリンククリック（B01）", "止める条件": "購入完了、ブロック"}, {"段階": 3, "目的": "不安を解く", "タイミング": "（送らない）", "扱い": "次の段階へ進む", "進む条件": "", "止める条件": ""}, {"段階": 4, "目的": "選ぶ理由", "タイミング": "5日後 20時", "扱い": "配信", "進む条件": "段階2の配信後、日数、またはリンククリック（B01）", "止める条件": "購入完了、ブロック"}, {"段階": 5, "目的": "背中を押す", "タイミング": "7日後 20時", "扱い": "配信", "進む条件": "段階4の配信後、日数、またはリンククリック（B01）、または購入ページ閲覧（B02）", "止める条件": "購入完了、ブロック"}, {"段階": 6, "目的": "後追い", "タイミング": "14日後 20時（以降は月2回まで）", "扱い": "配信", "進む条件": "段階5の配信後、日数", "止める条件": "購入完了、ブロック"}], "メッセージ": [{"メッセージID": "m0_diag_c01", "段階": "0", "入口": "診断", "テーマ": "C01", "本文（テキスト）": "友だち追加ありがとうございます！グラマラスパッツ公式です✨\n特典の「30秒診断」で、脚が気になる理由にぴったりのケアの考え方をお届けします。\n4つの質問に、ボタンで答えるだけでOKです。\n回答は、お届けする内容を選ぶためだけに使います。", "文字数": 115, "ボタン": "Q1に答える", "遷移先ID": "", "リンク": "", "目的": "入口の約束", "根拠にしたデータ": "入口の流れ（診断）", "送る条件（KUZEN）": "流入経路 ln_diag_c01 で友だち追加した直後", "配信日": "友だち追加直後", "形式": "テキスト＋クイックリプライ（診断Q1）", "クリックで付くタグ": "", "検査": "OK"}, {"メッセージID": "R-C01", "段階": "0", "入口": "診断結果", "テーマ": "C01", "本文（テキスト）": "あなたは「脚のラインを整えたい」タイプです！\n脚が太く見える理由は、むくみ・脂肪・姿勢などさまざま。理由に合わせたケアと、履いている間のラインを整えるアイテムを組み合わせるのがおすすめです。\n明日から、選ぶ前に知っておきたいことを少しずつお届けしますね。", "文字数": 125, "ボタン": "ケアの考え方を見る", "遷移先ID": "G-C01", "リンク": "LINE内カード G-C01", "目的": "結果を渡す", "根拠にしたデータ": "ブリーフ11・12（C01）", "送る条件（KUZEN）": "診断Q1の回答＝C01", "配信日": "友だち追加直後", "形式": "診断結果カード（ボタンはポストバック→G-C01 のFlexを返す）", "クリックで付くタグ": "", "検査": "OK"}, {"メッセージID": "R-C02", "段階": "0", "入口": "診断結果", "テーマ": "C02", "本文（テキスト）": "あなたは「足のむくみをケアしたい」タイプです！\nむくみやすい場面と、着圧を使うときに気をつけたいことをまとめました。\n明日から、使う前に知っておきたいことを順番にお届けしますね。", "文字数": 87, "ボタン": "むくみのケアを見る", "遷移先ID": "G-C02", "リンク": "LINE内カード G-C02", "目的": "結果を渡す", "根拠にしたデータ": "ブリーフ11・12（C02）", "送る条件（KUZEN）": "診断Q1の回答＝C02", "配信日": "友だち追加直後", "形式": "診断結果カード（ボタンはポストバック→G-C02 のFlexを返す）", "クリックで付くタグ": "", "検査": "OK"}, {"メッセージID": "R-C03", "段階": "0", "入口": "診断結果", "テーマ": "C03", "本文（テキスト）": "あなたは「下半身全体を整えたい」タイプです！\nお尻だけでなく、太もも・ふくらはぎもあわせて考えると、ぐっと続けやすくなります。\n明日から、無理なく続けられる方法を少しずつお届けしますね。", "文字数": 91, "ボタン": "ケアの考え方を見る", "遷移先ID": "G-C03", "リンク": "LINE内カード G-C03", "目的": "結果を渡す", "根拠にしたデータ": "ブリーフ11・12（C03）", "送る条件（KUZEN）": "診断Q1の回答＝C03", "配信日": "友だち追加直後", "形式": "診断結果カード（ボタンはポストバック→G-C03 のFlexを返す）", "クリックで付くタグ": "", "検査": "OK"}, {"メッセージID": "m1_c01", "段階": "1", "入口": "全入口", "テーマ": "C01", "本文（テキスト）": "脚のことが気になり始めると、広告や口コミがたくさん目に入りますよね。\n「本当に変わるの？」「口コミは信じていいの？」「この値段に見合う？」——迷うのは自然なことです。\n同じように感じている方の悩みをまとめたので、のぞいてみてください💡", "文字数": 115, "ボタン": "ほかの方の悩みを見る", "遷移先ID": "LP-12", "リンク": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_c01&utm_content=st1#【要設定：パーツ12】", "目的": "共感", "根拠にしたデータ": "ブリーフ07・CEP 生の声（C01）", "送る条件（KUZEN）": "タグ「テーマ:C01」かつ 段階:0 を配信済み、購入完了なし", "配信日": "翌日 20時", "形式": "テキスト＋ボタン1つ（後に ins_悩み）", "クリックで付くタグ": "関心:口コミ", "検査": "OK"}, {"メッセージID": "m1_c02", "段階": "1", "入口": "全入口", "テーマ": "C02", "本文（テキスト）": "夕方になると足がパンパン、立ち仕事や長い移動のあとは重だるい——そんな日が続くと、早く楽になりたいですよね。\n一方で「締めつけて大丈夫？」と気になる方も多いんです。同じ声と、それに合わせた作りをまとめました。", "文字数": 103, "ボタン": "同じ声を見る", "遷移先ID": "LP-19", "リンク": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_c02&utm_content=st1#【要設定：パーツ19】", "目的": "共感", "根拠にしたデータ": "ブリーフ07・CEP 生の声（C02）", "送る条件（KUZEN）": "タグ「テーマ:C02」かつ 段階:0 を配信済み、購入完了なし", "配信日": "翌日 20時", "形式": "テキスト＋ボタン1つ（後に ins_悩み）", "クリックで付くタグ": "関心:口コミ", "検査": "OK"}, {"メッセージID": "m1_c03", "段階": "1", "入口": "全入口", "テーマ": "C03", "本文（テキスト）": "運動は苦手、でも下半身は気になる。産後から体型が戻らない気がする——そう感じている方は、実はたくさんいます。\n同じように感じている方の悩みをまとめたので、のぞいてみてください。", "文字数": 87, "ボタン": "ほかの方の悩みを見る", "遷移先ID": "LP-12", "リンク": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_c03&utm_content=st1#【要設定：パーツ12】", "目的": "共感", "根拠にしたデータ": "ブリーフ07・CEP 生の声（C03）", "送る条件（KUZEN）": "タグ「テーマ:C03」かつ 段階:0 を配信済み、購入完了なし", "配信日": "翌日 20時", "形式": "テキスト＋ボタン1つ（後に ins_悩み）", "クリックで付くタグ": "関心:口コミ", "検査": "OK"}, {"メッセージID": "m2_c01", "段階": "2", "入口": "全入口", "テーマ": "C01", "本文（テキスト）": "脚のケアを調べていると、運動やマッサージの情報にも行き着きますよね。おすすめは「組み合わせ」で考えることです💡\n・運動・ストレッチ：脚そのものに働きかける土台\n・マッサージ：むくみが気になる日のケア\n・着圧レギンス：履いている間のラインを整える役割\n※着圧レギンスによる補整は着用中のものです。", "文字数": 143, "ボタン": "整うところを見る", "遷移先ID": "LP-18", "リンク": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_c01&utm_content=st2#【要設定：パーツ18】", "目的": "先回り", "根拠にしたデータ": "CEP 次の行動（S02 手段）／C01-O1", "送る条件（KUZEN）": "タグ「テーマ:C01」かつ 段階:1 を配信済み、購入完了なし", "配信日": "2日後 20時", "形式": "テキスト＋ボタン1つ", "クリックで付くタグ": "関心:着圧", "検査": "OK"}, {"メッセージID": "m2_c02", "段階": "2", "入口": "全入口", "テーマ": "C02", "本文（テキスト）": "着圧アイテムは、次の3点を見ておくと迷いにくくなります。\n① 着圧の強さの表示と、足首から上へ弱くなる段階的な圧か\n② 使う場面（日中・就寝時）に合った表示があるか\n③ サイズが合うか（きつすぎるものは避ける）\n症状が続く・痛みがある場合は、着圧で様子を見ずに医師にご相談ください。", "文字数": 137, "ボタン": "サイズの選び方を見る", "遷移先ID": "LP-6", "リンク": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_c02&utm_content=st2#【要設定：パーツ6】", "目的": "先回り", "根拠にしたデータ": "CEP 次の行動（S01 カテゴリ全般）／C02-O1", "送る条件（KUZEN）": "タグ「テーマ:C02」かつ 段階:1 を配信済み、購入完了なし", "配信日": "2日後 20時", "形式": "テキスト＋ボタン1つ", "クリックで付くタグ": "関心:サイズ", "検査": "OK"}, {"メッセージID": "m2_c03", "段階": "2", "入口": "全入口", "テーマ": "C03", "本文（テキスト）": "下半身のケアは、お尻だけでなく太もも・ふくらはぎもあわせて考えると続けやすくなります。\n体づくりは食事や運動で、見た目のラインは履くもので整える——そんな分け方もおすすめです✨\n※履くもので整うのは着用中のラインです。", "文字数": 107, "ボタン": "整える部位を見る", "遷移先ID": "LP-31", "リンク": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_c03&utm_content=st2#【要設定：パーツ31】", "目的": "先回り", "根拠にしたデータ": "CEP 次の行動（C01・C04）／C03-O1", "送る条件（KUZEN）": "タグ「テーマ:C03」かつ 段階:1 を配信済み、購入完了なし", "配信日": "2日後 20時", "形式": "テキスト＋ボタン1つ", "クリックで付くタグ": "関心:着圧", "検査": "OK"}, {"メッセージID": "m4_c01", "段階": "4", "入口": "全入口", "テーマ": "C01", "本文（テキスト）": "グラマラスパッツは、太ももとふくらはぎを分けて締めるテーピング加工と、足首から上へ少しずつ弱くなる段階圧で、脚のラインをスラっと補整する設計です✨\n※着用中の補整作用です。", "文字数": 85, "ボタン": "設計を見る", "遷移先ID": "LP-29", "リンク": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_c01&utm_content=st4#【要設定：パーツ29】", "目的": "選ぶ理由", "根拠にしたデータ": "C01-O3（C01#1、条件 C01_K1）", "送る条件（KUZEN）": "タグ「テーマ:C01」かつ 段階:2 を配信済み、購入完了なし", "配信日": "5日後 20時", "形式": "テキスト＋ボタン1つ（後に ins_重視）", "クリックで付くタグ": "関心:着圧", "検査": "OK"}, {"メッセージID": "m4_c02", "段階": "4", "入口": "全入口", "テーマ": "C02", "本文（テキスト）": "グラマラスパッツの着圧は、足首から上へ段階的に弱くなる設計です。\n足首23hPa → ふくらはぎ20hPa → 太もも14hPa（【測定条件：事業者に確認】）\n下から上へ圧が変わるしくみを、数値で確かめてから選べるのがうれしいポイントです。\n症状が続く・痛みがある場合は、医師にご相談ください。", "文字数": 144, "ボタン": "着圧の設計を見る", "遷移先ID": "LP-25", "リンク": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_c02&utm_content=st4#【要設定：パーツ25】", "目的": "選ぶ理由", "根拠にしたデータ": "C02-O3（C02#1、条件 C02_K1）", "送る条件（KUZEN）": "タグ「テーマ:C02」かつ 段階:2 を配信済み、購入完了なし", "配信日": "5日後 20時", "形式": "テキスト＋ボタン1つ（後に ins_重視）", "クリックで付くタグ": "関心:着圧", "検査": "注意：空欄あり（【事業者に確認】）"}, {"メッセージID": "m4_c03", "段階": "4", "入口": "全入口", "テーマ": "C03", "本文（テキスト）": "グラマラスパッツは、ハイウエスト、骨盤まわり360度のサポート、お尻を丸く整える設計など6つのアプローチで、お腹からお尻・脚まで下半身全体をまるごと補整します✨\n※着用中の補整作用です。", "文字数": 92, "ボタン": "6つの設計を見る", "遷移先ID": "LP-28", "リンク": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_c03&utm_content=st4#【要設定：パーツ28】", "目的": "選ぶ理由", "根拠にしたデータ": "C03-O3（C03#1、条件 C03_K1）", "送る条件（KUZEN）": "タグ「テーマ:C03」かつ 段階:2 を配信済み、購入完了なし", "配信日": "5日後 20時", "形式": "テキスト＋ボタン1つ（後に ins_重視）", "クリックで付くタグ": "関心:着圧", "検査": "OK"}, {"メッセージID": "m6_c01", "段階": "6", "入口": "全入口", "テーマ": "C01", "本文（テキスト）": "「太もも・ふくらはぎ」のヒントをお届けします💡\n脚が太く見える理由（むくみ・脂肪・姿勢）によって、合うケアは変わります。理由に合わせて、運動・マッサージ・履くものを組み合わせてみてくださいね。\n履くもので整えられるのは、着用中のラインです。", "文字数": 118, "ボタン": "グラマラスパッツを見る", "遷移先ID": "LP-TOP", "リンク": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_c01&utm_content=st6", "目的": "後追い", "根拠にしたデータ": "診断Q2・CEP 次の行動（C01）", "送る条件（KUZEN）": "タグ「テーマ:C01」かつ 段階:5 を配信済み、購入完了なし", "配信日": "14日後 20時（以降は月2回まで）", "形式": "テキスト＋ボタン1つ", "クリックで付くタグ": "", "検査": "OK"}, {"メッセージID": "m6_c02", "段階": "6", "入口": "全入口", "テーマ": "C02", "本文（テキスト）": "「足のむくみ」のヒントをお届けします💡\nむくみやすいのは、立ち仕事・座りっぱなし・移動のあと。7〜9月は気になる方が増える時期です。\n着圧を使うときは、長時間はき続けない、痛みやしびれが出たらすぐ脱ぐ、を目安にしてください。", "文字数": 110, "ボタン": "グラマラスパッツを見る", "遷移先ID": "LP-TOP", "リンク": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_c02&utm_content=st6", "目的": "後追い", "根拠にしたデータ": "CEP 時期（8月・9月・7月）", "送る条件（KUZEN）": "タグ「テーマ:C02」かつ 段階:5 を配信済み、購入完了なし", "配信日": "14日後 20時（以降は月2回まで）", "形式": "テキスト＋ボタン1つ", "クリックで付くタグ": "", "検査": "OK"}, {"メッセージID": "m6_c03", "段階": "6", "入口": "全入口", "テーマ": "C03", "本文（テキスト）": "「お尻・下半身全体」のヒントをお届けします💡\nお尻だけでなく、太もも・ふくらはぎもあわせてケアすると続けやすくなります。\n見た目のラインは履くもので整える、という分け方もおすすめです。履くもので整うのは着用中のラインです。", "文字数": 109, "ボタン": "グラマラスパッツを見る", "遷移先ID": "LP-TOP", "リンク": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_c03&utm_content=st6", "目的": "後追い", "根拠にしたデータ": "CEP 次の行動（C03）", "送る条件（KUZEN）": "タグ「テーマ:C03」かつ 段階:5 を配信済み、購入完了なし", "配信日": "14日後 20時（以降は月2回まで）", "形式": "テキスト＋ボタン1つ", "クリックで付くタグ": "", "検査": "OK"}, {"メッセージID": "R-S01", "段階": "0", "入口": "診断結果", "テーマ": "S01", "本文（テキスト）": "あなたは「どれを選べばいいか迷っている」タイプです！\n着圧レギンスは、着圧の強さの表示、足首から上へ弱くなる段階的な圧か、サイズが合うか——この3点を見ると、ぐっと比べやすくなります。\n明日から、選ぶときに知っておきたいことを少しずつお届けしますね。", "文字数": 123, "ボタン": "選び方を見る", "遷移先ID": "G-S01", "リンク": "LINE内カード G-S01", "目的": "結果を渡す", "根拠にしたデータ": "ブリーフ11・12（S01）", "送る条件（KUZEN）": "診断Q1の回答＝S01", "配信日": "友だち追加直後", "形式": "診断結果カード（ボタンはポストバック→G-S01 のFlexを返す）", "クリックで付くタグ": "", "検査": "OK"}, {"メッセージID": "R-S03", "段階": "0", "入口": "診断結果", "テーマ": "S03", "本文（テキスト）": "あなたは「寝るときに履きたい」タイプです！\n寝ているときに着圧アイテムを使うなら、就寝用と表示されたものを選び、痛み・しびれが出たらすぐ脱いでください。\nグラマラスパッツは日中に履く補整インナーで、就寝時の使用は表示していません。\n明日から、日中と夜の分け方など、知っておきたいことをお届けしますね🌙", "文字数": 147, "ボタン": "夜と日中の違いを見る", "遷移先ID": "G-S03", "リンク": "LINE内カード G-S03", "目的": "結果を渡す", "根拠にしたデータ": "ブリーフ11・12（S03）／表現の注意（寝ながら履けると書かない）", "送る条件（KUZEN）": "診断Q1の回答＝S03", "配信日": "友だち追加直後", "形式": "診断結果カード（ボタンはポストバック→G-S03 のFlexを返す）", "クリックで付くタグ": "", "検査": "注意：補整に着用中の注記がない"}, {"メッセージID": "R-C04", "段階": "0", "入口": "診断結果", "テーマ": "C04", "本文（テキスト）": "あなたは「ダイエット中の体型が気になる」タイプです！\n着圧で整うのは、履いている間の見た目のライン。脂肪が減るわけではないので、運動・食事と組み合わせるのがおすすめです。\n明日から、無理なく続けるための考え方をお届けしますね。", "文字数": 111, "ボタン": "考え方を見る", "遷移先ID": "G-C04", "リンク": "LINE内カード G-C04", "目的": "結果を渡す", "根拠にしたデータ": "ブリーフ11・12（C04）／表現の注意（痩身に読める表現を使わない）", "送る条件（KUZEN）": "診断Q1の回答＝C04", "配信日": "友だち追加直後", "形式": "診断結果カード（ボタンはポストバック→G-C04 のFlexを返す）", "クリックで付くタグ": "", "検査": "OK"}, {"メッセージID": "m5_c01", "段階": "5", "入口": "全入口", "テーマ": "C01", "本文（テキスト）": "そろそろ試してみようかな、と迷っている方へ🎁\nグラマラスパッツは、シリーズ累計720万枚（2025年11月時点、シリーズ累計）。\n初めてのご購入は50%オフです【条件・対象・期間：事業者に確認】。\nまとめて試したい方にうれしいセットもご用意しています。", "文字数": 123, "ボタン": "セットを見る", "遷移先ID": "LP-7", "リンク": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_c01&utm_content=st5#【要設定：パーツ7】", "目的": "背中を押す", "根拠にしたデータ": "共通で受ける（S01#3 実績）・不足 S01_O のメモ（初回購入50%オフ）", "送る条件（KUZEN）": "タグ「テーマ:C01」かつ 段階:4 を配信済み、購入完了なし", "配信日": "7日後 20時", "形式": "テキスト＋ボタン1つ（後に ins_ペルソナ）", "クリックで付くタグ": "関心:価格", "検査": "注意：空欄あり（【事業者に確認】）"}, {"メッセージID": "m5_c02", "段階": "5", "入口": "全入口", "テーマ": "C02", "本文（テキスト）": "サイズが合うか不安で迷っている方へ。\n到着から30日以内の未開封品なら、枚数に関係なくサイズ交換ができます（返送料はお客様負担）。\n初めてのご購入は50%オフです【条件・対象・期間：事業者に確認】。\nシリーズ累計720万枚（2025年11月時点、シリーズ累計）。", "文字数": 128, "ボタン": "サイズ交換の条件を見る", "遷移先ID": "LP-8", "リンク": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_c02&utm_content=st5#【要設定：パーツ8】", "目的": "背中を押す", "根拠にしたデータ": "共通で受ける（S01#3 実績）・不足 S01_O のメモ（初回購入50%オフ）・LP パーツ8", "送る条件（KUZEN）": "タグ「テーマ:C02」かつ 段階:4 を配信済み、購入完了なし", "配信日": "7日後 20時", "形式": "テキスト＋ボタン1つ（後に ins_ペルソナ）", "クリックで付くタグ": "関心:サイズ", "検査": "注意：空欄あり（【事業者に確認】）"}, {"メッセージID": "m5_c03", "段階": "5", "入口": "全入口", "テーマ": "C03", "本文（テキスト）": "そろそろ試してみようかな、と迷っている方へ✨\nグラマラスパッツは、シリーズ累計720万枚（2025年11月時点、シリーズ累計）。\n初めてのご購入は50%オフです【条件・対象・期間：事業者に確認】。\nまとめて試したい方にうれしいセットもご用意しています。", "文字数": 123, "ボタン": "セットを見る", "遷移先ID": "LP-7", "リンク": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_c03&utm_content=st5#【要設定：パーツ7】", "目的": "背中を押す", "根拠にしたデータ": "共通で受ける（S01#3 実績）・不足 S01_O のメモ（初回購入50%オフ）", "送る条件（KUZEN）": "タグ「テーマ:C03」かつ 段階:4 を配信済み、購入完了なし", "配信日": "7日後 20時", "形式": "テキスト＋ボタン1つ（後に ins_ペルソナ）", "クリックで付くタグ": "関心:価格", "検査": "注意：空欄あり（【事業者に確認】）"}, {"メッセージID": "m1_s01", "段階": "1", "入口": "全入口", "テーマ": "S01", "本文（テキスト）": "着圧レギンスを調べ始めると、種類が多くて迷いますよね。\n「本当に変わるの？」と比べたくなるのも自然なことです。\n実際に使った方の声をまとめました😊（個人の感想です）", "文字数": 80, "ボタン": "使った方の声を見る", "遷移先ID": "LP-5", "リンク": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_s01&utm_content=st1#【要設定：パーツ5】", "目的": "共感", "根拠にしたデータ": "ブリーフ07（S01）", "送る条件（KUZEN）": "タグ「テーマ:S01」かつ 段階:0 を配信済み、購入完了なし", "配信日": "翌日 20時", "形式": "テキスト＋ボタン1つ（後に ins_悩み）", "クリックで付くタグ": "関心:口コミ", "検査": "OK"}, {"メッセージID": "m2_s01", "段階": "2", "入口": "全入口", "テーマ": "S01", "本文（テキスト）": "比べる前に「何のために履くか」を決めておくと、ぐっと迷いにくくなります💡\n・むくみが気になる\n・ダイエット中の見た目のラインを整えたい\n・寝るときに使いたい（就寝用と表示されたものを選ぶ）\nどれを選ぶにしても、いちばん大事なのはサイズが合うこと。きつすぎるものは避けてくださいね。", "文字数": 136, "ボタン": "サイズの選び方を見る", "遷移先ID": "LP-6", "リンク": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_s01&utm_content=st2#【要設定：パーツ6】", "目的": "先回り", "根拠にしたデータ": "CEP 次の行動（S03・C04・C02）", "送る条件（KUZEN）": "タグ「テーマ:S01」かつ 段階:1 を配信済み、購入完了なし", "配信日": "2日後 20時", "形式": "テキスト＋ボタン1つ", "クリックで付くタグ": "関心:サイズ", "検査": "OK"}, {"メッセージID": "m4_s01", "段階": "4", "入口": "全入口", "テーマ": "S01", "本文（テキスト）": "グラマラスパッツは、足首23・ふくらはぎ20・太もも14・お腹まわり13・ウエスト4hPaと、部位ごとに圧を変えた段階圧の設計です（【測定条件：事業者に確認】）。\n股部分の改良、4サイズ展開、吸水速乾・抗菌防臭加工など、毎日快適に履くための8つのポイントが詰まっています✨\nシリーズ累計720万枚（2025年11月時点、シリーズ累計）。", "文字数": 166, "ボタン": "8つのポイントを見る", "遷移先ID": "LP-21", "リンク": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_s01&utm_content=st4#【要設定：パーツ21】", "目的": "選ぶ理由", "根拠にしたデータ": "S01-O3（S01#1・S01#3、条件 S01_K1・S01_R）／言い方 WD01（自社の数値を示すだけにした）", "送る条件（KUZEN）": "タグ「テーマ:S01」かつ 段階:2 を配信済み、購入完了なし", "配信日": "5日後 20時", "形式": "テキスト＋ボタン1つ（後に ins_重視）", "クリックで付くタグ": "関心:快適さ", "検査": "注意：空欄あり（【事業者に確認】）"}, {"メッセージID": "m5_s01", "段階": "5", "入口": "全入口", "テーマ": "S01", "本文（テキスト）": "どれにするか、最後に迷っている方へ🎁\nグラマラスパッツは、シリーズ累計720万枚（2025年11月時点、シリーズ累計）。\n初めてのご購入は50%オフです【条件・対象・期間：事業者に確認】。\n3着＋1着無料（13,068円・税込）、5着＋2着無料（21,978円・税込）のセットは送料無料です。", "文字数": 143, "ボタン": "セットを見る", "遷移先ID": "LP-7", "リンク": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_s01&utm_content=st5#【要設定：パーツ7】", "目的": "背中を押す", "根拠にしたデータ": "S01-O4（S01#3 実績）・不足 S01_O のメモ（初回購入50%オフ）・事実（価格（セット））", "送る条件（KUZEN）": "タグ「テーマ:S01」かつ 段階:4 を配信済み、購入完了なし", "配信日": "7日後 20時", "形式": "テキスト＋ボタン1つ（後に ins_ペルソナ）", "クリックで付くタグ": "関心:価格", "検査": "注意：空欄あり（【事業者に確認】）"}, {"メッセージID": "m6_s01", "段階": "6", "入口": "全入口", "テーマ": "S01", "本文（テキスト）": "「着圧レギンスの選び方」のヒントをお届けします💡\n冬に向けて、着圧アイテムを調べる方が増える時期です。\n迷ったら、①何のために履くか ②着圧の強さの表示と段階的な圧か ③サイズが合うか、の順に見てみてくださいね。", "文字数": 104, "ボタン": "グラマラスパッツを見る", "遷移先ID": "LP-TOP", "リンク": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_s01&utm_content=st6", "目的": "後追い", "根拠にしたデータ": "CEP 時期（12月・11月）・次の行動（S01）", "送る条件（KUZEN）": "タグ「テーマ:S01」かつ 段階:5 を配信済み、購入完了なし", "配信日": "14日後 20時（以降は月2回まで）", "形式": "テキスト＋ボタン1つ", "クリックで付くタグ": "", "検査": "OK"}, {"メッセージID": "m1_s03", "段階": "1", "入口": "全入口", "テーマ": "S03", "本文（テキスト）": "寝ている間に脚のケアができたら…と思いますよね。\n一方で「日中用を履いたまま寝ても大丈夫？」と気になる方も多いんです。\nほかの方がどんな身体の悩みを持っているか、調査をまとめました🌙", "文字数": 89, "ボタン": "ほかの方の悩みを見る", "遷移先ID": "LP-12", "リンク": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_s03&utm_content=st1#【要設定：パーツ12】", "目的": "共感", "根拠にしたデータ": "ブリーフ07（S03）", "送る条件（KUZEN）": "タグ「テーマ:S03」かつ 段階:0 を配信済み、購入完了なし", "配信日": "翌日 20時", "形式": "テキスト＋ボタン1つ（後に ins_悩み）", "クリックで付くタグ": "関心:口コミ", "検査": "OK"}, {"メッセージID": "m2_s03", "段階": "2", "入口": "全入口", "テーマ": "S03", "本文（テキスト）": "夜のケアを調べると、いろいろな商品が見つかりますよね。比べるときは、まず就寝用の表示があるかを確かめてください。\n日中は日中用で見た目のラインを整え、夜は締めつけずにゆっくり休む——そんな分け方もおすすめです🌙", "文字数": 104, "ボタン": "日中用の快適さを見る", "遷移先ID": "LP-20", "リンク": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_s03&utm_content=st2#【要設定：パーツ20】", "目的": "先回り", "根拠にしたデータ": "CEP 次の行動（競合・C04・S01）／表現の注意（寝ながら履けると書かない）", "送る条件（KUZEN）": "タグ「テーマ:S03」かつ 段階:1 を配信済み、購入完了なし", "配信日": "2日後 20時", "形式": "テキスト＋ボタン1つ", "クリックで付くタグ": "", "検査": "OK"}, {"メッセージID": "m4_s03", "段階": "4", "入口": "全入口", "テーマ": "S03", "本文（テキスト）": "日中に履くものを選ぶなら、圧のかかり方と履き心地をチェックしてみてください。\nグラマラスパッツは、足首23・ふくらはぎ20・太もも14・お腹まわり13・ウエスト4hPaの段階圧の設計です（【測定条件：事業者に確認】）。吸水速乾・抗菌防臭加工など、日中も快適に履き続けるための8つのポイントがあります✨\nシリーズ累計720万枚（2025年11月時点、シリーズ累計）。", "文字数": 180, "ボタン": "8つのポイントを見る", "遷移先ID": "LP-21", "リンク": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_s03&utm_content=st4#【要設定：パーツ21】", "目的": "選ぶ理由", "根拠にしたデータ": "共通で受ける（S01#1・S01#3）／表現の注意（就寝時に使えると書かない）", "送る条件（KUZEN）": "タグ「テーマ:S03」かつ 段階:2 を配信済み、購入完了なし", "配信日": "5日後 20時", "形式": "テキスト＋ボタン1つ（後に ins_重視）", "クリックで付くタグ": "関心:快適さ", "検査": "注意：空欄あり（【事業者に確認】）"}, {"メッセージID": "m5_s03", "段階": "5", "入口": "全入口", "テーマ": "S03", "本文（テキスト）": "日中のケアから始めてみたい方へ☀️\nグラマラスパッツは、シリーズ累計720万枚（2025年11月時点、シリーズ累計）の補整インナーです。\n就寝時の使用は表示していないので、寝るときは就寝用と表示されたものをお使いください。", "文字数": 109, "ボタン": "詳しく見る", "遷移先ID": "LP-8", "リンク": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_s03&utm_content=st5#【要設定：パーツ8】", "目的": "背中を押す", "根拠にしたデータ": "条件 S03_R（実績）／表現の注意（寝ながら履けると書かない）", "送る条件（KUZEN）": "タグ「テーマ:S03」かつ 段階:4 を配信済み、購入完了なし", "配信日": "7日後 20時", "形式": "テキスト＋ボタン1つ（後に ins_ペルソナ）", "クリックで付くタグ": "関心:サイズ", "検査": "注意：補整に着用中の注記がない"}, {"メッセージID": "m6_s03", "段階": "6", "入口": "全入口", "テーマ": "S03", "本文（テキスト）": "「夜のケア」のヒントをお届けします🌙\n寒くなると、脚の冷えや重だるさが気になる方が増える時期です。\n寝るときは就寝用と表示されたものを、日中は日中用を——使う時間帯で分けてみてくださいね。痛み・しびれが出たら、すぐに脱いでください。", "文字数": 114, "ボタン": "グラマラスパッツを見る", "遷移先ID": "LP-TOP", "リンク": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_s03&utm_content=st6", "目的": "後追い", "根拠にしたデータ": "CEP 時期（11月・12月）・次の行動（S03）", "送る条件（KUZEN）": "タグ「テーマ:S03」かつ 段階:5 を配信済み、購入完了なし", "配信日": "14日後 20時（以降は月2回まで）", "形式": "テキスト＋ボタン1つ", "クリックで付くタグ": "", "検査": "OK"}, {"メッセージID": "m1_c04", "段階": "1", "入口": "全入口", "テーマ": "C04", "本文（テキスト）": "運動や食事制限なしで体型が変わったら……と思う一方で、「履くだけ」の表示は本当？と気になりますよね。\n迷うのは自然なことです。同じように感じている方の身体の悩みをまとめました。", "文字数": 87, "ボタン": "ほかの方の悩みを見る", "遷移先ID": "LP-12", "リンク": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_c04&utm_content=st1#【要設定：パーツ12】", "目的": "共感", "根拠にしたデータ": "ブリーフ07・CEP 生の声（C04）", "送る条件（KUZEN）": "タグ「テーマ:C04」かつ 段階:0 を配信済み、購入完了なし", "配信日": "翌日 20時", "形式": "テキスト＋ボタン1つ（後に ins_悩み）", "クリックで付くタグ": "関心:口コミ", "検査": "OK"}, {"メッセージID": "m2_c04", "段階": "2", "入口": "全入口", "テーマ": "C04", "本文（テキスト）": "ダイエット中は、体重だけでなく見た目のラインも気になりますよね。\n体づくりは運動と食事で、見た目のラインは履くもので整える——役割を分けると、ぐっと続けやすくなります✨\n※履くもので整うのは着用中のラインです。", "文字数": 103, "ボタン": "整える部位を見る", "遷移先ID": "LP-18", "リンク": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_c04&utm_content=st2#【要設定：パーツ18】", "目的": "先回り", "根拠にしたデータ": "CEP 次の行動（S01・C07・C01）", "送る条件（KUZEN）": "タグ「テーマ:C04」かつ 段階:1 を配信済み、購入完了なし", "配信日": "2日後 20時", "形式": "テキスト＋ボタン1つ", "クリックで付くタグ": "関心:着圧", "検査": "OK"}, {"メッセージID": "m4_c04", "段階": "4", "入口": "全入口", "テーマ": "C04", "本文（テキスト）": "グラマラスパッツは、くびれ・お腹・骨盤・お尻・太もも・ふくらはぎの6つの設計で、下半身のラインをまるごと補整します✨\nシリーズ累計720万枚（2025年11月時点、シリーズ累計）。\n※着用中の補整作用です。", "文字数": 101, "ボタン": "6つの設計を見る", "遷移先ID": "LP-31", "リンク": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_c04&utm_content=st4#【要設定：パーツ31】", "目的": "選ぶ理由", "根拠にしたデータ": "条件 C04_R（実績）・事実（形・丈・部位の機能）", "送る条件（KUZEN）": "タグ「テーマ:C04」かつ 段階:2 を配信済み、購入完了なし", "配信日": "5日後 20時", "形式": "テキスト＋ボタン1つ（後に ins_重視）", "クリックで付くタグ": "関心:着圧", "検査": "OK"}, {"メッセージID": "m5_c04", "段階": "5", "入口": "全入口", "テーマ": "C04", "本文（テキスト）": "まとめて試したい方へ🎁\n3着＋1着無料（13,068円・税込）、5着＋2着無料（21,978円・税込）のセットは送料無料です。\n到着から30日以内の未開封品は、サイズ交換もできます（返送料はお客様負担）。", "文字数": 100, "ボタン": "セットを見る", "遷移先ID": "LP-7", "リンク": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_c04&utm_content=st5#【要設定：パーツ7】", "目的": "背中を押す", "根拠にしたデータ": "条件 C04_O（今の内容のまま伝える）・事実（価格（セット）・オファー）", "送る条件（KUZEN）": "タグ「テーマ:C04」かつ 段階:4 を配信済み、購入完了なし", "配信日": "7日後 20時", "形式": "テキスト＋ボタン1つ（後に ins_ペルソナ）", "クリックで付くタグ": "関心:価格", "検査": "OK"}, {"メッセージID": "m6_c04", "段階": "6", "入口": "全入口", "テーマ": "C04", "本文（テキスト）": "「ダイエット中の体型」のヒントをお届けします💡\n体づくりは運動と食事、見た目のラインは履くもの——役割を分けて、無理なく続けてみてくださいね。\n履くもので整うのは着用中のラインです。", "文字数": 89, "ボタン": "グラマラスパッツを見る", "遷移先ID": "LP-TOP", "リンク": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_c04&utm_content=st6", "目的": "後追い", "根拠にしたデータ": "CEP 時期（11月）・次の行動（C04）", "送る条件（KUZEN）": "タグ「テーマ:C04」かつ 段階:5 を配信済み、購入完了なし", "配信日": "14日後 20時（以降は月2回まで）", "形式": "テキスト＋ボタン1つ", "クリックで付くタグ": "", "検査": "OK"}], "差し込み吹き出し": [{"ID": "ins_P2safe", "種類": "ペルソナ", "送る条件（タグ）": "ペルソナ:P2", "段階": "指定 段階0", "送るタイミング": "C01：段階0（C01-0）の直後／C02：段階0（C02-0）の直後／C03：段階0（C03-0）の直後／S01：段階0（S01-0）の直後／S03：段階0（S03-0）の直後／C04：段階0（C04-0）の直後", "本文": "妊娠中・産後の方は、着圧アイテムを使う前に、かかりつけの医師・助産師にご相談ください。", "ボタン": "", "遷移先ID": "", "リンク": "", "メモ": "段階0。診断結果カード → 結果（悩み）→ 結果（重視）→ この順", "検査": "OK"}, {"ID": "ins_P1", "種類": "ペルソナ", "送る条件（タグ）": "ペルソナ:P1", "段階": "選択 段階5", "送るタイミング": "C01：段階5（C01-5）の直後／C02：段階5（C02-5）の直後／C03：段階5（C03-5）の直後／S01：段階5（S01-5）の直後／S03：段階5（S03-5）の直後／C04：段階5（C04-5）の直後", "本文": "まずは日中の数時間から履いてみると、続けやすいですよ。きつい・痛いと感じたら、無理せず脱いでくださいね。", "ボタン": "", "遷移先ID": "", "リンク": "", "メモ": "段階5（選択TSVの差し込み。前の版は段階4）", "検査": "OK"}, {"ID": "ins_P2", "種類": "ペルソナ", "送る条件（タグ）": "ペルソナ:P2", "段階": "選択 段階5", "送るタイミング": "C01：段階5（C01-5）の直後／C02：段階5（C02-5）の直後／C03：段階5（C03-5）の直後／S01：段階5（S01-5）の直後／S03：段階5（S03-5）の直後／C04：段階5（C04-5）の直後", "本文": "体調は日によって変わります。妊娠中・産後は、医師・助産師に相談しながら、無理のない範囲でお使いください。", "ボタン": "", "遷移先ID": "", "リンク": "", "メモ": "段階5（選択TSVの差し込み。前の版は段階4）", "検査": "OK"}, {"ID": "ins_c1", "種類": "重視", "送る条件（タグ）": "関心:着圧、または（関心のタグなし かつ 重視:着圧）", "段階": "選択 段階4", "送るタイミング": "C01：段階4（C01-4）の直後／C02：段階4（C02-4）の直後／C03：段階4（C03-4）の直後／S01：段階4（S01-4）の直後／S03：段階4（S03-4）の直後／C04：段階4（C04-4）の直後", "本文": "着圧の強さで選びたい方へ📏 グラマラスパッツの部位ごとの圧（足首23・ふくらはぎ20・太もも14・お腹まわり13・ウエスト4hPa、【測定条件：事業者に確認】）をまとめました。", "ボタン": "着圧の設計を見る", "遷移先ID": "LP-25", "リンク": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_{テーマ}&utm_content=st4#【要設定：パーツ25】", "メモ": "測定条件が分かるまで送らない", "検査": "注意：空欄あり（【事業者に確認】）"}, {"ID": "ins_c2", "種類": "重視", "送る条件（タグ）": "関心:サイズ、または（関心のタグなし かつ 重視:サイズ）", "段階": "選択 段階4", "送るタイミング": "C01：段階4（C01-4）の直後／C02：段階4（C02-4）の直後／C03：段階4（C03-4）の直後／S01：段階4（S01-4）の直後／S03：段階4（S03-4）の直後／C04：段階4（C04-4）の直後", "本文": "サイズで選びたい方へ。S-M〜プラスサイズの4サイズと、身長・ウエスト・ヒップで選べるサイズチャートがあります。到着から30日以内の未開封品は、サイズ交換もできます（返送料はお客様負担）。", "ボタン": "サイズの選び方を見る", "遷移先ID": "LP-6", "リンク": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_{テーマ}&utm_content=st4#【要設定：パーツ6】", "メモ": "", "検査": "OK"}, {"ID": "ins_c3", "種類": "重視", "送る条件（タグ）": "関心:快適さ、または（関心のタグなし かつ 重視:快適さ）", "段階": "選択 段階4", "送るタイミング": "C01：段階4（C01-4）の直後／C02：段階4（C02-4）の直後／C03：段階4（C03-4）の直後／S01：段階4（S01-4）の直後／S03：段階4（S03-4）の直後／C04：段階4（C04-4）の直後", "本文": "普段使いのしやすさで選びたい方へ✨ 破れにくくした股部分、吸水速乾・抗菌防臭の素材、UVカットなど、毎日快適に履くための機能をまとめました。", "ボタン": "機能を見る", "遷移先ID": "LP-21", "リンク": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_{テーマ}&utm_content=st4#【要設定：パーツ21】", "メモ": "", "検査": "OK"}, {"ID": "ins_c4", "種類": "重視", "送る条件（タグ）": "関心:価格、または（関心のタグなし かつ 重視:価格）", "段階": "選択 段階4", "送るタイミング": "C01：段階4（C01-4）の直後／C02：段階4（C02-4）の直後／C03：段階4（C03-4）の直後／S01：段階4（S01-4）の直後／S03：段階4（S03-4）の直後／C04：段階4（C04-4）の直後", "本文": "価格で選びたい方へ。3着＋1着無料のセットは13,068円、5着＋2着無料のセットは21,978円です（いずれも税込・送料無料）。単品の価格は【要確認】。", "ボタン": "セットを見る", "遷移先ID": "LP-7", "リンク": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_{テーマ}&utm_content=st4#【要設定：パーツ7】", "メモ": "単品の価格が分かったら足す", "検査": "注意：空欄あり（【要確認】）"}, {"ID": "ins_c5", "種類": "重視", "送る条件（タグ）": "関心:口コミ、または（関心のタグなし かつ 重視:口コミ）", "段階": "選択 段階4", "送るタイミング": "C01：段階4（C01-4）の直後／C02：段階4（C02-4）の直後／C03：段階4（C03-4）の直後／S01：段階4（S01-4）の直後／S03：段階4（S03-4）の直後／C04：段階4（C04-4）の直後", "本文": "口コミで選びたい方へ😊 シリーズ累計720万枚（2025年11月時点、シリーズ累計）。使った方の声をまとめました（個人の感想です）。", "ボタン": "使った方の声を見る", "遷移先ID": "LP-14", "リンク": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_{テーマ}&utm_content=st4#【要設定：パーツ14】", "メモ": "No.1は使わない", "検査": "OK"}, {"ID": "ins_n1", "種類": "悩み", "送る条件（タグ）": "悩み:半信半疑", "段階": "選択 段階1", "送るタイミング": "C01：段階1（C01-1）の直後／C02：段階1（C02-1）の直後／C03：段階1（C03-1）の直後／S01：段階1（S01-1）の直後／S03：段階1（S03-1）の直後／C04：段階1（C04-1）の直後", "本文": "「本当に変わるのか分からない」と答えてくださった方へ。着圧レギンスでできるのは、履いている間のラインを整えること。口コミや「-○cm」などの表示は、測った条件を確かめてから読むのがおすすめです。", "ボタン": "", "遷移先ID": "", "リンク": "", "メモ": "", "検査": "OK"}, {"ID": "ins_n2", "種類": "悩み", "送る条件（タグ）": "悩み:締めつけ", "段階": "選択 段階1", "送るタイミング": "C01：段階1（C01-1）の直後／C02：段階1（C02-1）の直後／C03：段階1（C03-1）の直後／S01：段階1（S01-1）の直後／S03：段階1（S03-1）の直後／C04：段階1（C04-1）の直後", "本文": "「締めつけが苦しくないか心配」と答えてくださった方へ。着圧アイテムは、足首がいちばん強く、上に行くほど弱くなる段階的な圧が一般的です。痛み・しびれが出たら、すぐに脱いでください。", "ボタン": "", "遷移先ID": "", "リンク": "", "メモ": "", "検査": "OK"}, {"ID": "ins_n3", "種類": "悩み", "送る条件（タグ）": "悩み:続かない", "段階": "選択 段階1", "送るタイミング": "C01：段階1（C01-1）の直後／C02：段階1（C02-1）の直後／C03：段階1（C03-1）の直後／S01：段階1（S01-1）の直後／S03：段階1（S03-1）の直後／C04：段階1（C04-1）の直後", "本文": "「運動や食事が続かない」と答えてくださった方へ。まずは無理なく続けられることを1つだけ、始めてみませんか？履くもので見た目のラインを整えながら、ストレッチなどを少しずつ足していく考え方もありますよ。", "ボタン": "", "遷移先ID": "", "リンク": "", "メモ": "", "検査": "OK"}, {"ID": "res_n1", "種類": "結果（悩み）", "送る条件（タグ）": "悩み:半信半疑", "段階": "選択 段階0", "送るタイミング": "C01：段階0（C01-0）の直後／C02：段階0（C02-0）の直後／C03：段階0（C03-0）の直後／S01：段階0（S01-0）の直後／S03：段階0（S03-0）の直後／C04：段階0（C04-0）の直後", "本文": "「本当に変わるのか分からない」とのこと。明日、表示や口コミの読み方からお届けしますね。", "ボタン": "", "遷移先ID": "", "リンク": "", "メモ": "診断結果カードの直後。翌日の ins_n1 の予告", "検査": "OK"}, {"ID": "res_n2", "種類": "結果（悩み）", "送る条件（タグ）": "悩み:締めつけ", "段階": "選択 段階0", "送るタイミング": "C01：段階0（C01-0）の直後／C02：段階0（C02-0）の直後／C03：段階0（C03-0）の直後／S01：段階0（S01-0）の直後／S03：段階0（S03-0）の直後／C04：段階0（C04-0）の直後", "本文": "「締めつけが心配」とのこと。明日、圧のかかり方と使うときの注意からお届けしますね。", "ボタン": "", "遷移先ID": "", "リンク": "", "メモ": "診断結果カードの直後。翌日の ins_n2 の予告", "検査": "OK"}, {"ID": "res_n3", "種類": "結果（悩み）", "送る条件（タグ）": "悩み:続かない", "段階": "選択 段階0", "送るタイミング": "C01：段階0（C01-0）の直後／C02：段階0（C02-0）の直後／C03：段階0（C03-0）の直後／S01：段階0（S01-0）の直後／S03：段階0（S03-0）の直後／C04：段階0（C04-0）の直後", "本文": "「運動や食事が続かない」とのこと。明日、無理なく続けるための考え方からお届けしますね。", "ボタン": "", "遷移先ID": "", "リンク": "", "メモ": "診断結果カードの直後。翌日の ins_n3 の予告", "検査": "OK"}, {"ID": "res_c1", "種類": "結果（重視）", "送る条件（タグ）": "重視:着圧", "段階": "選択 段階0", "送るタイミング": "C01：段階0（C01-0）の直後／C02：段階0（C02-0）の直後／C03：段階0（C03-0）の直後／S01：段階0（S01-0）の直後／S03：段階0（S03-0）の直後／C04：段階0（C04-0）の直後", "本文": "着圧の強さを重視するあなたへ。部位ごとの圧のかかり方は、こちらで確かめられます！", "ボタン": "着圧の設計を見る", "遷移先ID": "LP-25", "リンク": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_{テーマ}&utm_content=st0#【要設定：パーツ25】", "メモ": "クリックで 関心:着圧", "検査": "OK"}, {"ID": "res_c2", "種類": "結果（重視）", "送る条件（タグ）": "重視:サイズ", "段階": "選択 段階0", "送るタイミング": "C01：段階0（C01-0）の直後／C02：段階0（C02-0）の直後／C03：段階0（C03-0）の直後／S01：段階0（S01-0）の直後／S03：段階0（S03-0）の直後／C04：段階0（C04-0）の直後", "本文": "サイズを重視するあなたへ。身長・ウエスト・ヒップで選べるサイズチャートは、こちらです！", "ボタン": "サイズの選び方を見る", "遷移先ID": "LP-6", "リンク": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_{テーマ}&utm_content=st0#【要設定：パーツ6】", "メモ": "クリックで 関心:サイズ", "検査": "OK"}, {"ID": "res_c3", "種類": "結果（重視）", "送る条件（タグ）": "重視:快適さ", "段階": "選択 段階0", "送るタイミング": "C01：段階0（C01-0）の直後／C02：段階0（C02-0）の直後／C03：段階0（C03-0）の直後／S01：段階0（S01-0）の直後／S03：段階0（S03-0）の直後／C04：段階0（C04-0）の直後", "本文": "履き心地を重視するあなたへ。毎日快適に履くための機能は、こちらにまとめています！", "ボタン": "機能を見る", "遷移先ID": "LP-21", "リンク": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_{テーマ}&utm_content=st0#【要設定：パーツ21】", "メモ": "クリックで 関心:快適さ", "検査": "OK"}, {"ID": "res_c4", "種類": "結果（重視）", "送る条件（タグ）": "重視:価格", "段階": "選択 段階0", "送るタイミング": "C01：段階0（C01-0）の直後／C02：段階0（C02-0）の直後／C03：段階0（C03-0）の直後／S01：段階0（S01-0）の直後／S03：段階0（S03-0）の直後／C04：段階0（C04-0）の直後", "本文": "価格を重視するあなたへ。セットの価格は、こちらで確かめられます！", "ボタン": "セットを見る", "遷移先ID": "LP-7", "リンク": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_{テーマ}&utm_content=st0#【要設定：パーツ7】", "メモ": "クリックで 関心:価格", "検査": "OK"}, {"ID": "res_c5", "種類": "結果（重視）", "送る条件（タグ）": "重視:口コミ", "段階": "選択 段階0", "送るタイミング": "C01：段階0（C01-0）の直後／C02：段階0（C02-0）の直後／C03：段階0（C03-0）の直後／S01：段階0（S01-0）の直後／S03：段階0（S03-0）の直後／C04：段階0（C04-0）の直後", "本文": "口コミを重視するあなたへ。使った方の声は、こちらです（個人の感想です）。", "ボタン": "使った方の声を見る", "遷移先ID": "LP-14", "リンク": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_{テーマ}&utm_content=st0#【要設定：パーツ14】", "メモ": "クリックで 関心:口コミ", "検査": "OK"}, {"ID": "ins_inv", "種類": "誘い", "送る条件（タグ）": "行動:診断完了 なし", "段階": "選択 段階1", "送るタイミング": "C01：段階1（C01-1）の直後／C02：段階1（C02-1）の直後／C03：段階1（C03-1）の直後／S01：段階1（S01-1）の直後／S03：段階1（S03-1）の直後／C04：段階1（C04-1）の直後", "本文": "まだ診断に答えていない方へ✨ あなたにぴったりのケアの考え方を、30秒の診断でお届けします。4つの質問に、ボタンで答えるだけでOKです。\n回答は、お届けする内容を選ぶためだけに使います。", "ボタン": "診断する", "遷移先ID": "", "リンク": "", "メモ": "段階1の直後に、診断していない人へもう一度だけ誘う（入口は診断だけになったため 入口:不安Q&A の条件を外した）", "検査": "OK"}], "遷移先コンテンツ": [{"ID": "LP-TOP", "コンテンツ": "LP：トップ", "作り方": "既存のLP", "リンク（雛形）": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_{テーマ}&utm_content=st{段階}", "使うメッセージ": "m6_c01、m6_c02、m6_c03、m6_s01、m6_s03、m6_c04", "補う条件": "", "中身（下書き）": "LPのトップ", "検査": "OK"}, {"ID": "LP-6", "コンテンツ": "LP：サイズの選び方（SIZE CHART）（クリックで 関心:サイズ）", "作り方": "既存のLP（アンカーを付ける）（パーツ6：あなたに合った着圧スパッツの選び方 SIZE CHART）", "リンク（雛形）": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_{テーマ}&utm_content=st{段階}#【要設定：パーツ6】", "使うメッセージ": "m2_c02、m2_s01、ins_c2、res_c2", "補う条件": "", "中身（下書き）": "LPの該当箇所にアンカーを付けて、リンク先にする", "検査": "OK"}, {"ID": "LP-7", "コンテンツ": "LP：セット価格（クリックで 関心:価格）", "作り方": "既存のLP（アンカーを付ける）（パーツ7：セット購入で最大2着分が無料！）", "リンク（雛形）": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_{テーマ}&utm_content=st{段階}#【要設定：パーツ7】", "使うメッセージ": "m5_c01、m5_c03、m5_s01、m5_c04、ins_c4、res_c4", "補う条件": "", "中身（下書き）": "LPの該当箇所にアンカーを付けて、リンク先にする", "検査": "OK"}, {"ID": "LP-12", "コンテンツ": "LP：引き締めたい悩みの調査（クリックで 関心:口コミ）", "作り方": "既存のLP（アンカーを付ける）（パーツ12：引き締めたいと思う身体の悩みは？）", "リンク（雛形）": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_{テーマ}&utm_content=st{段階}#【要設定：パーツ12】", "使うメッセージ": "m1_c01、m1_c03、m1_s03、m1_c04", "補う条件": "", "中身（下書き）": "LPの該当箇所にアンカーを付けて、リンク先にする", "検査": "OK"}, {"ID": "LP-14", "コンテンツ": "LP：口コミ（Instagram）（クリックで 関心:口コミ）", "作り方": "既存のLP（アンカーを付ける）（パーツ14：Instagramでの投稿数〇万件突破！）", "リンク（雛形）": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_{テーマ}&utm_content=st{段階}#【要設定：パーツ14】", "使うメッセージ": "ins_c5、res_c5", "補う条件": "", "中身（下書き）": "LPの該当箇所にアンカーを付けて、リンク先にする（個人の感想の注記）", "検査": "OK"}, {"ID": "LP-18", "コンテンツ": "LP：補整する部位（クリックで 関心:着圧）", "作り方": "既存のLP（アンカーを付ける）（パーツ18：女性のスタイル悩みに応えてしっかり補整してくれるから！）", "リンク（雛形）": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_{テーマ}&utm_content=st{段階}#【要設定：パーツ18】", "使うメッセージ": "m2_c01、m2_c04", "補う条件": "", "中身（下書き）": "LPの該当箇所にアンカーを付けて、リンク先にする", "検査": "OK"}, {"ID": "LP-19", "コンテンツ": "LP：お客様の声（苦しいのはイヤ等）（クリックで 関心:口コミ）", "作り方": "既存のLP（アンカーを付ける）（パーツ19：しかし一方でこのようなお声も）", "リンク（雛形）": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_{テーマ}&utm_content=st{段階}#【要設定：パーツ19】", "使うメッセージ": "m1_c02", "補う条件": "", "中身（下書き）": "LPの該当箇所にアンカーを付けて、リンク先にする", "検査": "OK"}, {"ID": "LP-21", "コンテンツ": "LP：8つのPOINT（クリックで 関心:快適さ）", "作り方": "既存のLP（アンカーを付ける）（パーツ21：POINT（8つ））", "リンク（雛形）": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_{テーマ}&utm_content=st{段階}#【要設定：パーツ21】", "使うメッセージ": "m4_s01、m4_s03、ins_c3、res_c3", "補う条件": "", "中身（下書き）": "LPの該当箇所にアンカーを付けて、リンク先にする", "検査": "OK"}, {"ID": "LP-25", "コンテンツ": "LP：部位ごとの段階圧（クリックで 関心:着圧）", "作り方": "既存のLP（アンカーを付ける）（パーツ25：部位に適した段階圧設計を採用！）", "リンク（雛形）": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_{テーマ}&utm_content=st{段階}#【要設定：パーツ25】", "使うメッセージ": "m4_c02、ins_c1、res_c1", "補う条件": "", "中身（下書き）": "LPの該当箇所にアンカーを付けて、リンク先にする（測定条件の記載がない【要確認】）", "検査": "注意：空欄あり（【要確認】）"}, {"ID": "LP-28", "コンテンツ": "LP：6つのアプローチ（クリックで 関心:着圧）", "作り方": "既存のLP（アンカーを付ける）（パーツ28：独自開発の設計が美シルエットに導く6つのアプローチ）", "リンク（雛形）": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_{テーマ}&utm_content=st{段階}#【要設定：パーツ28】", "使うメッセージ": "m4_c03", "補う条件": "", "中身（下書き）": "LPの該当箇所にアンカーを付けて、リンク先にする", "検査": "OK"}, {"ID": "LP-29", "コンテンツ": "LP：テーピング加工（クリックで 関心:着圧）", "作り方": "既存のLP（アンカーを付ける）（パーツ29：独自設計のテーピング加工）", "リンク（雛形）": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_{テーマ}&utm_content=st{段階}#【要設定：パーツ29】", "使うメッセージ": "m4_c01", "補う条件": "", "中身（下書き）": "LPの該当箇所にアンカーを付けて、リンク先にする", "検査": "OK"}, {"ID": "LP-31", "コンテンツ": "LP：6つの着圧設計（部位）（クリックで 関心:着圧）", "作り方": "既存のLP（アンカーを付ける）（パーツ31：6つの着圧設計が引き締めたいところをすべて補整して美しいスタイルに！）", "リンク（雛形）": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_{テーマ}&utm_content=st{段階}#【要設定：パーツ31】", "使うメッセージ": "m2_c03、m4_c04", "補う条件": "", "中身（下書き）": "LPの該当箇所にアンカーを付けて、リンク先にする", "検査": "OK"}, {"ID": "LP-5", "コンテンツ": "LP：ユーザー体験企画の声（クリックで 関心:口コミ）", "作り方": "既存のLP（アンカーを付ける）（パーツ5：実際にユーザー様体験企画で大絶賛！）", "リンク（雛形）": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_{テーマ}&utm_content=st{段階}#【要設定：パーツ5】", "使うメッセージ": "m1_s01", "補う条件": "", "中身（下書き）": "LPの該当箇所にアンカーを付けて、リンク先にする", "検査": "OK"}, {"ID": "LP-8", "コンテンツ": "LP：30日間サイズ交換（クリックで 関心:サイズ）", "作り方": "既存のLP（アンカーを付ける）（パーツ8：安心の30日間サイズ交換保証付き）", "リンク（雛形）": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_{テーマ}&utm_content=st{段階}#【要設定：パーツ8】", "使うメッセージ": "m5_c02、m5_s03", "補う条件": "", "中身（下書き）": "LPの該当箇所にアンカーを付けて、リンク先にする", "検査": "OK"}, {"ID": "LP-20", "コンテンツ": "LP：快適さの追求（スタイル補整）", "作り方": "既存のLP（アンカーを付ける）（パーツ20：かつてない快適さを追求して スタイル補整機能をグレードアップ）", "リンク（雛形）": "https://ybl-store.net/lp?u=pnaitr&utm_source=line&utm_medium=kuzen&utm_campaign=th_{テーマ}&utm_content=st{段階}#【要設定：パーツ20】", "使うメッセージ": "m2_s03", "補う条件": "", "中身（下書き）": "LPの該当箇所にアンカーを付けて、リンク先にする（パーツ内の効能の表示にはLINEで触れない）", "検査": "OK"}, {"ID": "G-C01", "コンテンツ": "ガイド：脚のラインを整えたい方へ", "作り方": "新規（LINE内カード：Flexメッセージ。見出し＋本文、画像は任意。診断結果カードのボタンをポストバックにし、押されたらKUZENでこのカードを返す。Flexの下書きは ch/line/flex/<ID>.json）", "リンク（雛形）": "LINE内カード", "使うメッセージ": "R-C01", "補う条件": "", "中身（下書き）": "脚のケアは、運動・ストレッチ・マッサージ・履くものの「組み合わせ」で考えるのがおすすめです✨\n・運動・ストレッチ：脚そのものに働きかける土台\n・マッサージ：重だるい日のケア\n・着圧レギンス：履いている間のラインを整える役割\n※着圧レギンスによる補整は着用中のものです。", "検査": "OK"}, {"ID": "G-C02", "コンテンツ": "ガイド：足のむくみが気になる方へ", "作り方": "新規（LINE内カード：Flexメッセージ。見出し＋本文、画像は任意。診断結果カードのボタンをポストバックにし、押されたらKUZENでこのカードを返す。Flexの下書きは ch/line/flex/<ID>.json）", "リンク（雛形）": "LINE内カード", "使うメッセージ": "R-C02", "補う条件": "", "中身（下書き）": "むくみやすいのは、長時間の立ち仕事や座りっぱなし、移動のあとです。\n着圧アイテムを使うときは、サイズが合うものを選び、痛み・しびれが出たらすぐ脱いでください。\n症状が続く・痛みがある場合は、着圧で様子を見ずに医師にご相談ください。", "検査": "OK"}, {"ID": "G-C03", "コンテンツ": "ガイド：下半身全体を整えたい方へ", "作り方": "新規（LINE内カード：Flexメッセージ。見出し＋本文、画像は任意。診断結果カードのボタンをポストバックにし、押されたらKUZENでこのカードを返す。Flexの下書きは ch/line/flex/<ID>.json）", "リンク（雛形）": "LINE内カード", "使うメッセージ": "R-C03", "補う条件": "", "中身（下書き）": "下半身は、お尻だけでなく太もも・ふくらはぎもあわせて考えると、ぐっと続けやすくなります。\n体づくりは運動・ストレッチで、見た目のラインは履くもので整える——そんな分け方もおすすめです✨\n※履くもので整うのは着用中のラインです。", "検査": "OK"}, {"ID": "G-S01", "コンテンツ": "ガイド：着圧レギンスを選ぶときの3つの基準", "作り方": "新規（LINE内カード：Flexメッセージ。見出し＋本文、画像は任意。診断結果カードのボタンをポストバックにし、押されたらKUZENでこのカードを返す。Flexの下書きは ch/line/flex/<ID>.json）", "リンク（雛形）": "LINE内カード", "使うメッセージ": "R-S01", "補う条件": "", "中身（下書き）": "まずはこの3つをチェック💡\n① 着圧の強さの表示があるか\n② 足首から上へ弱くなる、段階的な圧か\n③ サイズが合うか（きつすぎるものは避ける）\n寝るときに使いたい場合は、就寝用と表示されたものを選んでください。", "検査": "OK"}, {"ID": "G-S03", "コンテンツ": "ガイド：寝るときに着圧を使う前に", "作り方": "新規（LINE内カード：Flexメッセージ。見出し＋本文、画像は任意。診断結果カードのボタンをポストバックにし、押されたらKUZENでこのカードを返す。Flexの下書きは ch/line/flex/<ID>.json）", "リンク（雛形）": "LINE内カード", "使うメッセージ": "R-S03", "補う条件": "", "中身（下書き）": "・寝るときは、就寝用と表示されたものを選ぶ\n・日中用を履いたまま寝ない\n・痛み・しびれが出たら、すぐに脱ぐ\n日中は日中用で見た目のラインを整え、夜は締めつけずに休む、という分け方もあります。\n※グラマラスパッツは就寝時の使用を表示していません。", "検査": "OK"}, {"ID": "G-C04", "コンテンツ": "ガイド：ダイエット中に着圧を使う考え方", "作り方": "新規（LINE内カード：Flexメッセージ。見出し＋本文、画像は任意。診断結果カードのボタンをポストバックにし、押されたらKUZENでこのカードを返す。Flexの下書きは ch/line/flex/<ID>.json）", "リンク（雛形）": "LINE内カード", "使うメッセージ": "R-C04", "補う条件": "", "中身（下書き）": "・着圧で整うのは、履いている間の見た目のライン\n・脂肪を減らすのは、運動と食事\n・広告の「-○cm」などの表示は、どんな条件で測ったかを確かめてから読む\n役割を分けて、無理なく続けられる組み合わせを見つけてくださいね✨", "検査": "OK"}], "LPとの対応": [{"LPのパーツ": 1, "パーツ種別": "メインビジュアル", "テーマ": "C01・C03・C07", "関心タグ": "", "見出し（原文）": "オールインワンの補整力×履き心地", "要点（原文）": "シリーズ累計720万枚突破・楽天ジャンル賞・楽天215冠・Qoo10 AWARDS。待望のリニューアル8つのNEW SPEC。履いた瞬間痩せ見え。気になる悩みをまとめてシェイプ", "LINEでの使い道": "LP-1（未使用）", "注意": "LINEでは使わない語：痩"}, {"LPのパーツ": 2, "パーツ種別": "購入導線・フッター", "テーマ": "", "関心タグ": "", "見出し（原文）": "グレードアップしたグラマラスパッツを今すぐ購入する", "要点（原文）": "まとめ買いで最大2着無料（5着+2着セット）", "LINEでの使い道": "LP-2（未使用）", "注意": ""}, {"LPのパーツ": 3, "パーツ種別": "特長", "テーマ": "C05・S06", "関心タグ": "", "見出し（原文）": "皆さまのお声から改良！“王道”オールインワン加圧インナーがリニューアル", "要点（原文）": "股部分を改良（破れにくい）／足首までフィット／2サイズ追加で全4サイズ／黄金比設計の段階圧／美容成分CICAを生地に配合", "LINEでの使い道": "LP-3（未使用）", "注意": ""}, {"LPのパーツ": 4, "パーツ種別": "機能一覧", "テーマ": "S05", "関心タグ": "", "見出し（原文）": "さらに嬉しい機能も追加！", "要点（原文）": "抗菌防臭加工／吸水速乾素材／UVカット99.9%・UPF50+", "LINEでの使い道": "LP-4（未使用）", "注意": ""}, {"LPのパーツ": 5, "パーツ種別": "口コミ", "テーマ": "C01", "関心タグ": "口コミ", "見出し（原文）": "実際にユーザー様体験企画で大絶賛！", "要点（原文）": "リニューアル版が良いと回答した方100%。旧タイプより足首まで細く見える、破れやすく他社に変えたがまた使いたい", "LINEでの使い道": "LP-5（m1_s01）", "注意": ""}, {"LPのパーツ": 6, "パーツ種別": "商品選択ガイド", "テーマ": "C05", "関心タグ": "サイズ", "見出し（原文）": "あなたに合った着圧スパッツの選び方 SIZE CHART", "要点（原文）": "S-M〜プラスサイズの身長・ウエスト・ヒップ。身長・体重を入れるとおすすめのサイズが分かる", "LINEでの使い道": "LP-6（m2_c02、m2_s01、ins_c2、res_c2）", "注意": ""}, {"LPのパーツ": 7, "パーツ種別": "商品・価格カード", "テーマ": "", "関心タグ": "価格", "見出し（原文）": "セット購入で最大2着分が無料！", "要点（原文）": "8割以上が3枚SET。3着+1着無料 11,880円（税別）・1枚あたり2,970円／5着+2着無料 19,980円（税別）・1枚あたり2,854円。送料無料", "LINEでの使い道": "LP-7（m5_c01、m5_c03、m5_s01、m5_c04、ins_c4、res_c4）", "注意": ""}, {"LPのパーツ": 8, "パーツ種別": "商品・価格カード", "テーマ": "C05", "関心タグ": "サイズ", "見出し（原文）": "安心の30日間サイズ交換保証付き", "要点（原文）": "到着から30日以内の未開封品は枚数に関係なくサイズ交換可。返送料はお客様負担", "LINEでの使い道": "LP-8（m5_c02、m5_s03）", "注意": ""}, {"LPのパーツ": 9, "パーツ種別": "権威づけ", "テーマ": "", "関心タグ": "口コミ", "見出し（原文）": "シリーズ累計販売枚数720万0,000枚突破", "要点（原文）": "楽天デイリー1位・ジャンル賞、Qoo10累積金額順2位、Amazonベストセラー・おすすめ", "LINEでの使い道": "LP-9（未使用）", "注意": ""}, {"LPのパーツ": 10, "パーツ種別": "権威づけ", "テーマ": "C01", "関心タグ": "", "見出し（原文）": "美容分野の専門家100名が選ぶ着圧レギンス部門でNo.1", "要点（原文）": "ボディメイクに使いたい・脚がきれいに見える・コスパなど6項目で第1位", "LINEでの使い道": "LP-10（未使用）", "注意": "LINEでは使わない語：No.1"}, {"LPのパーツ": 11, "パーツ種別": "権威づけ", "テーマ": "C07・C01", "関心タグ": "", "見出し（原文）": "体のことを熟知する専門トレーナーも推薦！体型を変える優れたスパッツです", "要点（原文）": "ストレッチ屋さん代表のコメント：履くだけでくびれから脚にかけて6個の機能", "LINEでの使い道": "LP-11（未使用）", "注意": ""}, {"LPのパーツ": 12, "パーツ種別": "キャッチコピー", "テーマ": "C03・C07", "関心タグ": "口コミ", "見出し（原文）": "引き締めたいと思う身体の悩みは？", "要点（原文）": "1位下半身の太さ31%／2位ブヨブヨな贅肉／3位垂れたお尻／4位ウエスト付近。解消に使っているのは着圧アイテム約60%", "LINEでの使い道": "LP-12（m1_c01、m1_c03、m1_s03、m1_c04）", "注意": "LINEでは使わない語：解消"}, {"LPのパーツ": 13, "パーツ種別": "キャッチコピー", "テーマ": "", "関心タグ": "", "見出し（原文）": "そんな悩みにアプローチするオススメの機能性インナーは グラマラスパッツ一択！", "要点（原文）": "", "LINEでの使い道": "LP-13（未使用）", "注意": ""}, {"LPのパーツ": 14, "パーツ種別": "口コミ", "テーマ": "C06・C05・S03・S02", "関心タグ": "口コミ", "見出し（原文）": "Instagramでの投稿数〇万件突破！", "要点（原文）": "産後から使っている／デニムの下に／宅トレ中に／太めな人ほどプラスサイズが嬉しい／寝る時も履いていられそう", "LINEでの使い道": "LP-14（ins_c5、res_c5）", "注意": ""}, {"LPのパーツ": 15, "パーツ種別": "口コミ", "テーマ": "C05", "関心タグ": "口コミ", "見出し（原文）": "公式ECサイトでも高評価の口コミが盛りだくさん", "要点（原文）": "お風呂以外ずっと履いている／在宅勤務で太ってしまい、元に戻れるよう頑張る", "LINEでの使い道": "LP-15（未使用）", "注意": ""}, {"LPのパーツ": 16, "パーツ種別": "権威づけ", "テーマ": "", "関心タグ": "", "見出し（原文）": "展示会にも多数出展しております！", "要点（原文）": "Rakuten GirlsAward 2024・SAITAMA子育てフェスタ・恵比寿ガーデンプレイス", "LINEでの使い道": "LP-16（未使用）", "注意": ""}, {"LPのパーツ": 17, "パーツ種別": "権威づけ", "テーマ": "C01・C07", "関心タグ": "", "見出し（原文）": "有名女性誌でも多数掲載！", "要点（原文）": "MORE・JJ・CLASSY・ar ほか。美脚・くびれを作る話題の多機能加圧インナー", "LINEでの使い道": "LP-17（未使用）", "注意": "LINEでは使わない語：女性"}, {"LPのパーツ": 18, "パーツ種別": "特長", "テーマ": "C03・C01", "関心タグ": "着圧", "見出し（原文）": "女性のスタイル悩みに応えてしっかり補整してくれるから！", "要点（原文）": "ググっと持ち上げるヒップライン／引き締める／太ももラインをスラっと補整", "LINEでの使い道": "LP-18（m2_c01、m2_c04）", "注意": "LINEでは使わない語：女性"}, {"LPのパーツ": 19, "パーツ種別": "キャッチコピー", "テーマ": "S06", "関心タグ": "口コミ", "見出し（原文）": "しかし一方でこのようなお声も", "要点（原文）": "もっと丈夫に／着圧が強すぎて苦しいのは正直イヤ／普段使いでもっと動きやすく", "LINEでの使い道": "LP-19（m1_c02）", "注意": ""}, {"LPのパーツ": 20, "パーツ種別": "キャッチコピー", "テーマ": "", "関心タグ": "", "見出し（原文）": "かつてない快適さを追求して スタイル補整機能をグレードアップ", "要点（原文）": "筋肉活動量もサポート", "LINEでの使い道": "LP-20（m2_s03）", "注意": "LINEでは使わない語：筋肉活動量"}, {"LPのパーツ": 21, "パーツ種別": "機能一覧", "テーマ": "C05・S06・S05", "関心タグ": "快適さ", "見出し（原文）": "POINT（8つ）", "要点（原文）": "股部分改良／足首までフィット／全4サイズ／黄金比設計の段階圧／CICA／抗菌防臭／吸水速乾／UVカット", "LINEでの使い道": "LP-21（m4_s01、m4_s03、ins_c3、res_c3）", "注意": ""}, {"LPのパーツ": 22, "パーツ種別": "技術", "テーマ": "", "関心タグ": "", "見出し（原文）": "股部分の設計を改良！", "要点（原文）": "股の摩擦で破れる声に対し、股部分を改良・内側の素材をブラックに統一・伸縮率1.5倍", "LINEでの使い道": "LP-22（未使用）", "注意": ""}, {"LPのパーツ": 23, "パーツ種別": "技術", "テーマ": "C01", "関心タグ": "", "見出し（原文）": "足首にまでフィット感を追加！", "要点（原文）": "足首のたるみをなくし細く見せたい足首まで着圧", "LINEでの使い道": "LP-23（未使用）", "注意": ""}, {"LPのパーツ": 24, "パーツ種別": "商品選択ガイド", "テーマ": "C05", "関心タグ": "サイズ", "見出し（原文）": "新たに2サイズを追加！", "要点（原文）": "私の体型に合ったサイズがない声に対し、S-Mとプラスサイズを追加し4サイズ展開", "LINEでの使い道": "LP-24（未使用）", "注意": ""}, {"LPのパーツ": 25, "パーツ種別": "技術", "テーマ": "S06・C07", "関心タグ": "着圧", "見出し（原文）": "部位に適した段階圧設計を採用！", "要点（原文）": "ウエスト4・お腹まわり13・太もも14・ふくらはぎ20・足首23hPa。お腹だけがキツい声に対応", "LINEでの使い道": "LP-25（m4_c02、ins_c1、res_c1）", "注意": ""}, {"LPのパーツ": 26, "パーツ種別": "成分", "テーマ": "", "関心タグ": "", "見出し（原文）": "生地に美容成分CICAを配合！", "要点（原文）": "着圧以外にも同時にできたら…の声に。肌悩みの根源にアプローチ", "LINEでの使い道": "LP-26（未使用）", "注意": ""}, {"LPのパーツ": 27, "パーツ種別": "機能一覧", "テーマ": "S05", "関心タグ": "快適さ", "見出し（原文）": "汗やニオイ、紫外線にも徹底対策！", "要点（原文）": "抗菌防臭加工／吸水速乾素材／UVカット99.9%・UPF50+", "LINEでの使い道": "LP-27（未使用）", "注意": ""}, {"LPのパーツ": 28, "パーツ種別": "技術", "テーマ": "C07・C03", "関心タグ": "着圧", "見出し（原文）": "独自開発の設計が美シルエットに導く6つのアプローチ", "要点（原文）": "くびれを作る（特殊ダイヤデザイン）／ポッコリお腹をシェイプ（ハイウエスト）／骨盤をサポート（360度）／お尻を丸く整えシェイプアップ", "LINEでの使い道": "LP-28（m4_c03）", "注意": ""}, {"LPのパーツ": 29, "パーツ種別": "技術", "テーマ": "C01", "関心タグ": "着圧", "見出し（原文）": "独自設計のテーピング加工", "要点（原文）": "ふくらはぎ&太ももを引き締める", "LINEでの使い道": "LP-29（m4_c01）", "注意": ""}, {"LPのパーツ": 30, "パーツ種別": "特長", "テーマ": "C07・C04", "関心タグ": "", "見出し（原文）": "ハイウエスト着圧だから", "要点（原文）": "お腹までしっかり着圧。ただ履くだけで無意識に食べ過ぎ防止をサポート", "LINEでの使い道": "LP-30（未使用）", "注意": "LINEでは使わない語：食べ過ぎ"}, {"LPのパーツ": 31, "パーツ種別": "キャッチコピー", "テーマ": "C01・C03・C07", "関心タグ": "着圧", "見出し（原文）": "6つの着圧設計が引き締めたいところをすべて補整して美しいスタイルに！", "要点（原文）": "くびれ・お腹・骨盤・お尻・太もも・ふくらはぎ", "LINEでの使い道": "LP-31（m2_c03、m4_c04）", "注意": ""}, {"LPのパーツ": 32, "パーツ種別": "技術", "テーマ": "C04・C03", "関心タグ": "", "見出し（原文）": "ただ履くだけで筋肉活動量がアップ！", "要点（原文）": "脱いだら元の体型？の声に。すね（前脛骨筋）の筋電位84.1%UP・約1.8倍。筋肉量が少ないと下半身の血流が悪くなり下半身太りの原因に", "LINEでの使い道": "LP-32（未使用）", "注意": "LINEでは使わない語：筋肉活動量"}, {"LPのパーツ": 33, "パーツ種別": "口コミ", "テーマ": "C04・C02", "関心タグ": "", "見出し（原文）": "どこまで変わる？！1.5ヶ月ダイエットプロジェクト", "要点（原文）": "3名の着用前後の写真。体重-2.9kg・ウエスト-5.8cm・太もも-3.7cmなど。むくみでパンパンだった脚がスッキリ・食べ過ぎ防止", "LINEでの使い道": "LP-33（未使用）", "注意": "LINEでは使わない語：食べ過ぎ"}, {"LPのパーツ": 34, "パーツ種別": "使い方", "テーマ": "", "関心タグ": "", "見出し（原文）": "お手入れカンタン ネットに入れれば洗濯機で洗えます", "要点（原文）": "洗い替え用に、こまめに洗う派は3着以上・週末まとめて洗う派は5着以上がおすすめ", "LINEでの使い道": "LP-34（未使用）", "注意": ""}, {"LPのパーツ": 35, "パーツ種別": "キャッチコピー", "テーマ": "", "関心タグ": "", "見出し（原文）": "“グラマラスパッツ”で、わたしはスタイルを変える", "要点（原文）": "オシャレを楽しみながら気軽に引き締め。6つの着圧設計×8つの快適性能", "LINEでの使い道": "LP-35（未使用）", "注意": ""}], "分岐": [{"分岐ID": "B01", "きっかけ": "LINE内のリンクをクリック", "動き": "次の段階を翌日に前倒し", "採用": "○", "KUZENでの設定": "URLクリック測定 → 次の段階の配信日を翌日20時に", "この案件での扱い": "次に採用している段階を翌日に"}, {"分岐ID": "B02", "きっかけ": "購入ページのURLを見た", "動き": "段階5を翌日に送る", "採用": "○", "KUZENでの設定": "KUZENタグ（W03）→ 行動:購入ページ閲覧 → ステップを移動", "この案件での扱い": "行き先：C01→段階5・C02→段階5・C03→段階5・S01→段階5・S03→段階5・C04→段階5。URL未確定のあいだは設定しない"}, {"分岐ID": "B03", "きっかけ": "テーマの付いたページのURLを見た", "動き": "そのテーマを段階6の切り替え先にする", "採用": "○", "KUZENでの設定": "KUZENタグ（テーマの付いたページ）→ 段階6の切り替え先のタグ（切替:テーマ）を付ける", "この案件での扱い": "テーマの付いたページがない → 今は動かない"}, {"分岐ID": "B04", "きっかけ": "段階3まで反応がない", "動き": "段階6を次の行動のテーマ（採用しているもの）に切り替える", "採用": "○", "KUZENでの設定": "タグ「行動:リンククリック」なしの人を抽出 → 段階6の本文を切り替え", "この案件での扱い": "C01：段階4の配信前に判定→C03・C02：段階4の配信前に判定→S01・C03：段階4の配信前に判定→C01・S01：段階4の配信前に判定→S03・S03：段階4の配信前に判定→C04・C04：段階4の配信前に判定→S01"}, {"分岐ID": "B05", "きっかけ": "購入完了のURLに着いた", "動き": "シナリオを止める", "採用": "○", "KUZENでの設定": "KUZENタグ（W04）→ 行動:購入完了 → シナリオ停止、購入後のシナリオへ", "この案件での扱い": "URL未確定のあいだは自動で止まらない。注文データの取り込みなど別の方法を事業者と決める"}, {"分岐ID": "B06", "きっかけ": "ブロック", "動き": "シナリオを止める", "採用": "○", "KUZENでの設定": "ブロックで自動停止", "この案件での扱い": ""}], "計測とKPI": [{"段階": "ポップアップ", "指標": "表示→クリック率", "計算": "クリック÷表示", "どこで測るか": "ポップアップのツール", "見方": ""}, {"段階": "友だち追加", "指標": "追加率", "計算": "追加÷クリック", "どこで測るか": "KUZEN（流入経路）", "見方": ""}, {"段階": "段階0", "指標": "診断の完了率", "計算": "診断完了÷追加", "どこで測るか": "KUZEN（アンケート）", "見方": "テーマ×段階別。低いところから直す"}, {"段階": "段階1〜6", "指標": "リンクのクリック率", "計算": "クリック÷配信", "どこで測るか": "KUZEN（URLクリック測定）", "見方": "テーマ×段階別。低いところから直す"}, {"段階": "全体", "指標": "ブロック率", "計算": "ブロック÷追加", "どこで測るか": "KUZEN", "見方": ""}, {"段階": "CV", "指標": "購入率", "計算": "購入完了÷追加", "どこで測るか": "KUZENタグ（購入完了）", "見方": ""}], "確認事項": [{"区分": "空欄", "対象": "m4_c02", "内容": "【測定条件：事業者に確認】"}, {"区分": "空欄", "対象": "m5_c01", "内容": "【条件・対象・期間：事業者に確認】"}, {"区分": "空欄", "対象": "m5_c02", "内容": "【条件・対象・期間：事業者に確認】"}, {"区分": "空欄", "対象": "m5_c03", "内容": "【条件・対象・期間：事業者に確認】"}, {"区分": "空欄", "対象": "m4_s01", "内容": "【測定条件：事業者に確認】"}, {"区分": "空欄", "対象": "m5_s01", "内容": "【条件・対象・期間：事業者に確認】"}, {"区分": "空欄", "対象": "m4_s03", "内容": "【測定条件：事業者に確認】"}, {"区分": "空欄", "対象": "ins_c1", "内容": "【測定条件：事業者に確認】"}, {"区分": "空欄", "対象": "ins_c4", "内容": "【要確認】"}, {"区分": "空欄", "対象": "LP-25", "内容": "【要確認】"}, {"区分": "警告", "対象": "遷移先 LP-6 のLPアンカー", "内容": "パーツ6にアンカーを付ける（【要設定】）"}, {"区分": "警告", "対象": "遷移先 LP-7 のLPアンカー", "内容": "パーツ7にアンカーを付ける（【要設定】）"}, {"区分": "警告", "対象": "遷移先 LP-12 のLPアンカー", "内容": "パーツ12にアンカーを付ける（【要設定】）"}, {"区分": "警告", "対象": "遷移先 LP-14 のLPアンカー", "内容": "パーツ14にアンカーを付ける（【要設定】）"}, {"区分": "警告", "対象": "遷移先 LP-18 のLPアンカー", "内容": "パーツ18にアンカーを付ける（【要設定】）"}, {"区分": "警告", "対象": "遷移先 LP-19 のLPアンカー", "内容": "パーツ19にアンカーを付ける（【要設定】）"}, {"区分": "警告", "対象": "遷移先 LP-21 のLPアンカー", "内容": "パーツ21にアンカーを付ける（【要設定】）"}, {"区分": "警告", "対象": "遷移先 LP-25 のLPアンカー", "内容": "パーツ25にアンカーを付ける（【要設定】）"}, {"区分": "警告", "対象": "遷移先 LP-28 のLPアンカー", "内容": "パーツ28にアンカーを付ける（【要設定】）"}, {"区分": "警告", "対象": "遷移先 LP-29 のLPアンカー", "内容": "パーツ29にアンカーを付ける（【要設定】）"}, {"区分": "警告", "対象": "遷移先 LP-31 のLPアンカー", "内容": "パーツ31にアンカーを付ける（【要設定】）"}, {"区分": "警告", "対象": "遷移先 LP-5 のLPアンカー", "内容": "パーツ5にアンカーを付ける（【要設定】）"}, {"区分": "警告", "対象": "遷移先 LP-8 のLPアンカー", "内容": "パーツ8にアンカーを付ける（【要設定】）"}, {"区分": "警告", "対象": "遷移先 LP-20 のLPアンカー", "内容": "パーツ20にアンカーを付ける（【要設定】）"}, {"区分": "警告", "対象": "トーン TN14（絵文字・言い換える）", "内容": "m0_diag_c01（絵文字）／m1_c01（絵文字）／m2_c01（絵文字）／m2_c03（絵文字）／m4_c01（絵文字）／m4_c03（絵文字）／m6_c01（絵文字）／m6_c02（絵文字）／m6_c03（絵文字）／R-S03（絵文字）／m5_c01（絵文字）／m5_c03（絵文字）／m1_s01（絵文字）／m2_s01（絵文字）／m4_s01（絵文字）／m5_s01（絵文字）／m6_s01（絵文字）／m1_s03（絵文字）／m2_s03（絵文字）／m4_s03（絵文字）／m5_s03（絵文字）／m6_s03（絵文字）／m2_c04（絵文字）／m4_c04（絵文字）／m5_c04（絵文字）／m6_c04（絵文字）／ins_c1（絵文字）／ins_c3（絵文字）／ins_c5（絵文字）／ins_inv（絵文字）／遷移先 G-C01（絵文字）／遷移先 G-C03（絵文字）／遷移先 G-S01（絵文字）／遷移先 G-C04（絵文字）"}, {"区分": "警告", "対象": "トーン TN16（ダイエットの言い方・言い換える）", "内容": "R-C04（ダイエット）／m2_s01（ダイエット）／m2_c04（ダイエット）／m6_c04（ダイエット）"}, {"区分": "警告", "対象": "B02 購入ページのURL", "内容": "W03"}, {"区分": "警告", "対象": "B03 テーマの付いたページ", "内容": "今は動かない"}, {"区分": "警告", "対象": "B05 購入完了のURL", "内容": "購入者に配信が続く"}, {"区分": "不足（メモ欄の対応を採用）", "対象": "S01_O", "内容": "初回購入50%オフ／オファー・価格が弱み：初めてでも試しやすい（返金・返品保証、お試し、解約・回数の縛りなし）（C01-5・C02-5・C03-5・S01-5）"}, {"区分": "事業者に確認", "対象": "W03", "内容": "URLが未確定：購入ページのURL（カート・購入手続きのURL（事業者に確認））（分岐：B02）"}, {"区分": "事業者に確認", "対象": "W04", "内容": "URLが未確定：購入完了のURL（サンクスページのURL（事業者に確認））（分岐：B05）"}, {"区分": "送らない段階", "対象": "C01-3", "内容": "対応：次の段階へ進む／申し送り：不安を解く｜使える条件0件のため送らない（後段で決定）"}, {"区分": "送らない段階", "対象": "C02-3", "内容": "対応：次の段階へ進む／申し送り：不安を解く｜使える条件0件のため送らない（後段で決定）"}, {"区分": "送らない段階", "対象": "C03-3", "内容": "対応：次の段階へ進む／申し送り：不安を解く｜使える条件0件のため送らない（後段で決定）"}, {"区分": "送らない段階", "対象": "S01-3", "内容": "対応：次の段階へ進む／申し送り：不安を解く｜使える条件0件のため送らない（後段で決定）"}, {"区分": "送らない段階", "対象": "S03-3", "内容": "対応：次の段階へ進む／申し送り：不安を解く｜使える条件0件のため送らない（後段で決定）"}, {"区分": "送らない段階", "対象": "C04-3", "内容": "対応：次の段階へ進む／申し送り：不安を解く｜使える条件0件のため送らない（後段で決定）"}]}};
+let DATA = EMBED.data, DIFF = {changed:{}, items:[], from:"", to:""};
+function boot(){
+/* ============ data helpers ============ */
+const S = n => DATA[n] || [];
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const hl = s => esc(s).replace(/【[^】]*】/g, m=>`<mark>${m}</mark>`);
+const trunc = (s,n) => { s = String(s||""); return s.length>n ? s.slice(0,n-1)+"…" : s; };
+
+const THEMES = [];
+S("タグ設計").filter(r=>r["分類"]==="テーマ").forEach(r=>{
+  const m = String(r["タグ"]).match(/^テーマ:(\w+)（(.*)）$/);
+  if(m) THEMES.push({id:m[1], name:m[2], short:m[2].split("（")[0]});
+});
+const themeOf = id => THEMES.find(t=>t.id===id) || {id, name:id, short:id};
+const STAGES = S("シナリオ骨格").map(r=>({n:String(r["段階"]), purpose:r["目的"], timing:r["タイミング"], mode:r["扱い"], go:r["進む条件"], stop:r["止める条件"]}));
+const stageInfo = n => STAGES.find(s=>s.n===String(n)) || {n, purpose:"", timing:""};
+const SENT = STAGES.filter(s=>s.mode==="配信").map(s=>s.n);       // 0,1,2,4,5,6
+const SKIPPED = STAGES.filter(s=>s.mode!=="配信");
+const MSG = S("メッセージ");
+const msgById = id => MSG.find(m=>m["メッセージID"]===id);
+const msgFor = (stage, theme) => MSG.find(m=>String(m["段階"])===String(stage) && m["テーマ"]===theme && (String(stage)==="0" ? m["入口"]==="診断結果" : m["入口"]==="全入口"));
+const INS = S("差し込み吹き出し").map(r=>({...r, stage:(String(r["段階"]).match(/段階(\d)/)||[])[1]}));
+const DEST = S("遷移先コンテンツ");
+const destById = id => DEST.find(d=>d["ID"]===id);
+const BR = S("分岐");
+const br = id => BR.find(b=>b["分岐ID"]===id) || {};
+const B04 = {};
+String(br("B04")["この案件での扱い"]||"").replace(/(\w\d\d)：[^→]*→(\w\d\d)/g, (_,a,b)=>{B04[a]=b;});
+const CHECK = S("確認事項");
+const DIAG = S("診断アンケート");
+const POPUPS = S("ポップアップ");
+const ROUTES = S("流入経路");
+const KPI = S("計測とKPI");
+const LP_BASE = (String((destById("LP-TOP")||{})["リンク（雛形）"]||"").split("&")[0]) || "";
+
+function issuesFor(id, destId){
+  const out = [];
+  CHECK.forEach(r=>{
+    const t = String(r["対象"]), c = String(r["内容"]);
+    if(t===id) out.push({level:"warn", text:`${r["区分"]}：${c}`});
+    else if(destId && t===`遷移先 ${destId} のLPアンカー`) out.push({level:"warn", text:`${destId} のLPアンカー：${c}`});
+    else if(t.startsWith("トーン") && c.split("／").some(x=>x.startsWith(id+"（"))) out.push({level:"warn", text:`${t}：${id} が該当`});
+  });
+  return out;
+}
+const fillTheme = (s, th) => String(s||"").replace(/\{テーマ\}/g, th.toLowerCase());
+
+const changedOf = id => DIFF.changed[id];
+function changeNotes(ids){
+  const out = [];
+  ids.filter(Boolean).forEach(id=>{
+    const c = changedOf(id); if(!c) return;
+    const txt = c.added ? "この版で追加" : c.fields.map(f=>`${f.name}：${trunc(f.old,40)||"（空欄）"} → ${trunc(f.now,60)||"（空欄）"}`).join("\n");
+    out.push({level:"info", text:`${DIFF.from} から変わった項目（${id}）\n${txt}`});
+  });
+  return out;
+}
+const isPostback = m => m && /ポストバック/.test(String(m["形式"]));
+const flexTitle = d => String(d && d["コンテンツ"] || "").replace(/^ガイド：/,"");
+
+/* ============ 条件（診断の回答・押したリンク） ============ */
+const STATE = { persona:"", jushi:"", nayami:"", clicks:new Set(), view:"map", pp:"" };
+const QOPTS = q => DIAG.filter(r=>String(r["設問"]).startsWith(q)).map(r=>({label:r["選択肢（ボタン）"], tag:r["付けるタグ"]}));
+const INTEREST = {};   // クリックしたID → 関心
+S("タグ設計").filter(r=>r["分類"]==="関心").forEach(r=>{
+  const v = String(r["タグ"]).replace("関心:","");
+  const m = String(r["付けるタイミング"]).match(/（([^）]*)）/);
+  if(m) m[1].split("、").forEach(id=>{ INTEREST[id.trim()] = v; });
+});
+const ORDER0 = {"結果（悩み）":1,"結果（重視）":2,"ペルソナ":3};
+function candidates(stage, ln){
+  let list = INS.filter(r=>r.stage===String(stage)).filter(r=>{
+    if(r["種類"]==="誘い") return !ln.answered;
+    if(!ln.answered) return r["種類"]==="重視";
+    return true;
+  });
+  if(String(stage)==="0") list = list.slice().sort((a,b)=>(ORDER0[a["種類"]]||9)-(ORDER0[b["種類"]]||9));
+  return list;
+}
+// 'yes' 届く / 'no' 届かない / 'maybe' 回答を指定していないので条件しだい
+function insStatus(r, stage, ln){
+  if(r["種類"]==="誘い") return ln.answered ? "no" : "yes";
+  const cond = String(r["送る条件（タグ）"]);
+  const mi = cond.match(/^関心:([^、]+)/);
+  if(mi){
+    const want = mi[1], it = interestBefore(stage, ln);
+    if(it) return it===want ? "yes" : "no";
+    if(!ln.answered) return "no";
+    if(!STATE.jushi) return "maybe";
+    return STATE.jushi === "重視:"+want ? "yes" : "no";
+  }
+  if(!ln.answered) return "no";
+  const dim = cond.split(":")[0];
+  const cur = dim==="ペルソナ" ? STATE.persona : dim==="重視" ? STATE.jushi : dim==="悩み" ? STATE.nayami : null;
+  if(cur===null) return "maybe";
+  if(!cur) return "maybe";
+  return cur===cond ? "yes" : "no";
+}
+function resolved(stage, ln){
+  return candidates(stage, ln).map(r=>({r, st:insStatus(r, stage, ln)}));
+}
+// 段階ごとの「押せるもの」（メイン＋届く差し込み）
+function clickables(stage, ln, variant){
+  const items = [];
+  const m = stage==="6" ? (variant==="switch" ? msgFor(6, B04[ln.theme]) : msgFor(6, ln.theme)) : ((stage==="0" && !ln.answered) ? null : msgFor(stage, ln.theme));
+  if(m && /^LP/.test(String(m["遷移先ID"]))) items.push({id:m["メッセージID"], dest:m["遷移先ID"]});
+  if(stage!=="6") resolved(stage, ln).forEach(({r,st})=>{ if(st!=="no" && r["遷移先ID"]) items.push({id:r["ID"], dest:r["遷移先ID"]}); });
+  return items;
+}
+const ck = (ln, id) => STATE.clicks.has(ln.key+"|"+id);
+function clickedAt(stage, ln){ return clickables(stage, ln).filter(it=>ck(ln, it.id)); }
+function interestBefore(stage, ln){
+  let it = "";
+  for(const s of SENT){
+    if(Number(s) >= Number(stage)) break;
+    clickedAt(s, ln).forEach(c=>{ if(INTEREST[c.id]) it = INTEREST[c.id]; });
+  }
+  return it;
+}
+const offsetOf = timing => { const t = String(timing); if(/翌日/.test(t)) return 1; const m = t.match(/(\d+)日後/); return m ? +m[1] : 0; };
+function schedule(ln){
+  const out = {}; let shift = 0, prev = null;
+  SENT.forEach(s=>{
+    const nominal = 1 + offsetOf(stageInfo(s).timing);
+    let d = nominal + shift;
+    if(prev!==null && clickedAt(prev, ln).length){
+      const nd = out[prev].day + 1;
+      if(nd < d){ shift -= (d - nd); d = nd; }
+    }
+    out[s] = {day:d, nominal};
+    prev = s;
+  });
+  return out;
+}
+function b04Applies(ln){
+  const idx4 = SENT.indexOf("4");
+  return !SENT.slice(0, idx4).some(s=>clickedAt(s, ln).length);
+}
+function laneHasClicks(ln){ return SENT.some(s=>clickedAt(s, ln).length) || clickables("6", ln, "normal").some(it=>ck(ln,it.id)) || clickables("6", ln, "switch").some(it=>ck(ln,it.id)); }
+function condText(ln){
+  if(!ln.answered) return "診断していない（ペルソナ・重視・悩みのタグなし）";
+  const f = (v, lab) => v ? v : `${lab}：指定なし`;
+  return [f(STATE.persona,"ペルソナ"), f(STATE.jushi,"重視"), f(STATE.nayami,"悩み")].join("／");
+}
+
+/* ============ graph ============ */
+const COLW = 196, X0 = 24, HEAD = 86, LANEH = 112, NW = 158, NH = 66, UNIT = 12, FAN = 120, ROWH = 128, EW = 22;
+let FANCOL = 99;
+const colX = c => X0 + c*COLW + (c>=FANCOL ? FAN : 0);
+let lanes = [], nodes = [], H = 0, W = 0, ENTRIES = [];
+
+function build(){
+  ENTRIES = POPUPS.map((pp,i)=>{
+    const theme = String(pp["テーマ"]).split(" ")[0];
+    const route = ROUTES.find(r=>r["流入経路名"]===pp["友だち追加先（流入経路）"]) || {};
+    const chain = MSG.filter(m=>String(m["段階"])==="0" && m["入口"]===pp["入口"] && m["テーマ"]===theme);
+    return {i, key:"e"+i, pp, theme, route, chain, type:pp["入口"]};
+  });
+  const naThemes = [...new Set(ENTRIES.map(e=>e.theme))];
+  lanes = THEMES.map((t,i)=>({key:t.id, theme:t.id, label:`${t.id} ${t.short}`, answered:true, color:`--th-${i%8+1}`}));
+  naThemes.forEach(th=>lanes.push({key:"NA-"+th, theme:th, label:`診断なし（${th} ${themeOf(th).short}）`, answered:false, color:"--th-NA"}));
+  const laneY = i => HEAD + 14 + i*LANEH + LANEH/2;
+  const nAns = THEMES.length;
+  const cy = (laneY(0)+laneY(Math.max(0,nAns-1)))/2;
+  H = laneY(lanes.length-1) + LANEH/2 + 110;
+  nodes = [];
+  const add = n => { n.idx = nodes.length; nodes.push(n); return n; };
+  const maxChain = Math.max(1, ...ENTRIES.map(e=>e.chain.length));
+  const D = 3 + maxChain; FANCOL = D + 1;
+  const nE = ENTRIES.length;
+  const rowY = i => cy + (i-(nE-1)/2)*ROWH;
+  const eh = nE>1 ? 100 : 120;
+
+  const lpH = Math.max(120, nE*ROWH-28);
+  add({key:"lp", title:"LPを読む", sub:"離脱の兆候", type:"lp", color:"--web", col:0, x:colX(0), y:cy-lpH/2, w:NW, h:lpH});
+  ENTRIES.forEach(E=>{
+    const y = rowY(E.i)-eh/2;
+    add({key:`${E.key}-pp`, entry:E.i, E, title:"ポップアップ", sub:E.pp["ポップアップID"], type:"popup", color:"--web", col:1, x:colX(1), y, w:NW, h:eh});
+    add({key:`${E.key}-add`, entry:E.i, E, title:"友だち追加", sub:E.pp["友だち追加先（流入経路）"], type:"add", color:"--line", col:2, x:colX(2), y, w:NW, h:eh});
+    if(!E.chain.length) add({key:`${E.key}-m0`, entry:E.i, E, pos:0, msg:null, title:"（段階0なし）", sub:"メッセージ未定義", type:"entry", color:"--line", col:3, x:colX(3), y, w:NW, h:eh});
+    E.chain.forEach((m,k)=>add({key:`${E.key}-m${k}`, entry:E.i, E, pos:k, msg:m, title: k===0 ? "あいさつ" : "続き", sub:m["メッセージID"], type:"entry", color:"--line", col:3+k, x:colX(3+k), y, w:NW, h:eh}));
+  });
+  add({key:"diag", title:"診断 Q1〜Q4", sub:"Q1でテーマを振り分け", type:"diag", color:"--line", col:D, x:colX(D), y:cy-60, w:NW, h:120});
+
+  const stageCols = SENT.map((s,i)=>({stage:s, col:FANCOL+i}));
+  lanes.forEach((ln,li)=>{
+    const y = laneY(li);
+    stageCols.forEach(({stage,col})=>{
+      if(stage==="6"){
+        const to = B04[ln.theme];
+        add({key:`${ln.key}-6n`, lane:li, stage, col, x:colX(col), y:y-48, w:NW, h:44, type:"stage6", variant:"normal", msg:msgFor(6, ln.theme), ln, color:ln.color});
+        add({key:`${ln.key}-6s`, lane:li, stage, col, x:colX(col), y:y+4, w:NW, h:44, type:"stage6", variant:"switch", to, msg:to?msgFor(6,to):null, ln, color:ln.color});
+      } else {
+        const msg = (stage==="0" && !ln.answered) ? null : msgFor(stage, ln.theme);
+        add({key:`${ln.key}-${stage}`, lane:li, stage, col, x:colX(col), y:y-NH/2, w:NW, h:NH, type:"stage", msg, ln, color:ln.color});
+      }
+    });
+  });
+  const endCol = FANCOL + SENT.length;
+  const top = laneY(0)-LANEH/2+10, bottom = laneY(lanes.length-1)+LANEH/2-10, mid=(top+bottom)/2;
+  add({key:"cv", title:"購入完了", sub:"W04 → シナリオ停止", type:"cv", col:endCol, x:colX(endCol), y:top, w:NW, h:mid-top-14, color:"--cv"});
+  add({key:"none", title:"未購入", sub:"以降は月2回まで", type:"none", col:endCol, x:colX(endCol), y:mid+14, w:NW, h:bottom-mid-14, color:"--ghost"});
+  add({key:"exit", title:"LINEに来ない", sub:"閉じる・友だち追加しない", type:"exit", col:2, x:colX(2), y:H-86, w:NW, h:56, color:"--ghost"});
+  W = colX(endCol) + NW + 30;
+  return {cy, laneY, endCol, D, rowY};
+}
+function laneDimmed(li){
+  const ln = lanes[li];
+  if(sel && sel.lane!=null && sel.lane!==li) return true;
+  if(STATE.pp){ const E = ENTRIES.find(e=>e.pp["ポップアップID"]===STATE.pp); if(E && !ln.answered && ln.theme!==E.theme) return true; }
+  return false;
+}
+function entryDimmed(ei){
+  if(STATE.pp && ENTRIES[ei].pp["ポップアップID"]!==STATE.pp) return true;
+  if(sel && sel.entry!=null && sel.entry!==ei) return true;
+  return false;
+}
+
+/* ============ draw ============ */
+const svg = document.getElementById("svg");
+let sel = null, geo = null, curPP = 0;
+const N = k => nodes.find(n=>n.key===k);
+const curve = (x1,y1,x2,y2) => { const m=(x1+x2)/2; return `M${x1},${y1} C${m},${y1} ${m},${y2} ${x2},${y2}`; };
+
+function draw(){
+  svg.setAttribute("width", W); svg.setAttribute("height", H); svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  const dimLane = li => laneDimmed(li) ? " dim" : "";
+  const dimE = ei => entryDimmed(ei) ? " dim" : "";
+  const {cy, laneY, D} = geo;
+  let s = "";
+  s += `<text class="col-h" x="${colX(0)}" y="28">入口（${ENTRIES.length}つ）</text><text class="col-s" x="${colX(0)}" y="46">ポップアップ → 友だち追加 → 段階0 → 診断に合流</text>`;
+  s += `<line x1="${colX(0)}" y1="58" x2="${colX(D)+NW}" y2="58" stroke="var(--rule)"/>`;
+  SENT.forEach((st,i)=>{
+    const info = stageInfo(st), x = colX(FANCOL+i);
+    const skipNote = (st==="4" && SKIPPED.length) ? `（段階${SKIPPED.map(k=>k.n).join("・")}は送らない）` : "";
+    s += `<rect x="${x-14}" y="0" width="${COLW}" height="${H}" fill="var(${i%2?"--surface":"--surface-2"})"/>`;
+    s += `<text class="col-h" x="${x}" y="28">段階${st}　${esc(info.purpose)}</text>`;
+    s += `<text class="col-s" x="${x}" y="46">${esc(trunc(info.timing,15))}</text>`;
+    if(skipNote) s += `<text class="col-s" x="${x}" y="62">${esc(skipNote)}</text>`;
+  });
+  s += `<text class="col-h" x="${colX(geo.endCol)}" y="28">結果</text>`;
+
+  const lp = N("lp"), dg = N("diag"), ex = N("exit");
+  const nE = ENTRIES.length;
+  ENTRIES.forEach(E=>{
+    const de = dimE(E.i);
+    const row = nodes.filter(n=>n.entry===E.i);
+    const ppn = row[0], yy = ppn.y + ppn.h/2;
+    const ly = lp.y + lp.h/2 + (E.i-(nE-1)/2)*EW*1.4;
+    s += `<path class="ribbon${de}" d="${curve(lp.x+lp.w, ly, ppn.x, yy)}" stroke="var(--web)" stroke-opacity=".3" stroke-width="${EW}"/>`;
+    for(let k=0;k<row.length-1;k++){
+      s += `<path class="ribbon${de}" d="${curve(row[k].x+row[k].w, yy, row[k+1].x, yy)}" stroke="var(${row[k+1].color})" stroke-opacity=".35" stroke-width="${EW}"/>`;
+    }
+    const last = row[row.length-1];
+    const dy = dg.y + dg.h/2 + (E.i-(nE-1)/2)*18;
+    s += `<path class="ribbon${de}" d="${curve(last.x+last.w, yy-4, dg.x, dy)}" stroke="var(--line)" stroke-opacity=".45" stroke-width="16"><title>診断に答える → 診断に合流</title></path>`;
+    const li = lanes.findIndex(l=>!l.answered && l.theme===E.theme);
+    const na0 = N(`${lanes[li].key}-0`);
+    s += `<path class="ribbon${de}" d="${curve(last.x+last.w, yy+8, na0.x, na0.y+na0.h/2)}" stroke="var(--th-NA)" stroke-opacity=".55" stroke-width="6"><title>診断に答えない → ${esc(lanes[li].label)}</title></path>`;
+    s += `<path class="ribbon${de}" d="${curve(ppn.x+ppn.w*0.6, ppn.y+ppn.h, ex.x, ex.y+ex.h/2)}" stroke="var(--ghost)" stroke-width="3" stroke-dasharray="6 5"/>`;
+  });
+  const ans = lanes.filter(l=>l.answered);
+  ans.forEach(ln=>{
+    const li = lanes.indexOf(ln);
+    const s0 = N(`${ln.key}-0`);
+    const y1 = cy - ans.length*UNIT/2 + li*UNIT + UNIT/2;
+    s += `<path class="ribbon${dimLane(li)}" d="${curve(dg.x+dg.w, y1, s0.x, laneY(li))}" stroke="var(${ln.color})" stroke-opacity=".6" stroke-width="${UNIT}"/>`;
+  });
+  lanes.forEach((ln,li)=>{
+    const y = laneY(li);
+    for(let i=0;i<SENT.length-1;i++){
+      const a = SENT[i], b = SENT[i+1];
+      const na = N(`${ln.key}-${a}`);
+      if(b==="6"){
+        const n6 = N(`${ln.key}-6n`), s6 = N(`${ln.key}-6s`);
+        s += `<path class="ribbon${dimLane(li)}" d="${curve(na.x+na.w, y-3, n6.x, n6.y+n6.h/2)}" stroke="var(${ln.color})" stroke-opacity=".6" stroke-width="${UNIT/2}"/>`;
+        s += `<path class="ribbon${dimLane(li)}" d="${curve(na.x+na.w, y+3, s6.x, s6.y+s6.h/2)}" stroke="var(${ln.color})" stroke-opacity=".6" stroke-width="${UNIT/2}" stroke-dasharray="7 4"/>`;
+      } else {
+        const nb = N(`${ln.key}-${b}`);
+        s += `<path class="ribbon${dimLane(li)}" d="${curve(na.x+na.w, y, nb.x, y)}" stroke="var(${ln.color})" stroke-opacity=".6" stroke-width="${UNIT}"/>`;
+      }
+    }
+    if(!ln.answered){
+      const n1 = N(`${ln.key}-1`);
+      if(n1) s += `<path class="ribbon${dimLane(li)}" d="M${n1.x+n1.w/2},${n1.y} C${n1.x+n1.w/2},${n1.y-40} ${dg.x+dg.w/2},${dg.y+dg.h+60} ${dg.x+dg.w/2},${dg.y+dg.h}" stroke="var(--th-NA)" stroke-width="2" stroke-dasharray="4 4"><title>ins_inv から診断に答えると、Q1のテーマのレーンに合流</title></path>`;
+    }
+  });
+  const cv = N("cv"), no = N("none");
+  const tails = nodes.filter(n=>n.type==="stage6");
+  tails.forEach((t,j)=>{
+    const f = (j+0.5)/tails.length;
+    s += `<path class="ribbon${dimLane(t.lane)}" d="${curve(t.x+t.w, t.y+t.h/2-4, cv.x, cv.y+12+f*(cv.h-24))}" stroke="var(--cv)" stroke-opacity=".45" stroke-width="2.5"/>`;
+    s += `<path class="ribbon${dimLane(t.lane)}" d="${curve(t.x+t.w, t.y+t.h/2+4, no.x, no.y+12+f*(no.h-24))}" stroke="var(--ghost)" stroke-opacity=".5" stroke-width="2.5"/>`;
+  });
+
+  // nodes
+  const schs = {}; lanes.forEach(l=>{ schs[l.key] = schedule(l); });
+  nodes.forEach(n=>{
+    const isSel = sel && sel.key===n.key;
+    let op = 1;
+    if(n.lane!=null && laneDimmed(n.lane)) op = .35;
+    if(n.entry!=null && entryDimmed(n.entry)) op = .35;
+    if(n.type==="stage6" && (b04Applies(n.ln) !== (n.variant==="switch"))) op = Math.min(op, .4);
+    const dim = op<1 ? ` opacity="${op}"` : "";
+    let clicked = false;
+    if(n.type==="stage") clicked = clickedAt(n.stage, n.ln).length>0;
+    if(n.type==="stage6") clicked = clickables("6", n.ln, n.variant).some(it=>ck(n.ln, it.id));
+    const mm = n.msg;
+    const upd = mm && (changedOf(mm["メッセージID"]) || changedOf(mm["遷移先ID"]));
+    const fill = `color-mix(in srgb, var(${n.color}) 13%, var(--surface))`;
+    const dash = (n.type==="exit"||n.type==="none"||(n.type==="stage6"&&n.variant==="switch")) ? ' stroke-dasharray="5 3"' : "";
+    let t = "";
+    const tx = n.x+14;
+    if(n.type==="stage"){
+      const id = n.msg ? n.msg["メッセージID"] : (n.stage==="0" ? "診断結果なし" : "（メッセージなし）");
+      const big = n.stage==="0" ? n.ln.label : (n.msg ? n.msg["ボタン"] : "—");
+      const dst = n.msg && n.msg["遷移先ID"] ? "→ "+n.msg["遷移先ID"]+(isPostback(n.msg)?" Flex":"") : (n.stage==="0" && !n.ln.answered ? "入口のあと答えない" : "");
+      const day = n.msg ? `（${schs[n.ln.key][n.stage].day}日目）` : "";
+      t = `<text class="t-s" x="${tx}" y="${n.y+19}">${esc(id+day)}</text><text class="${n.stage==="0"?"t-bb":"t-b"}" x="${tx}" y="${n.y+39}">${esc(trunc(big,11))}</text><text class="t-s" x="${tx}" y="${n.y+56}">${esc(dst)}</text>`;
+    } else if(n.type==="stage6"){
+      const lab = n.variant==="normal" ? "通常" : `B04 → ${n.to||"?"}`;
+      const ap = b04Applies(n.ln) === (n.variant==="switch");
+      t = `<text class="t-b" x="${tx}" y="${n.y+19}">${esc(lab)}</text><text class="t-s" x="${tx}" y="${n.y+35}">${esc((n.msg?n.msg["メッセージID"]:"（未定義）")+"（"+schs[n.ln.key]["6"].day+"日目）")}</text>${ap?`<text class="t-s" x="${n.x+n.w-10}" y="${n.y+19}" text-anchor="end" style="fill:var(--line);font-weight:700">該当</text>`:""}`;
+    } else if(n.type==="entry"){
+      const ty = n.y + n.h/2;
+      t = `<text class="t-s" x="${tx}" y="${ty-22}">${esc(trunc(n.E.type+"の入口",16))}</text><text class="t-bb" x="${tx}" y="${ty}">${esc(n.title)}</text><text class="t-s" x="${tx}" y="${ty+20}">${esc(trunc(n.sub,20))}</text>`;
+    } else {
+      const ty = n.y + n.h/2;
+      t = `<text class="t-bb" x="${tx}" y="${ty-4}">${esc(n.title)}</text><text class="t-s" x="${tx}" y="${ty+16}">${esc(trunc(n.sub,20))}</text>`;
+    }
+    s += `<g class="node${isSel?" sel":""}" data-k="${n.key}" tabindex="0" role="button" aria-pressed="${isSel}"${dim} aria-label="${esc((n.ln?n.ln.label+" ":"")+(n.stage!=null?"段階"+n.stage+" ":"")+(n.title||(n.msg?n.msg["メッセージID"]:"")))}">
+      <rect class="ring" x="${n.x-4}" y="${n.y-4}" width="${n.w+8}" height="${n.h+8}" rx="10"/>
+      <rect class="box" x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="7" style="fill:${fill}" stroke="var(${n.color})"${dash}/>
+      <rect x="${n.x}" y="${n.y}" width="5" height="${n.h}" rx="2.5" fill="var(${n.color})"/>${t}${upd?`<text class="t-s" x="${n.x+n.w-8}" y="${n.y+n.h-8}" text-anchor="end" style="fill:var(--warn);font-weight:700">更新</text>`:""}${clicked?`<circle cx="${n.x+n.w-2}" cy="${n.y+2}" r="9" fill="var(--line)"/><path d="M${n.x+n.w-6},${n.y+2} l3,3 l5,-6" stroke="#fff" stroke-width="2" fill="none"/>`:""}</g>`;
+  });
+  svg.innerHTML = s;
+  svg.querySelectorAll(".node").forEach(el=>{
+    const go = ()=>select(el.dataset.k);
+    el.addEventListener("click", go);
+    el.addEventListener("keydown", e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); go(); } });
+  });
+}
+
+/* ============ panel ============ */
+const panel = document.getElementById("panel");
+function bubble(id, text, btn, extra={}){
+  const cls = "msg" + (extra.hold?" hold":"");
+  const head = `${id?`<span class="tagid">${esc(id)}</span>`:""}${extra.badge?`<span class="badge ${extra.badgeCls||""}">${esc(extra.badge)}</span>`:""}${extra.cond?`<span class="cond">${esc(extra.cond)}</span>`:""}`;
+  const body = `<div class="bubble">${hl(text)}${btn?`<span class="btn">${esc(btn)}</span>`:""}</div>`;
+  return extra.card ? `<div class="${cls}">${head}<div class="card"><div class="ch">${esc(extra.card)}</div>${body}</div></div>` : `<div class="${cls}">${head}${body}</div>`;
+}
+function linkBlock(from, btn, destId, url, theme, ln, postback){
+  const d = destById(destId);
+  if(!destId) return "";
+  const card = String(url||"").startsWith("LINE内カード");
+  const box = (ln && /^LP/.test(destId)) ? `<label class="ckl"><input type="checkbox" data-ck="${esc(ln.key+"|"+from)}" ${ck(ln, from)?"checked":""}>この人が押す${INTEREST[from]?`（関心:${esc(INTEREST[from])}）`:""}</label>` : (card ? `<div class="cell-d" style="margin-top:6px">LINE内カードなので、関心のタグは付きません</div>` : "");
+  return `<div class="link"><div><span class="lid">${esc(destId)}</span><b>${esc(btn||"")}</b>　<span style="color:var(--ink-2);font-size:12px">（${esc(from)}）</span></div>
+    ${d?`<div style="margin-top:4px">${esc(d["コンテンツ"])}</div>`:""}
+    <div class="lu">${postback ? "ポストバック（URLは開かず、KUZENがこのカードを返す）" : hl(fillTheme(url, theme))}</div>
+    ${d && d["作り方"] ? `<div class="cell-d" style="margin-top:4px;white-space:pre-wrap">作り方：${hl(d["作り方"])}</div>` : ""}
+    ${card && d && d["中身（下書き）"] ? `<div class="lc">${hl(d["中身（下書き）"])}</div>` : (d && d["中身（下書き）"] && !card ? `<div class="lc" style="color:var(--ink-2);font-size:12px">${hl(d["中身（下書き）"])}</div>`:"")}
+    ${box}
+  </div>`;
+}
+function kv(rows){ return `<dl class="kv">${rows.filter(r=>r[1]!==""&&r[1]!=null).map(([a,b])=>`<dt>${esc(a)}</dt><dd>${hl(b)}</dd>`).join("")}</dl>`; }
+function notes(list){ return list.length ? `<h3>メモ・要対応</h3>`+list.map(n=>`<div class="note ${n.level}">${hl(n.text)}</div>`).join("") : ""; }
+function checkLine(v){ if(!v) return ""; return `<div style="margin-top:8px" class="${v==="OK"?"ok":"ng"}">設計書の検査：${esc(v)}</div>`; }
+function head(kindLabel, color, title, meta){
+  return `<div class="p-head"><span class="p-kind" style="background:var(${color})">${esc(kindLabel)}</span><h2 class="p-title">${esc(title)}</h2><div class="p-meta">${esc(meta)}</div></div><div class="p-body">`;
+}
+
+function insertBubbles(stage, ln){
+  const list = resolved(stage, ln);
+  if(!list.length) return "";
+  const show = list.filter(x=>x.st!=="no"), off = list.filter(x=>x.st==="no");
+  let h = `<h3>差し込み（この直後に届く）</h3>`;
+  if(show.length){
+    h += `<div class="chat">` + show.map(({r,st})=>{
+      const hold = /送らない/.test(String(r["メモ"]));
+      const cond = (!ln.answered && r["種類"]==="重視") ? `条件：関心のタグがあるとき（診断していないので重視はない）` : `条件：${r["送る条件（タグ）"]}`;
+      const badge = st==="yes" ? (hold ? "届く条件だが保留："+r["メモ"] : "") : (hold ? "条件しだい／保留："+r["メモ"] : "回答を指定すると判定");
+      return bubble(r["ID"], r["本文"], r["ボタン"], {cond, hold, badge, badgeCls: st==="yes"&&!hold ? "" : "maybe"});
+    }).join("") + `</div>`;
+    h += show.filter(x=>x.r["遷移先ID"]).map(({r})=>linkBlock(r["ID"], r["ボタン"], r["遷移先ID"], r["リンク"], ln.theme, ln)).join("");
+  } else {
+    h += `<div class="note info">今の条件では、この段階の差し込みは届きません。</div>`;
+  }
+  if(off.length) h += `<details class="off"><summary>条件に合わず届かない差し込み（${off.length}件）</summary><ul>${off.map(({r})=>`<li><b>${esc(r["ID"])}</b>　${esc(r["送る条件（タグ）"])}</li>`).join("")}</ul></details>`;
+  return h;
+}
+
+function branchNotes(stage, ln){
+  const out = [];
+  const b01 = br("B01"), b02 = br("B02"), b04 = br("B04");
+  if(["0","1","2","4"].includes(stage)) out.push({level:"info", text:`B01：${b01["きっかけ"]} → ${b01["動き"]}`});
+  if(stage==="4") out.push({level:"info", text:`B04：この段階の配信前に「行動:リンククリック」がなければ、段階6を ${B04[ln.theme]||"?"} の内容に切り替え`});
+  if(stage==="5") out.push({level:"info", text:`B02：${b02["きっかけ"]} → ${b02["動き"]}（${b02["この案件での扱い"].split("。").slice(-1)[0]||""}）`});
+  return out;
+}
+
+function situation(ln, stage, sch){
+  const it = interestBefore(stage, ln);
+  const moved = sch && sch.day !== sch.nominal;
+  return `<h3>この条件での状況</h3>` + kv([
+    ["回答", condText(ln)],
+    ["配信日", sch ? `${sch.day}日目${moved?`（通常は${sch.nominal}日目。B01で前倒し）`:""}` : ""],
+    ["この時点の関心", it ? `関心:${it}（最後に押したリンク）` : "なし"]
+  ]);
+}
+
+function renderStage(n){
+  const ln = n.ln, info = stageInfo(n.stage), m = n.msg;
+  const sch = schedule(ln)[n.stage];
+  let h = head(`${ln.answered?ln.theme:"診断なし"} ／ 段階${n.stage}`, n.color, `${ln.label}　段階${n.stage} ${info.purpose}`, `${info.timing}　${m?m["メッセージID"]:""}`);
+  h += situation(ln, n.stage, sch);
+  if(!m){
+    const es = ENTRIES.filter(e=>e.theme===ln.theme).map(e=>e.pp["ポップアップID"]).join("、");
+    h += `<div class="note info">診断に答えていないため、段階0の診断結果は届きません。入口（${esc(es)}）の段階0のあと、翌日の段階1へ進みます。</div>`;
+    h += `</div>`; return h;
+  }
+  const isR = n.stage==="0";
+  const pb = isPostback(m), gd = pb ? destById(m["遷移先ID"]) : null;
+  h += `<h3>届くメッセージ</h3><div class="chat">${bubble(m["メッセージID"], m["本文（テキスト）"], m["ボタン"], isR?{card:"診断結果"}:{})}`
+    + (gd ? `<div class="sys">「${esc(m["ボタン"])}」を押すと返るFlex</div><div class="msg flex"><span class="tagid">${esc(gd["ID"])}</span><div class="card"><div class="ch"><span>Flexメッセージ</span>${esc(flexTitle(gd))}</div><div class="bubble">${hl(gd["中身（下書き）"])}</div></div></div>` : "")
+    + `</div>`;
+  if(m["遷移先ID"]) h += `<h3>ボタンとリンク先</h3>` + linkBlock(m["メッセージID"], m["ボタン"], m["遷移先ID"], m["リンク"], ln.theme, ln, pb);
+  h += insertBubbles(n.stage, ln);
+  h += `<h3>設定・条件</h3>` + kv([["送る条件",m["送る条件（KUZEN）"]],["配信日",m["配信日"]],["形式",m["形式"]],["クリックで付くタグ",m["クリックで付くタグ"]],["目的",m["目的"]],["根拠",m["根拠にしたデータ"]],["文字数",m["文字数"]]]);
+  h += checkLine(m["検査"]);
+  const nl = [...changeNotes([m["メッセージID"], m["遷移先ID"]]), ...branchNotes(n.stage, ln), ...issuesFor(m["メッセージID"], m["遷移先ID"])];
+  if(!ln.answered && n.stage==="1") nl.unshift({level:"info", text:"ins_inv から診断に答えると、Q1で選んだテーマのレーンに合流します（図の点線）。"});
+  h += notes(nl) + `</div>`;
+  return h;
+}
+
+function renderStage6(n){
+  const ln = n.ln, m = n.msg, info = stageInfo(6);
+  const sw = n.variant==="switch";
+  let h = head(`${ln.answered?ln.theme:"診断なし"} ／ 段階6`, n.color, `${ln.label}　段階6 ${info.purpose}（${sw?"B04で切り替え":"通常"}）`, `${info.timing}　${m?m["メッセージID"]:""}`);
+  h += situation(ln, "6", schedule(ln)["6"]);
+  const applies = b04Applies(ln) === sw;
+  h += `<div class="note ${applies?"info":"warn"}">${applies ? "今の「押した」チェックでは、この人にはこちらが届きます。" : (sw ? "段階4の前までにリンクを押しているので、この人には届きません（通常の段階6が届く）。" : "段階4の前までにリンクを1回も押していないので、この人には届きません（B04で切り替わる）。")}</div>`;
+  if(sw) h += `<div class="note info" style="margin-top:12px">B04：段階4の配信前までに一度もリンクを押していない人は、段階6だけ ${esc(n.to)}（${esc(themeOf(n.to).short)}）のメッセージに切り替わります。${esc(br("B04")["KUZENでの設定"]||"")}</div>`;
+  if(!m){ h += `<div class="note warn">切り替え先のメッセージが見つかりません。</div></div>`; return h; }
+  h += `<h3>届くメッセージ</h3><div class="chat">${bubble(m["メッセージID"], m["本文（テキスト）"], m["ボタン"])}</div>`;
+  if(m["遷移先ID"]) h += `<h3>ボタンとリンク先</h3>` + linkBlock(m["メッセージID"], m["ボタン"], m["遷移先ID"], m["リンク"], sw?n.to:ln.theme, null);
+  h += insertBubbles("6", ln);
+  h += `<h3>設定・条件</h3>` + kv([["送る条件",m["送る条件（KUZEN）"]],["配信日",m["配信日"]],["形式",m["形式"]],["目的",m["目的"]],["根拠",m["根拠にしたデータ"]]]);
+  h += checkLine(m["検査"]);
+  const nl = [...changeNotes([m["メッセージID"], m["遷移先ID"]]), ...issuesFor(m["メッセージID"], m["遷移先ID"])];
+  const want = String(m["形式"]).match(/後に (ins_[^）]+)）/);
+  if(want){
+    const kind = want[1].replace("ins_","");
+    if(!INS.some(r=>r.stage==="6" && r["種類"]===kind)) nl.push({level:"warn", text:`形式欄は「後に ${want[1]}」だが、差し込み吹き出しシートの${kind}の差し込みは段階${[...new Set(INS.filter(r=>r["種類"]===kind).map(r=>r.stage))].join("・")}のみ。段階6で送るか【要確認】`});
+  }
+  h += notes(nl) + `</div>`;
+  return h;
+}
+
+function renderEntry(n){
+  const E = n.E, m = n.msg;
+  let h = head(`入口 ／ ${E.pp["ポップアップID"]}`, "--line", m ? `${E.type}の入口　${n.title}` : "段階0のメッセージなし", m ? m["メッセージID"] : "");
+  if(!m) return h + `<div class="note warn" style="margin-top:12px">メッセージシートに「段階＝0、入口＝${esc(E.type)}、テーマ＝${esc(E.theme)}」の行がありません。</div></div>`;
+  const pb = isPostback(m);
+  h += `<h3>届くメッセージ</h3><div class="chat">${n.pos===0?`<div class="sys">友だち追加</div>`:""}${bubble(m["メッセージID"], m["本文（テキスト）"], m["ボタン"])}</div>`;
+  if(m["遷移先ID"]) h += `<h3>ボタンとリンク先</h3>` + linkBlock(m["メッセージID"], m["ボタン"], m["遷移先ID"], m["リンク"], E.theme, null, pb);
+  h += `<h3>設定・条件</h3>` + kv([["送る条件",m["送る条件（KUZEN）"]],["形式",m["形式"]],["目的",m["目的"]],["文字数",m["文字数"]]]) + checkLine(m["検査"]);
+  if(n.pos===E.chain.length-1){
+    const na = lanes.find(l=>!l.answered && l.theme===E.theme);
+    h += `<h3>このあと</h3>` + kv([["診断に答える","診断に合流し、Q1のテーマのレーンへ"],["答えない",`${na?na.label:""}のレーンへ（段階1で ins_inv）`]]);
+  }
+  return h + notes([...changeNotes([m["メッセージID"], m["遷移先ID"]]), ...issuesFor(m["メッセージID"], m["遷移先ID"])]) + `</div>`;
+}
+
+function renderCommon(n){
+  const pp = n.E ? n.E.pp : null;
+  if(n.type==="lp"){
+    return head("サイト","--web","LPを読む","来訪") + `<h3>見ているページ</h3><div class="browser"><div class="bar">${esc(LP_BASE)}</div><div class="page">LPを読んで、戻ろうとする（離脱の兆候）。<br>流入元は分からないため、ポップアップのテーマと診断の回答で出し分けます。</div></div>`
+      + `<h3>設定・条件</h3>` + kv([["目的", (S("概要").find(r=>r["項目"]==="目的")||{})["内容"]||""]]) + `</div>`;
+  }
+  if(n.type==="popup"){
+    return head("サイト","--web",pp["ポップアップID"],`入口：${pp["入口"]} ／ テーマ：${pp["テーマ"]}`)
+      + `<h3>表示されるポップアップ</h3><div class="browser"><div class="bar">${esc(LP_BASE)}</div><div class="page" style="background:rgba(0,0,0,.35)"><div class="popup"><div class="ph">${esc(pp["見出し（22字以内）"])}</div><div class="ps">${esc(pp["サブ（70字以内）"])}</div><span class="pb">${esc(pp["ボタン"])}</span></div></div></div>`
+      + `<h3>設定・条件</h3>` + kv([["見出し",`${pp["字数"]}字（22字以内）`],["友だち追加先",pp["友だち追加先（流入経路）"]],["出し方",pp["出し方"]],["表示条件",pp["表示条件"]]])
+      + notes([{level:"info", text:`KPI：${(KPI.find(k=>k["段階"]==="ポップアップ")||{})["指標"]||""}（${(KPI.find(k=>k["段階"]==="ポップアップ")||{})["計算"]||""}）`}]) + `</div>`;
+  }
+  if(n.type==="add"){
+    const r = n.E.route;
+    return head("LINE","--line","友だち追加",r["流入経路名"]||"")
+      + `<h3>設定・条件</h3>` + kv([["付けるタグ",[r["付けるタグ（入口）"],r["付けるタグ（テーマ）"]].filter(Boolean).join("／")],["開始するシナリオ",r["開始するシナリオ"]],["補足",r["補足"]]])
+      + notes([{level:"info", text:`KPI：${(KPI.find(k=>k["段階"]==="友だち追加")||{})["指標"]||""}（${(KPI.find(k=>k["段階"]==="友だち追加")||{})["計算"]||""}）`}]) + `</div>`;
+  }
+  if(n.type==="diag"){
+    const qs = [...new Set(DIAG.map(r=>r["設問"]))];
+    let h = head("LINE","--line","診断 Q1〜Q4","Q1でテーマのレーンに分かれ、Q2〜Q4は差し込みの出し分けに使う");
+    h += `<h3>設問と選択肢（付くタグ）</h3><div class="chat">` + qs.map(q=>`<div class="msg"><div class="bubble">${esc(q)}</div><div class="quick">${DIAG.filter(r=>r["設問"]===q).map(r=>`<span>${esc(r["選択肢（ボタン）"])}<small>${esc(r["付けるタグ"])}</small></span>`).join("")}</div></div>`).join("") + `</div>`;
+    h += `<h3>このあと</h3>` + kv([["Q1","選んだテーマのレーンへ（ポップアップのテーマを上書き）"],["Q2〜Q4","ペルソナ・重視・悩みのタグ。段階0・1・4・5の差し込みが変わる"],["答えない","「診断なし」レーン。入口のポップアップのテーマのまま進み、段階1で ins_inv"],["KPI",`${(KPI.find(k=>k["段階"]==="段階0")||{})["指標"]||""}（${(KPI.find(k=>k["段階"]==="段階0")||{})["計算"]||""}）`]]);
+    return h + `</div>`;
+  }
+  if(n.type==="cv"){
+    const b = br("B05");
+    return head("購入（CV）","--cv","購入完了","W04") + `<div class="note info" style="margin-top:12px">どの段階からでも、購入完了ページに着いた時点でここに合流します。図では見やすさのため、各レーンの最後からつないでいます。</div>`
+      + `<h3>設定・条件</h3>` + kv([["計測",b["KUZENでの設定"]],["動き",b["動き"]],["KPI",`${(KPI.find(k=>k["段階"]==="CV")||{})["指標"]||""}（${(KPI.find(k=>k["段階"]==="CV")||{})["計算"]||""}）`]])
+      + notes([{level:"warn", text:b["この案件での扱い"]}, ...issuesFor("W04")]) + `</div>`;
+  }
+  if(n.type==="none"){
+    const st6 = stageInfo(6);
+    return head("未購入","--ghost","未購入のまま","段階6のあと") + `<h3>このあと</h3>` + kv([["配信",st6.timing],["止める条件",st6.stop],["ブロック",br("B06")["動き"]||""]]) + `</div>`;
+  }
+  if(n.type==="exit"){
+    return head("離脱","--ghost","LINEに来ない","ポップアップを閉じる・友だち追加しない") + `<h3>このあと</h3>` + kv(ENTRIES.map(E=>[E.pp["ポップアップID"], String(E.pp["表示条件"]||"").split("。").slice(-1)[0]])) + `</div>`;
+  }
+  return "";
+}
+
+function select(key, keepScroll){
+  const body0 = panel.querySelector(".p-body"); const top0 = body0 ? body0.scrollTop : 0;
+  sel = N(key); draw(); if(STATE.view==="table") renderTable();
+  const n = sel;
+  panel.innerHTML = n.type==="stage" ? renderStage(n) : n.type==="stage6" ? renderStage6(n) : n.type==="entry" ? renderEntry(n) : renderCommon(n);
+  const body = panel.querySelector(".p-body"); if(body) body.scrollTop = keepScroll ? top0 : 0;
+  panel.querySelectorAll("input[data-ck]").forEach(inp=>inp.addEventListener("change", ()=>{
+    if(inp.checked) STATE.clicks.add(inp.dataset.ck); else STATE.clicks.delete(inp.dataset.ck);
+    refresh();
+  }));
+  if(!keepScroll && STATE.view==="map"){ const g = svg.querySelector(`.node[data-k="${key}"]`); if(g) g.focus({preventScroll:true}); }
+}
+
+/* ============ 絞り込みバー ============ */
+function renderFilters(){
+  const sel3 = (id, lab, q, v) => `<label for="${id}">${lab}<select id="${id}"><option value="">指定なし</option>${QOPTS(q).map(o=>`<option value="${esc(o.tag)}" ${o.tag===v?"selected":""}>${esc(o.label)}</option>`).join("")}</select></label>`;
+  const el = document.getElementById("filters");
+  const ppSel = POPUPS.length>1 ? `<label for="f-pp"><b style="color:var(--ink)">入口</b><select id="f-pp"><option value="">すべて</option>${POPUPS.map(p=>`<option value="${esc(p["ポップアップID"])}" ${p["ポップアップID"]===STATE.pp?"selected":""}>${esc(p["ポップアップID"])}（${esc(p["入口"])}・${esc(String(p["テーマ"]).split(" ")[0])}）</option>`).join("")}</select></label>` : "";
+  el.innerHTML = ppSel + `<span style="font-weight:700">診断の回答</span>` + sel3("f-p","Q2 ペルソナ","Q2",STATE.persona) + sel3("f-j","Q3 重視","Q3",STATE.jushi) + sel3("f-n","Q4 悩み","Q4",STATE.nayami)
+    + `<button id="f-reset">押したリンクをすべて外す（${STATE.clicks.size}）</button>`
+    + `<span class="views" role="group" aria-label="表示"><button id="v-map" aria-pressed="${STATE.view==="map"}">遷移図</button><button id="v-table" aria-pressed="${STATE.view==="table"}">一覧表</button></span>`;
+  const fpp = el.querySelector("#f-pp"); if(fpp) fpp.onchange = e=>{ STATE.pp=e.target.value; refresh(); };
+  el.querySelector("#f-p").onchange = e=>{ STATE.persona=e.target.value; refresh(); };
+  el.querySelector("#f-j").onchange = e=>{ STATE.jushi=e.target.value; refresh(); };
+  el.querySelector("#f-n").onchange = e=>{ STATE.nayami=e.target.value; refresh(); };
+  el.querySelector("#f-reset").onclick = ()=>{ STATE.clicks.clear(); refresh(); };
+  el.querySelector("#v-map").onclick = ()=>{ STATE.view="map"; applyView(); };
+  el.querySelector("#v-table").onclick = ()=>{ STATE.view="table"; applyView(); };
+}
+function refresh(){ renderFilters(); select(sel ? sel.key : "diag", true); }
+function applyView(){
+  document.getElementById("scroller").hidden = STATE.view!=="map";
+  document.getElementById("tablewrap").hidden = STATE.view!=="table";
+  renderFilters(); if(STATE.view==="table") renderTable();
+}
+
+/* ============ 一覧表 ============ */
+function renderTable(){
+  const rows = [];
+  SENT.forEach(s=>{
+    if(s==="6"){ rows.push({stage:"6", variant:"normal", label:"段階6 通常"}); rows.push({stage:"6", variant:"switch", label:"段階6 B04"}); }
+    else rows.push({stage:s, label:`段階${s}`});
+  });
+  let h = `<table class="mx"><thead><tr><th>段階</th>${lanes.map(l=>`<th><i style="background:var(${l.color})"></i>${esc(l.label)}</th>`).join("")}</tr></thead><tbody>`;
+  rows.forEach(r=>{
+    const info = stageInfo(r.stage);
+    h += `<tr><th>${esc(r.label)}<small>${esc(info.purpose)}／${esc(info.timing)}</small></th>`;
+    lanes.forEach(l=>{
+      const key = r.stage==="6" ? `${l.key}-6${r.variant==="normal"?"n":"s"}` : `${l.key}-${r.stage}`;
+      const n = N(key), m = n.msg;
+      const na = r.stage==="6" && (b04Applies(l) !== (r.variant==="switch"));
+      const ins = r.stage==="6" ? [] : resolved(r.stage, l).filter(x=>x.st!=="no");
+      const clicked = r.stage==="6" ? clickables("6", l, r.variant).some(it=>ck(l,it.id)) : clickedAt(r.stage, l).length>0;
+      const day = schedule(l)[r.stage].day;
+      const flag = m && m["検査"] && m["検査"]!=="OK" ? `<div class="cell-f">${esc(m["検査"])}</div>` : "";
+      h += `<td class="${sel&&sel.key===key?"sel":""}${na?" na":""}" data-k="${key}" tabindex="0">`
+        + (m ? `<div class="cell-id">${esc(m["メッセージID"])}（${day}日目）${clicked?" ✓押した":""}</div><div class="cell-b">${esc(m["ボタン"]||"—")}</div><div class="cell-d">${m["遷移先ID"]?"→ "+esc(m["遷移先ID"])+(isPostback(m)?" Flex":""):""}</div>${(changedOf(m["メッセージID"])||changedOf(m["遷移先ID"]))?`<div class="cell-f">更新</div>`:""}` : `<div class="cell-d">${r.stage==="0"?"診断結果なし":"—"}</div>`)
+        + (ins.length ? `<div class="cell-i">＋ ${ins.map(x=>esc(x.r["ID"])+(x.st==="maybe"?"？":"")).join("、")}</div>` : "")
+        + flag + `</td>`;
+    });
+    h += `</tr>`;
+  });
+  h += `</tbody></table><div class="hint">「？」は回答を指定していないため条件しだいの差し込みです。薄いセルは、今の「押した」チェックでは届かない段階6です。</div>`;
+  const wrap = document.getElementById("tablewrap");
+  const sl = wrap.scrollLeft, st = wrap.scrollTop;
+  wrap.innerHTML = h; wrap.scrollLeft = sl; wrap.scrollTop = st;
+  wrap.querySelectorAll("td[data-k]").forEach(td=>{
+    td.onclick = ()=>select(td.dataset.k);
+    td.onkeydown = e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); select(td.dataset.k); } };
+  });
+}
+
+/* ============ legend, summary, notice ============ */
+function renderLegend(){
+  document.getElementById("legend").innerHTML =
+    lanes.map(l=>`<span class="key"><i style="background:var(${l.color})"></i>${esc(l.label)}</span>`).join("")
+    + `<span class="key"><i style="background:var(--cv)"></i>購入完了</span><span class="key"><i style="border:1.5px dashed var(--ghost)"></i>B04の切り替え・離脱</span>`;
+}
+function renderSummary(){
+  const tails = nodes.filter(n=>n.type==="stage6").length;
+  document.getElementById("summary").innerHTML = [
+    ["ポップアップ", POPUPS.length],["入口の型", new Set(ENTRIES.map(e=>e.type)).size],["レーン", lanes.length+"本"],["終わり方まで", tails+"通り"],
+    ["メッセージ", MSG.length],["差し込み", INS.length],["遷移先", DEST.length]
+  ].map(([k,v])=>`<span class="chip"><b>${k}</b>${v}</span>`).join("");
+}
+function renderNotice(){
+  const items = [];
+  MSG.filter(m=>String(m["段階"])!=="0" && m["入口"]!=="全入口").forEach(m=>items.push(`${m["メッセージID"]}（段階${m["段階"]}）の入口が「${m["入口"]}」です。この図は段階1以降は入口を見ない前提で、テーマ別のレーンにしています。入口ごとに分ける必要があるか確認してください。`));
+  ENTRIES.filter(e=>!e.chain.length).forEach(e=>items.push(`${e.pp["ポップアップID"]}：メッセージシートに段階0（入口＝${e.type}、テーマ＝${e.theme}）の行がありません。`));
+  ENTRIES.filter(e=>!e.route["流入経路名"]).forEach(e=>items.push(`${e.pp["ポップアップID"]}：流入経路「${e.pp["友だち追加先（流入経路）"]}」が流入経路シートにありません。`));
+  document.getElementById("notice").innerHTML = items.length ? `<div class="banner err"><b>図の前提と合わない行があります</b><ul>${items.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>` : "";
+}
+function start(){
+  document.getElementById("srcname").textContent = "設計書：" + (window.__SRC_NAME || "");
+  const cs = (S("概要").find(r=>r["項目"]==="案件")||{})["内容"] || "";
+  document.getElementById("casename").textContent = cs ? cs+" " : "";
+  document.title = (cs?cs+" ":"") + "LINE後段 遷移マップ";
+  if(STATE.pp && !POPUPS.some(p=>p["ポップアップID"]===STATE.pp)) STATE.pp = "";
+  geo = build();
+  renderLegend(); renderSummary(); renderNotice(); renderFilters(); applyView();
+  sel = null; select("diag");
+}
+start();
+}
+
+/* ============ Excelの読み込み ============ */
+const REQUIRED = {
+  "ポップアップ":["ポップアップID","入口","テーマ","見出し（22字以内）","サブ（70字以内）","ボタン","友だち追加先（流入経路）"],
+  "流入経路":["流入経路名"],
+  "タグ設計":["分類","タグ","付けるタイミング"],
+  "診断アンケート":["設問","選択肢（ボタン）","付けるタグ"],
+  "シナリオ骨格":["段階","目的","タイミング","扱い"],
+  "メッセージ":["メッセージID","段階","入口","テーマ","本文（テキスト）","ボタン","遷移先ID","リンク","形式"],
+  "差し込み吹き出し":["ID","種類","送る条件（タグ）","段階","本文"],
+  "遷移先コンテンツ":["ID","コンテンツ","作り方","中身（下書き）"],
+  "分岐":["分岐ID","きっかけ","動き","この案件での扱い"]
+};
+const STORE_KEY = "line-journey-map:v1";
+const norm = v => String(v ?? "").replace(/\r\n/g,"\n").trim();
+
+// 絵文字が &#128161; のような数値参照で保存されたExcelでも、絵文字が消えないように直してから読む
+function fixAstralRefs(buf){
+  try{
+    const cfb = XLSX.CFB.read(new Uint8Array(buf), {type:"array"});
+    let touched = false;
+    const dec = new TextDecoder("utf-8"), enc = new TextEncoder();
+    cfb.FileIndex.forEach((fi, i)=>{
+      if(!/\.xml$/i.test(cfb.FullPaths[i]) || !fi.content || !fi.content.length) return;
+      const s = dec.decode(fi.content);
+      if(!/&#(x[0-9a-f]{5,}|\d{5,});/i.test(s)) return;
+      const r = s.replace(/&#(x[0-9a-f]+|\d+);/gi, (m, n)=>{
+        const cp = n[0].toLowerCase()==="x" ? parseInt(n.slice(1),16) : parseInt(n,10);
+        return cp > 0xFFFF ? String.fromCodePoint(cp) : m;
+      });
+      if(r !== s){ fi.content = enc.encode(r); touched = true; }
+    });
+    return touched ? XLSX.CFB.write(cfb, {fileType:"zip", type:"array"}) : buf;
+  }catch(_){ return buf; }
+}
+function workbookToData(wb){
+  const out = {};
+  wb.SheetNames.forEach(name=>{
+    const rows = XLSX.utils.sheet_to_json(wb.Sheets[name], {header:1, defval:"", raw:true, blankrows:false});
+    if(!rows.length){ out[name] = []; return; }
+    const hdr = rows[0].map(h=>String(h ?? "").trim());
+    out[name] = rows.slice(1).filter(r=>r.some(v=>norm(v)!=="")).map(r=>{
+      const o = {}; hdr.forEach((h,i)=>{ if(h) o[h] = typeof r[i]==="string" ? r[i].replace(/\r\n/g,"\n") : (r[i] ?? ""); }); return o;
+    });
+  });
+  return out;
+}
+function validate(d){
+  const miss = [];
+  Object.entries(REQUIRED).forEach(([s, cols])=>{
+    if(!d[s]) { miss.push(`シート「${s}」がない`); return; }
+    if(!d[s].length) { miss.push(`シート「${s}」に行がない`); return; }
+    const have = new Set(Object.keys(d[s][0]));
+    const lack = cols.filter(c=>!have.has(c));
+    if(lack.length) miss.push(`シート「${s}」に列がない：${lack.join("、")}`);
+  });
+  return miss;
+}
+function diffData(a, b, fromName, toName){
+  const specs = [["メッセージ","メッセージID"],["差し込み吹き出し","ID"],["遷移先コンテンツ","ID"],["ポップアップ","ポップアップID"],["流入経路","流入経路名"],["分岐","分岐ID"],["診断アンケート",r=>r["設問"]+"｜"+r["選択肢（ボタン）"]],["シナリオ骨格","段階"],["タグ設計","タグ"]];
+  const res = {changed:{}, items:[], from:fromName, to:toName};
+  specs.forEach(([s, key])=>{
+    const kf = typeof key==="function" ? key : r=>norm(r[key]);
+    const A = new Map((a[s]||[]).map(r=>[kf(r), r])), B = new Map((b[s]||[]).map(r=>[kf(r), r]));
+    B.forEach((r,k)=>{
+      const o = A.get(k);
+      if(!o){ res.changed[k] = {added:true}; res.items.push({sheet:s, id:k, text:"追加"}); return; }
+      const fields = Object.keys(r).filter(f=>norm(o[f])!==norm(r[f])).map(f=>({name:f, old:norm(o[f]), now:norm(r[f])}));
+      if(fields.length){ res.changed[k] = {fields}; res.items.push({sheet:s, id:k, text:fields.map(f=>f.name).join("、")}); }
+    });
+    A.forEach((r,k)=>{ if(!B.has(k)) res.items.push({sheet:s, id:k, text:"削除"}); });
+  });
+  return res;
+}
+function showBanner(err){
+  const el = document.getElementById("banner");
+  if(err){ el.innerHTML = `<div class="banner err">${err}</div>`; return; }
+  if(!DIFF.from){ el.innerHTML = ""; return; }
+  if(!DIFF.items.length){ el.innerHTML = `<div class="banner">${esc0(DIFF.from)} から変更はありません。</div>`; return; }
+  const bySheet = {};
+  DIFF.items.forEach(it=>{ (bySheet[it.sheet] = bySheet[it.sheet] || []).push(it); });
+  const head = Object.entries(bySheet).map(([s,l])=>`${s} ${l.length}件`).join("、");
+  el.innerHTML = `<details class="banner"><summary>${esc0(DIFF.from)} → ${esc0(DIFF.to)} の変更：${esc0(head)}</summary>
+    <ul>${DIFF.items.map(it=>`<li><b>${esc0(it.id)}</b>　<small>${esc0(it.sheet)}</small>　${esc0(it.text)}</li>`).join("")}</ul>
+    <small>変わったノードには「更新」が付き、パネルに前後の内容が出ます。</small></details>`;
+}
+const esc0 = s => String(s ?? "").replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function useData(data, name, base, baseName){
+  DATA = data; window.__SRC_NAME = name;
+  DIFF = base ? diffData(base, data, baseName, name) : {changed:{}, items:[], from:"", to:""};
+  boot(); showBanner();
+  document.getElementById("btn-reset").hidden = (name === EMBED.name);
+}
+document.getElementById("btn-load").onclick = ()=>document.getElementById("file").click();
+document.getElementById("file").onchange = async e=>{
+  const f = e.target.files[0]; e.target.value = "";
+  if(!f) return;
+  if(typeof XLSX === "undefined"){ showBanner("Excelを読むための部品が読み込めませんでした。ネットワークにつないだ状態でページを開き直してください。"); return; }
+  try{
+    const wb = XLSX.read(fixAstralRefs(await f.arrayBuffer()), {type:"array"});
+    const d = workbookToData(wb);
+    const miss = validate(d);
+    if(miss.length){ showBanner(`「${esc0(f.name)}」は読み込めませんでした。今の表示はそのままです。<ul>${miss.map(m=>`<li>${esc0(m)}</li>`).join("")}</ul>`); return; }
+    const prev = DATA, prevName = window.__SRC_NAME;
+    useData(d, f.name, prev, prevName);
+    try{ localStorage.setItem(STORE_KEY, JSON.stringify({name:f.name, data:d})); }catch(_){}
+  }catch(err){
+    showBanner(`「${esc0(f.name)}」を開けませんでした（${esc0(err.message||err)}）。.xlsx 形式か確かめてください。今の表示はそのままです。`);
+  }
+};
+document.getElementById("btn-reset").onclick = ()=>{
+  try{ localStorage.removeItem(STORE_KEY); }catch(_){}
+  useData(EMBED.data, EMBED.name, EMBED_PREV.data, EMBED_PREV.name);
+};
+(function init(){
+  let saved = null;
+  try{ const s = localStorage.getItem(STORE_KEY); if(s) saved = JSON.parse(s); }catch(_){ saved = null; }
+  if(saved && saved.data && !validate(saved.data).length) useData(saved.data, saved.name, EMBED.data, EMBED.name);
+  else useData(EMBED.data, EMBED.name, EMBED_PREV.data, EMBED_PREV.name);
+})();
+</script>
+</body>
+</html>
