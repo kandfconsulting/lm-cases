@@ -16,7 +16,7 @@ ListeningMindの基本フロー（共通のプロセス1〜4と、その先の�
 | プロセス2 | lm-persona-cep → lm-common-brief | p1の基本DB | p2/ペルソナCEP_*.xlsx・p2/共通ブリーフ_*.xlsx |
 | プロセス3 | lm-business-db（または lm-product-db）→ lm-usp-match | p1・p2の出力 | p3/事業者側DB_*.xlsx・p3/照合_*.xlsx |
 | プロセス4 | lm-opportunity-map（工程06） | p2・p3の出力 | p4/conf/・p4/施策機会DB_*.xlsx |
-| 戦略判断 | （スキル化前）lm_kit の lmkit/strategy（2026.11.29h 以降）：extract.py → assign.py → sheet.py。案件の文言は strategy/conf/（page_text・theme_text・weapons.tsv） | 必須：p2・p3・p4の出力。あると使う：指名・競合（p1）、外部データ | strategy/戦略判断シート_*.html・strategy/strategies_*.tsv（正本、最新の日付）・strategy/decisions.md（判断ログ）・strategy/REPORT03_*.pptx |
+| 戦略判断 | （スキル化前）lm_kit の lmkit/strategy（2026.12.01j。release/v2026.12.01j から取る）：extract.py → assign.py → sheet.py。案件の文言は strategy/conf/（page_text・theme_text・weapons.tsv） | 必須：p2・p3・p4の出力。あると使う：指名・競合（p1）、外部データ | strategy/戦略判断シート_*.html・strategy/strategies_*.tsv（正本、最新の日付）・strategy/商品企画_*.tsv（商品企画に渡す条件。該当がなければ出ない）・strategy/decisions.md（判断ログ）・strategy/REPORT03_*.pptx |
 | 検索広告・前段 | lm-sem-planner（前段） | 必須：p4の施策機会DB・p1の基本DB・p3の照合。あると使う：他の施策の出力（LP施策など） | ch/sem/SEM前段_*.xlsx・ch/sem/conf/（仕様は lm_kit/docs/07_sem_前段_仕様.md） |
 | LINE・前段 | lm-line-planner（前段。lm_kit の channel/line/line_pre.py、2026.11.30k 以降。手順は channel/line/docs/前段.md） | 必須：p4の施策機会DB・p3の照合・p2の共通ブリーフとペルソナCEP。あると使う：p3の事業者側DB（LP一覧）・strategy_channel | ch/line/LINE前段_*.xlsx・.json・遷移図_*.html（アーティファクト）・ch/line/conf/（line_rules・line_text・lp_pages、選択_*.tsv）（仕様は lm_kit/docs/07_line_前段_仕様.md） |
 | LINE・後段 | lm-line-planner（後段。lm_kit の channel/line/line_post.py、2026.11.30l 以降。手順は channel/line/docs/後段.md） | 必須：ch/line/conf/選択_*.tsv と LINE前段の .json（同じ前段から。後段はこの2つと ch/line/conf/ だけを読む） | ch/line/LINE後段_*.xlsx（KUZENの設計シート）・ch/line/conf/line_post_*.tsv（Claudeが書く本文・診断・差し込み・遷移先）（仕様は lm_kit/docs/07_line_後段_仕様.md。シートの見本は references/LINE_KUZEN設計シート_見本_ラディール.xlsx） |
@@ -33,7 +33,7 @@ cases/<案件>/
   p4/            施策機会DB
   strategy/      戦略判断（人が決める。判断シート・strategies_*.tsv・strategy_channel_*.tsv・decisions.md・REPORT 03）
     base/        ②抜き出し（extract.py が p1〜p4から作る。手で直さない）
-    conf/        案件の文言（page_text・theme_text・weapons.tsv。Claudeが書く）
+    conf/        案件の文言（page_text・theme_text・weapons.tsv。Claudeが書く。weapons・theme_text は「状態（案／確定）」、weapons は「消費者の言葉」も書く）
     add/         ③追加データ（types.tsv＝種類の台帳、<種類>_YYYYMMDD.tsv。追記だけ。消すときは 状態＝取消 の行を足す）
   ch/<施策>/     施策ごとの工程（例：ch/sem/＝検索広告）
 templates/進捗.md  新しい案件の進捗の雛形
