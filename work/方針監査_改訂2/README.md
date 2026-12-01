@@ -50,6 +50,8 @@ lm_kit の直し（方針監査 改訂2）を、複数の Claude アカウント
 - 既存案件への影響：
 ```
 
+> **add_repo がない環境のとき**：claude.ai の Claude Code（コードのセッション）で、セッションを始めるときに kandfconsulting/lm_kit と kandfconsulting/lm-cases を選んで始める。作業フォルダにすでにある（git clone 済み）なら add_repo は飛ばしてそれを使い、push はふつうの `git push` で行う。それでも push できなければ、「作業者が push できないとき」（まとめ役.md）のパッチの形で渡す。
+
 ## 作業者に最初に送る文（作業票ごとに <作業票ID> を替える）
 ```
 lm_kit の方針監査 改訂2 の並行作業をします。作業票は <作業票ID> です。
