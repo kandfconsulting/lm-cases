@@ -1,0 +1,74 @@
+{
+  "type": "flex",
+  "altText": "GPUサーバーの仕組み",
+  "contents": {
+    "type": "bubble",
+    "header": {
+      "type": "box",
+      "layout": "vertical",
+      "contents": [
+        {
+          "type": "text",
+          "text": "GPUサーバーの仕組み",
+          "weight": "bold",
+          "size": "md",
+          "wrap": true
+        }
+      ]
+    },
+    "body": {
+      "type": "box",
+      "layout": "vertical",
+      "contents": [
+        {
+          "type": "text",
+          "text": "GPUサーバーは、AIの計算に使われる設備です（画像認識・自然言語処理・自動運転など）。",
+          "wrap": true,
+          "size": "sm",
+          "color": "#333333",
+          "margin": "md"
+        },
+        {
+          "type": "text",
+          "text": "・設置：提携データセンター",
+          "wrap": true,
+          "size": "sm",
+          "color": "#333333",
+          "margin": "md"
+        },
+        {
+          "type": "text",
+          "text": "・運用と計算力の販売：パートナー企業",
+          "wrap": true,
+          "size": "sm",
+          "color": "#333333",
+          "margin": "md"
+        },
+        {
+          "type": "text",
+          "text": "・収益：利用料を毎月受け取り（運用3年）",
+          "wrap": true,
+          "size": "sm",
+          "color": "#333333",
+          "margin": "md"
+        },
+        {
+          "type": "text",
+          "text": "・3年後：中古市場で売却を想定",
+          "wrap": true,
+          "size": "sm",
+          "color": "#333333",
+          "margin": "md"
+        },
+        {
+          "type": "text",
+          "text": "※収益・売却価格は、稼働状況・需要・利用単価・電力費・保守費用などで変わります。",
+          "wrap": true,
+          "size": "xs",
+          "color": "#888888",
+          "margin": "md"
+        }
+      ]
+    }
+  }
+}

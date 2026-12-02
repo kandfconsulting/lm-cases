@@ -1,0 +1,66 @@
+{
+  "type": "flex",
+  "altText": "申請の進め方",
+  "contents": {
+    "type": "bubble",
+    "header": {
+      "type": "box",
+      "layout": "vertical",
+      "contents": [
+        {
+          "type": "text",
+          "text": "申請の進め方",
+          "weight": "bold",
+          "size": "md",
+          "wrap": true
+        }
+      ]
+    },
+    "body": {
+      "type": "box",
+      "layout": "vertical",
+      "contents": [
+        {
+          "type": "text",
+          "text": "経営力向上計画の認定申請の進め方",
+          "wrap": true,
+          "size": "sm",
+          "color": "#333333",
+          "margin": "md"
+        },
+        {
+          "type": "text",
+          "text": "・申請実績のある提携税理士法人が、手続きとスケジュール管理を支援",
+          "wrap": true,
+          "size": "sm",
+          "color": "#333333",
+          "margin": "md"
+        },
+        {
+          "type": "text",
+          "text": "・適用できるかの判断と申告は、顧問税理士等と進める",
+          "wrap": true,
+          "size": "sm",
+          "color": "#333333",
+          "margin": "md"
+        },
+        {
+          "type": "text",
+          "text": "・お問い合わせの際に決算月をお知らせいただくと、スケジュールに合わせてご案内できます",
+          "wrap": true,
+          "size": "sm",
+          "color": "#333333",
+          "margin": "md"
+        },
+        {
+          "type": "text",
+          "text": "※適用には5つの要件がすべて必要です。",
+          "wrap": true,
+          "size": "xs",
+          "color": "#888888",
+          "margin": "md"
+        }
+      ]
+    }
+  }
+}

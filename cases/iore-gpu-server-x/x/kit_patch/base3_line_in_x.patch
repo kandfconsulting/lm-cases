@@ -1,0 +1,251 @@
+From 39b6640439329a8db89ce31947f81c2557ea77a3 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 3 Dec 2026 00:48:09 +0900
+Subject: [PATCH] =?UTF-8?q?base3:=20X5=20LINE=20=E3=81=AE=E4=BB=A3?=
+ =?UTF-8?q?=E7=94=A8=E3=81=AE=E5=85=A5=E5=8A=9B=EF=BC=88line=5Fin=5Fx.py?=
+ =?UTF-8?q?=EF=BC=89=E3=82=92=E8=BF=BD=E5=8A=A0?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HqA3FwUayDesSro5s36dXC
+---
+ lmkit/base3/README.md    |  11 +++
+ lmkit/base3/line_in_x.py | 198 +++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 209 insertions(+)
+ create mode 100644 lmkit/base3/line_in_x.py
+
+diff --git a/lmkit/base3/README.md b/lmkit/base3/README.md
+index 0c1ecaa..584a6ba 100644
+--- a/lmkit/base3/README.md
++++ b/lmkit/base3/README.md
+@@ -10,6 +10,7 @@
+ | X1 タグIDの表 | （手作業。基本DBの KW分類表から） | p1 の基本DB | x/tag_ids.tsv |
+ | X2 顧客側の属性表 | attrs_x.py（列は attrs_schema_x2.tsv） | p2 のペルソナCEP・x/tag_ids.tsv | x/attrs/theme_x2・seg_x2・crit_x2 |
+ | X3 事業者側のタグ | biz_tags_x.py（共通の条件の固定IDは common_ids.tsv） | p3 の事業者側DB・x/tag_ids.tsv・x/conf/biz_judge.tsv・biz_words.tsv | x/biz_tags_*.tsv・x/biz_tags_検査_*.md |
++| X5 LINE の代用の入力 | line_in_x.py | x/attrs（最新）・x/結合_*.xlsx（最新）・p2 のペルソナCEP・p3 の事業者側DB・x/conf/line_in.tsv・line_in_notes.tsv（あれば） | x/line_in/（p2・p3・p4 の代用Excel・attrs・scale.tsv・代用_説明_*.md）→ そのまま channel/line/line_pre.py に渡す |
+ | X4 結合 | base3.py | x/tag_ids.tsv・common_ids.tsv・x/attrs（最新）・x/biz_tags（最新）・基本DB（tag_ids の出典の版）・p3 の提供単位 | x/結合_*.xlsx・x/結合_検査_*.md |
+ 
+ ```
+@@ -35,3 +36,13 @@ python3 -I lmkit/base3/base3.py <lm-cases>/cases/iore-gpu-server-x
+ - 自社LPでの扱い：パーツ（LP）と仕様を分けて、今のLPで受けられる／訴求を足せば受けられる（仕様にある）／触れているだけ／記載なし／材料なし。
+ - シート：説明・タグ別・テーマ×タグ（テーマのタグ・条件・共通の条件 CM）・セグメント・KW×タグ（KW NO）・根拠_事業者側・条件外の訴求（新タグ候補。tag_ids には足さない。ある／ないで区分）。
+ - 止まるとき：基本DB・属性表のタグが tag_ids.tsv にない、該当KW数が tag_ids.tsv と基本DBで違う、自社が1つでない。状態＝案 の事業者側の行があれば警告。
++
++## X5 LINE の代用の入力（line_in_x.py）
++- line_pre.py（書き換えない）が読む 施策機会DB・照合・共通ブリーフの形を、3つのDBと結合表から作る。出力 x/line_in/ は line_pre.py から見た案件フォルダ（照合の代用が p3/ にあるので attrs.case_of がここを指す）。
++- 条件＝テーマ×タグ（条件ID＝<テーマID>-<タグID>）。種類：CM01 価格・CM02 実績・CM03 オファー・CR 商品・ほか 情報。区分は crit（条件の行だけ）。対象のタイプ＝タイプの優先の条件IDにあるタグ。
++- 変化の型：CM02・PN04・FL04＝O2／CM01・CM03＝O4／条件の行と CR・選び方テーマの AT＝O3／それ以外のテーマのタグ＝O1。上書きは案件の x/conf/line_in.tsv（条件ID・変化の型）。
++- ブリーフの代わり：07＝CEP の改訂した仮説（なければ文）、11＝AIOが答えていないこと＋自社○の条件の根拠、12＝空。表現の注意は案件の x/conf/line_in_notes.tsv（タグID・表現の注意・出典）。
++```
++python3 -I lmkit/base3/line_in_x.py <lm-cases>/cases/iore-gpu-server-x
++python3 -I lmkit/channel/line/line_pre.py build x/line_in/p4/施策機会DB_代用_*.xlsx x/line_in/p3/照合_訴求_代用_*.xlsx x/line_in/p2/共通ブリーフ_代用_*.xlsx p2/ペルソナCEP_*.xlsx x/ch/line/conf x/ch/line/LINE前段_*.xlsx --bdb p3/事業者側DB_*.xlsx
++```
+diff --git a/lmkit/base3/line_in_x.py b/lmkit/base3/line_in_x.py
+new file mode 100644
+index 0000000..e2c2a44
+--- /dev/null
++++ b/lmkit/base3/line_in_x.py
+@@ -0,0 +1,198 @@
++#!/usr/bin/env python3
++"""X5 LINE の入力（実験）：3つのDB（基本DB・ペルソナCEP・事業者側DB）と結合表から、line_pre.py が読む形の入力を作る。
++共通ブリーフ・照合・施策機会DBは読まない（写していない）。line_pre.py は書き換えず、この代用の入力をそのまま渡す。
++
++  python3 -I lmkit/base3/line_in_x.py <案件フォルダ>
++
++読む：x/attrs（theme_x2・seg_x2・crit_x2 の最新）・x/結合_*.xlsx（最新。テーマ×タグ・タグ別）・p2 のペルソナCEP・p1 の基本DBは結合表を通して
++      p3 の事業者側DB（パーツDB・特徴・表現の制約）・x/conf/line_in.tsv（あれば。段階の割り当ての上書き）・x/conf/line_in_notes.tsv（あれば。タグごとの表現の注意）
++書く（x/line_in/ ＝ line_pre.py から見た案件フォルダ）：
++  p2/共通ブリーフ_代用_<日付>.xlsx（ブリーフ一覧）／p3/照合_訴求_代用_<日付>.xlsx（テーマ一覧・比較・訴求）／
++  p4/施策機会DB_代用_<日付>.xlsx（施策機会一覧・施策機会_条件対応・未対応ニーズ）／attrs/theme_p2・seg_p2・cond_p3／scale.tsv（案件の写し）／代用_説明_<日付>.md
++
++決まり（2026-12-03 X5）：
++- 条件＝テーマ×タグ（結合表の テーマ×タグ。条件ID＝<テーマID>-<タグID>。同じテーマ・タグの「テーマのタグ」と「条件」は条件の行を採る）
++- 条件の種類：CM01＝価格・CM02＝実績・CM03＝オファー・CR＝商品・PN／AT／FL＝情報
++- 自社：イオレの段階（○△×。空白は「空白」）。比較の区分は結合表のまま。LP対応は 自社LPでの扱い を line_pre の言葉に寄せる
++- 区分：条件の行は crit_x2 の区分（必須寄り／優先寄り／不明）、テーマのタグ・共通の条件は 不明。対象のタイプ＝タイプの優先の条件IDに入るタグ
++- 変化の型（段階）：CM01・CM03＝O4（段階5）／CM02（実績・裏付け）・PN04・FL04＝O2（段階3。不安を解く材料）／CR・AT（条件の行と、選び方のテーマのタグ）＝O3（段階4）／
++  それ以外のテーマのタグ（PN・AT）＝O1（段階2）。x/conf/line_in.tsv（条件ID・変化の型・理由）で上書きできる
++- ブリーフの代わり：07 インサイト＝CEP の改訂した仮説（なければ文）、11 提供情報＝CEP の AIOが答えていないこと と、自社が○の条件の根拠、
++  12 期待する変化＝空（ブリーフを使わないので書かない）、注意＝CEP の注意
++- 施策機会の規模＝テーマの規模。対象の段階＝テーマのKWの ② ジャーニー（検索数で重みづけした最多）
++"""
++import sys, os, re, glob, shutil, datetime
++import pandas as pd
++
++HERE = os.path.dirname(os.path.abspath(__file__))
++sys.path.insert(0, os.path.join(HERE, '..')); import attrs  # noqa: E402
++s = lambda v: '' if v is None or (isinstance(v, float) and pd.isna(v)) else str(v).strip()
++
++
++def latest(pat):
++    fs = sorted(glob.glob(pat))
++    if not fs: sys.exit(f'見つからない：{pat}')
++    return fs[-1]
++
++
++def kind(tag):
++    return {'CM01': '価格', 'CM02': '実績', 'CM03': 'オファー'}.get(tag) or ('商品' if tag.startswith('CR') else '情報')
++
++
++def otype(tag, role, ttype):
++    if tag in ('CM02', 'PN04', 'FL04'): return 'O2'
++    if tag.startswith('CM'): return 'O4'
++    if role == '条件' or tag.startswith('CR') or (tag.startswith('AT') and ttype != 'CEP'): return 'O3'
++    return 'O1'
++
++
++LPMAP = {'今のLPで受けられる': '今のLPで受けられる', '訴求を足せば受けられる': '訴求を足せば受けられる',
++         '触れているだけ': '一部を受けている', '自社に材料なし': '情報を足すページが要る', '記載なし': '情報を足すページが要る'}
++
++
++def main(case):
++    date = os.environ.get('LMKIT_DATE') or datetime.date.today().strftime('%Y%m%d')
++    X = os.path.join(case, 'x'); OUT = os.path.join(X, 'line_in')
++    TH = pd.read_csv(latest(os.path.join(X, 'attrs', 'theme_x2_*.tsv')), sep='\t', dtype=str).fillna('')
++    SG = pd.read_csv(latest(os.path.join(X, 'attrs', 'seg_x2_*.tsv')), sep='\t', dtype=str).fillna('')
++    CR = pd.read_csv(latest(os.path.join(X, 'attrs', 'crit_x2_*.tsv')), sep='\t', dtype=str).fillna('')
++    JF = latest(os.path.join(X, '結合_*.xlsx'))
++    JT = pd.read_excel(JF, sheet_name='テーマ×タグ', dtype=str).fillna('')
++    PC = latest(os.path.join(case, 'p2', 'ペルソナCEP_*.xlsx'))
++    BD = latest(os.path.join(case, 'p3', '事業者側DB_*.xlsx'))
++    CE = pd.concat([pd.read_excel(PC, sheet_name='CEP'), pd.read_excel(PC, sheet_name='選び方・手段の入口')], ignore_index=True).fillna('')
++    CE['ID'] = CE['ID'].astype(str); CE = CE.set_index('ID')
++    KW = pd.read_excel(PC, sheet_name='KW対応').fillna('')
++    GR = pd.read_excel(PC, sheet_name='集計_グループ').fillna('')
++    jmap = dict(zip(GR['GID'].astype(str), GR['② ジャーニー'].astype(str)))
++    LPL = pd.read_excel(BD, sheet_name='LP一覧').fillna('')
++    own_lp = s(LPL[LPL['ブランド'].astype(str).str.contains('自社')]['LP_ID'].iloc[0])
++    PDB = pd.read_excel(BD, sheet_name=f'パーツDB_{own_lp}').fillna('')
++    part = {f"{own_lp}-{s(r['順番']).split('.')[0]}": s(r['見出し・キャッチ（原文）']) for _, r in PDB.iterrows()}
++    FE = pd.read_excel(BD, sheet_name='特徴').fillna('')
++    feat = {f"{s(r['対象ID'])}-{s(r['項目ID'])}": f"{s(r['項目名'])}：{s(r['値'])}" for _, r in FE.iterrows()}
++    OV = os.path.join(X, 'conf', 'line_in.tsv')
++    ov = dict(zip(*[pd.read_csv(OV, sep='\t', dtype=str).fillna('')[c] for c in ('条件ID', '変化の型')])) if os.path.exists(OV) else {}
++    TYP = {r['セグメントID']: set(r['優先の条件ID'].split('・')) for _, r in SG.iterrows() if r['層'] == 'タイプ'}
++    crit = CR.set_index('区分ID')
++
++    def ev(ids):
++        out = []
++        for x in re.split('[・／]', ids):
++            x = x.strip()
++            if x in part: out.append(f"パーツ{x.split('-')[-1]}「{part[x]}」")
++            elif x in feat: out.append(feat[x])
++        return out
++
++    # 条件（テーマ×タグ）
++    conds = {}
++    for _, r in JT.iterrows():
++        tag = s(r['タグID'])
++        if not tag: continue
++        cid = f"{s(r['theme_id'])}-{tag}"
++        if cid in conds and s(r['役割']) != '条件': continue
++        own = s(r['イオレ'])[:1] or '空白'
++        own = '空白' if own == '空' else own
++        lp = next((v for k, v in LPMAP.items() if s(r['自社LPでの扱い']).startswith(k)), s(r['自社LPでの扱い']))
++        rid = s(r['区分ID'])
++        conds[cid] = {'条件ID': cid, 'テーマID': s(r['theme_id']), 'タグID': tag, '役割': s(r['役割']),
++                      '条件': (crit.loc[rid]['条件の言葉'] if rid in crit.index else s(r['タグ'])), '種類': kind(tag),
++                      '自社': own, '比較の区分': s(r['比較の区分']), 'LP対応': lp,
++                      '区分': s(r['区分']) if rid else '不明', '区分の確度': s(r['確度']), '区分の元': rid,
++                      '対象のタイプ': '・'.join(t for t, ids in TYP.items() if tag in ids),
++                      '根拠': s(r['応える根拠_自社']), 'テーマの種類': s(r['テーマの種類'])}
++    for c in conds.values():
++        c['変化の型'] = ov.get(c['条件ID']) or otype(c['タグID'], c['役割'], c['テーマの種類'])
++
++    # 表現の注意（案件の x/conf/line_in_notes.tsv：タグID・表現の注意・出典。出典は事業者側DBの表現の制約・特徴。kit に案件の文言を入れない）
++    NF = os.path.join(X, 'conf', 'line_in_notes.tsv')
++    NT = pd.read_csv(NF, sep='\t', dtype=str).fillna('') if os.path.exists(NF) else pd.DataFrame(columns=['タグID', '表現の注意'])
++    nmap = {}
++    for _, r in NT.iterrows():
++        for g in r['タグID'].split('・'): nmap.setdefault(g.strip(), []).append(r['表現の注意'])
++    note = lambda tag: '／'.join(nmap.get(tag, []))
++
++    # 対象の段階（ジャーニー）
++    KW['j'] = KW['GID'].astype(str).map(jmap).fillna('')
++    def journey(tid):
++        k = KW[KW['CEP・選び方のID'].astype(str) == tid]
++        if not len(k): return ''
++        w = {}
++        for _, r in k.iterrows():
++            for j in [x for x in s(r['j']).split('／') if x][:1]:
++                w[j] = w.get(j, 0) + float(r['検索数（直近3ヶ月平均）'] or 0)
++        return max(w, key=w.get) if w else ''
++
++    # ブリーフ一覧（代用）
++    BF, TL = [], []
++    for _, t in TH.iterrows():
++        tid = t['theme_id']; ce = CE.loc[tid] if tid in CE.index else None
++        mine = [c for c in conds.values() if c['テーマID'] == tid and c['自社'] == '○']
++        info = []
++        if ce is not None and s(ce['AIOが答えていないこと']): info.append(s(ce['AIOが答えていないこと']))
++        info += [f"{c['条件']}：{ev(c['根拠'])[0]}" for c in mine if ev(c['根拠'])]
++        BF.append({'ID': tid, '名前': t['テーマ名'], '種別': t['テーマの種類'], '規模（月の検索回数の推計）': int(float(t['規模'] or 0)),
++                   '07 インサイト仮説': (s(ce['改訂した仮説']) or s(ce['文（推測を含む）'])) if ce is not None else '',
++                   '11 提供情報の候補': '\n'.join('・' + x for x in info[:4]), '12 期待する変化': '',
++                   '注意（医療・安全）': s(ce['注意（医療・安全）']) if ce is not None else ''})
++        TL.append({'テーマID': tid, 'テーマ名': t['テーマ名']})
++
++    # 照合（代用）：比較・訴求
++    CP = [{k: c[k] for k in ('テーマID', '条件ID', '条件', '種類', '自社', '比較の区分', 'LP対応')} for c in conds.values()]
++    AP, n = [], {}
++    for c in conds.values():
++        if c['自社'] != '○': continue
++        n[c['テーマID']] = n.get(c['テーマID'], 0) + 1
++        AP.append({'テーマID': c['テーマID'], '番号': f"{c['テーマID']}-A{n[c['テーマID']]}", '訴求の型': c['比較の区分'],
++                   '訴求ポイント': f"{c['条件']}：" + '／'.join(ev(c['根拠'])[:2]), '比較の区分': c['比較の区分']})
++
++    # 施策機会（代用）：テーマ×変化の型
++    OP, CL = [], []
++    for b in BF:
++        tid = b['ID']; j = journey(tid)
++        for ot in ('O1', 'O2', 'O3', 'O4'):
++            cs = [c for c in conds.values() if c['テーマID'] == tid and c['変化の型'] == ot]
++            if not cs: continue
++            oid = f'{tid}-{ot}'
++            pts = [f"{c['条件']}（自社{c['自社']}・{c['比較の区分']}）：" + '／'.join(ev(c['根拠'])[:1]) for c in cs]
++            OP.append({'施策機会ID': oid, 'テーマID': tid, '変化の型': ot, '対象の段階': j,
++                       '施策機会規模（紐づくKWの検索数）': b['規模（月の検索回数の推計）'],
++                       '提供情報（訴求ポイント）': '\n'.join(pts), '理想の状態': '',
++                       '表現の注意': '／'.join(dict.fromkeys(x for x in (note(c['タグID']) for c in cs) if x))})
++            CL += [{'施策機会ID': oid, **{k: c[k] for k in ('条件ID', '条件', '種類', '比較の区分', '自社', 'LP対応')}} for c in cs]
++
++    for d in ('p2', 'p3', 'p4'): os.makedirs(os.path.join(OUT, d), exist_ok=True)
++    f_bf = os.path.join(OUT, 'p2', f'共通ブリーフ_代用_{date}.xlsx')
++    f_us = os.path.join(OUT, 'p3', f'照合_訴求_代用_{date}.xlsx')
++    f_op = os.path.join(OUT, 'p4', f'施策機会DB_代用_{date}.xlsx')
++    with pd.ExcelWriter(f_bf) as w: pd.DataFrame(BF).to_excel(w, sheet_name='ブリーフ一覧', index=False)
++    with pd.ExcelWriter(f_us) as w:
++        pd.DataFrame(TL).to_excel(w, sheet_name='テーマ一覧', index=False)
++        pd.DataFrame(CP).to_excel(w, sheet_name='比較', index=False)
++        pd.DataFrame(AP).to_excel(w, sheet_name='訴求', index=False)
++    with pd.ExcelWriter(f_op) as w:
++        pd.DataFrame(OP).to_excel(w, sheet_name='施策機会一覧', index=False)
++        pd.DataFrame(CL).to_excel(w, sheet_name='施策機会_条件対応', index=False)
++        pd.DataFrame(columns=['区分']).to_excel(w, sheet_name='未対応ニーズ', index=False)
++    # 属性表（line_pre.py から見た案件 = x/line_in）
++    if os.path.isdir(os.path.join(OUT, 'attrs')): shutil.rmtree(os.path.join(OUT, 'attrs'))
++    os.environ['LMKIT_DATE'] = date
++    attrs.write(OUT, 'theme', 'p2', [{'theme_id': r['theme_id'], **{k: r[k] for k in ('テーマ名', 'テーマの種類', '規模', '主なセグメント', '主なタイプ')}} for _, r in TH.iterrows()])
++    attrs.write(OUT, 'seg', 'p2', [{'セグメントID': r['セグメントID'], **{k: r[k] for k in ('層', '名前', '必須の条件', '優先の条件', '規模の割合', '下限未満', '人物像')}} for _, r in SG.iterrows()])
++    attrs.write(OUT, 'cond', 'p3', [{'条件ID': c['条件ID'], 'theme_id': c['テーマID'], '条件': c['条件'], '種類': c['種類'], '比較の区分': c['比較の区分'],
++                                    '基本フローの分類': '', '差別化の余地': '', '商品課題（弱み）': '', '区分': c['区分'], '区分の確度': c['区分の確度'],
++                                    '区分の元': c['区分の元'], 'セグメント': 'SEG00', '対象のタイプ': c['対象のタイプ']} for c in conds.values()])
++    if os.path.exists(os.path.join(case, 'scale.tsv')): shutil.copy(os.path.join(case, 'scale.tsv'), os.path.join(OUT, 'scale.tsv'))
++    cnt = pd.Series([c['変化の型'] for c in conds.values()]).value_counts().to_dict()
++    md = [f'# X5 LINE の代用の入力（{date}）', '', f'- 元：{os.path.basename(JF)}・{os.path.basename(PC)}・{os.path.basename(BD)}・x/attrs（x2）',
++          f'- 条件 {len(conds)}（テーマ×タグ）。変化の型：' + '・'.join(f'{k} {v}' for k, v in sorted(cnt.items())),
++          f'- 施策機会 {len(OP)}（テーマ×変化の型）。テーマ {len(BF)}', f'- 上書き（x/conf/line_in.tsv）：{len(ov)}行',
++          '- 共通ブリーフ・照合・施策機会DBの代わり。line_pre.py はこれを読む（line_pre.py は書き換えていない）', '',
++          '| 条件ID | 条件 | 種類 | 自社 | 比較の区分 | LP対応 | 区分 | 変化の型 |', '|---|---|---|---|---|---|---|---|']
++    md += [f"| {c['条件ID']} | {c['条件']} | {c['種類']} | {c['自社']} | {c['比較の区分']} | {c['LP対応']} | {c['区分']} | {c['変化の型']} |" for c in conds.values()]
++    open(os.path.join(OUT, f'代用_説明_{date}.md'), 'w').write('\n'.join(md) + '\n')
++    print(f_op, f_us, f_bf, sep='\n'); print(md[3]); print(md[4])
++
++
++if __name__ == '__main__':
++    main(os.path.abspath(sys.argv[1]))
+-- 
+2.43.0
+
