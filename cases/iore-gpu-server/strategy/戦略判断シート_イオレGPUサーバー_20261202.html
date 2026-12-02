@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>イオレGPUサーバー 戦略判断シート</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a decision sheet for the person who sets the strategy
+   IDEA the marked-up planning board a strategist pins up: every theme placed by size and growth, sorted by hand
+   PICTURE bubble map of the themes (monthly searches x growth vs category), coloured by the chosen class
+   COLOUR white / deep plum ink, rose = 重点, lilac = 維持, amber = 商品課題, grey = 保留; night plum
+   TYPE Noto Sans JP 800 for titles and figures, 400/500 for text
+   LAYOUT laptop: title + key figures across the top, map beside the rule and tally; table full width; strategy columns; tsv. phone: one column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#17111f);--ink:light-dark(#241b30,#efe9f6);--sub:light-dark(#6e6878,#b4abc2);--line:light-dark(#e3dcea,#3a2f48);--tint:light-dark(#f5f1f9,#221a2d);--plum:light-dark(#3d2b56,#cdb9ea);--rose:#d9467a;--lilac:#8c7ba8;--amber:#d99a2b;--grey:light-dark(#b3adbd,#6f6880)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,3.5vw,48px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(28px,3.6vw,42px);line-height:1.15;font-weight:800;color:var(--plum);margin:0 0 8px;text-wrap:balance}
+h2{font-size:22px;line-height:1.3;font-weight:800;color:var(--plum);margin:0 0 6px}
+p{margin:0 0 10px}
+.lead{color:var(--sub);max-width:62em}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:12px;margin-top:20px}
+.fg{border-top:2px solid var(--plum);padding-top:8px}
+.fg b{display:block;font-size:clamp(26px,3vw,34px);font-weight:800;color:var(--rose);line-height:1.1;font-variant-numeric:tabular-nums}
+.fg span{font-size:13px;color:var(--sub)}
+.top{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px;margin-top:24px}
+.fig{position:relative;min-height:400px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font-family:inherit}
+.side{background:var(--tint);border-radius:10px;padding:18px 20px}
+.side h3{font-size:15px;margin:0 0 4px;color:var(--plum)}
+.side p{font-size:14px}
+.key{display:grid;gap:6px;margin:12px 0}
+.key div{display:flex;align-items:center;gap:8px;font-size:14px}
+.key i{width:14px;height:14px;border-radius:50%;flex:none}
+.key em{font-style:normal;margin-left:auto;font-variant-numeric:tabular-nums;font-weight:700}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{text-align:left;font-weight:700;color:var(--sub);font-size:13px;border-bottom:2px solid var(--plum);padding:8px 6px;vertical-align:bottom}
+td{border-bottom:1px solid var(--line);padding:8px 6px;vertical-align:top}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.chg td:first-child{box-shadow:inset 3px 0 0 var(--rose)}
+#tbl{min-width:1152px;table-layout:fixed}
+#tbl select{width:100%}
+#tbl .tag{white-space:normal}
+.bar{display:flex;height:12px;width:100%;max-width:120px;border-radius:3px;overflow:hidden;background:var(--line)}
+.bar span{display:block;height:100%}
+.small{font-size:12.5px;color:var(--sub)}
+.tag{display:inline-block;font-size:12px;padding:1px 7px;border-radius:9px;background:var(--tint);margin:1px 2px 1px 0;white-space:nowrap}
+.tag.w{background:color-mix(in srgb,var(--rose) 16%,transparent)}
+select,input[type=text]{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;min-height:40px;padding:4px 8px}
+select:focus,input:focus,button:focus{outline:2px solid var(--rose);outline-offset:1px}
+button{font:inherit;font-size:15px;font-weight:700;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--plum);background:var(--plum);color:var(--bg);cursor:pointer}
+button.ghost{background:transparent;color:var(--plum)}
+.strats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px;margin-top:14px}
+.st{border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.st header{display:flex;gap:10px;align-items:center}
+.st .no{width:34px;height:34px;border-radius:50%;background:var(--rose);color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
+.st input{flex:1;font-weight:700}
+.st .big{font-size:28px;font-weight:800;color:var(--rose);line-height:1.1;font-variant-numeric:tabular-nums}
+.flags{display:flex;flex-wrap:wrap;gap:4px}
+.fl{font-size:12.5px;padding:2px 8px;border-radius:9px;border:1px solid var(--line)}
+.fl.ok{border-color:var(--lilac);color:var(--plum)}
+.fl.ng{border-color:var(--amber);color:light-dark(#8a5a08,#f0c46b)}
+.ch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;font-size:12.5px}
+.ch span{background:var(--tint);border-radius:5px;padding:3px 6px;display:flex;justify-content:space-between}
+.ch b{color:var(--rose)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+pre{background:var(--tint);border-radius:10px;padding:14px;font-size:13px;overflow-x:auto;margin:10px 0}
+.empty{color:var(--sub);font-size:14px;padding:16px;border:1px dashed var(--line);border-radius:10px}
+.seg{display:inline-flex;border:1px solid var(--plum);border-radius:9px;overflow:hidden;margin:6px 0 12px}
+.seg button{border:0;border-radius:0;background:transparent;color:var(--plum);min-height:42px}
+.seg button[aria-pressed=true]{background:var(--plum);color:var(--bg)}
+#mx{min-width:680px}
+#mx td,#mx th{vertical-align:top}
+#mx td.cell{background:var(--bg);border:1px solid var(--line)}
+#mx td.hit{background:color-mix(in srgb,var(--rose) 10%,var(--bg))}
+#mx td.gap{background:color-mix(in srgb,var(--amber) 12%,var(--bg))}
+.fnd{display:grid;gap:8px;margin-top:14px}
+.fnd div{border-left:0;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:15px}
+.fnd b{color:var(--rose)}
+@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){#tbl{min-width:0;table-layout:auto}#tbl col{width:auto!important}.fig{min-height:340px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:4px 0;text-align:left}.stack td::before{content:attr(data-l);display:block;color:var(--sub);font-size:12px}#tbl select{width:auto;min-width:9em}}
+@media(prefers-reduced-motion:no-preference){circle.b{transition:fill .25s}}
+</style>
+</head>
+<body>
+<section class="band"><div class="wrap">
+<h1 id="ttl"></h1>
+<p class="lead" id="lead"></p>
+<div class="figs" id="figs"></div>
+<div class="top">
+ <div class="fig" id="map" aria-label="テーマの規模と伸びの図"><svg id="svg" role="img"></svg></div>
+ <aside class="side">
+  <h3>図の読み方</h3>
+  <p>縦は月間検索数（対数）、横はカテゴリ全体と比べた伸び（年平均成長率の差）。右上ほど大きく伸びが強い。色は今選んでいる区分。</p>
+  <div class="key" id="key"></div>
+  <h3>推奨のルール</h3>
+  <p id="rule"></p>
+ </aside>
+</div>
+</div></section>
+
+<section class="band" style="background:var(--tint)"><div class="wrap">
+<h2>判断1：テーマの区分</h2>
+<p class="lead">重点にしたテーマだけが戦略に入ります。推奨から変えた行は左に印が付きます。</p>
+<div class="scroll"><table class="stack" id="tbl"><colgroup><col style="width:150px"><col style="width:84px"><col style="width:96px"><col style="width:110px"><col style="width:190px"><col style="width:76px"><col style="width:160px"><col style="width:76px"><col style="width:110px"><col style="width:100px"></colgroup><thead><tr><th>テーマ</th><th>月間検索数</th><th>伸び</th><th>照合の条件</th><th>差別化の候補・共通の空白</th><th>競合だけに届く</th><th>表現の注意</th><th>推奨</th><th>区分</th><th>戦略</th></tr></thead><tbody></tbody></table></div>
+<p class="small">照合の条件の色：<span style="color:var(--lilac)">■</span>守る（今のLPで応えている）　<span style="color:var(--rose)">■</span>すぐ打てる（情報を足せば応える）　<span style="color:var(--grey)">■</span>要確認（自社が不明）　<span style="color:var(--amber)">■</span>商品課題</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>判断2・3：戦略への束ね方と順番</h2>
+<p class="lead">戦略の名前は書き換えられます。施策の記号は、主な施策機会（テーマ規模の<span class="lowp"></span>以上）の初期適性のうち最も高いもの。投資額は施策ごとの設計で決めます。</p>
+<div class="strats" id="strats"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>別の軸で確かめる</h2>
+<p class="lead">今の束ね方を、自社の武器と変化の段階から見直します。重なっている所と抜けている所を下にまとめています。</p>
+<div class="seg" role="group" aria-label="見る軸"><button id="ax-theme" data-ax="theme" aria-pressed="false">テーマ</button><button id="ax-weapon" data-ax="weapon" aria-pressed="true">武器</button><button id="ax-stage" data-ax="stage" aria-pressed="false">段階</button><button id="ax-seg" data-ax="seg" aria-pressed="false">セグメント・タイプ</button></div>
+<p class="small" id="axnote"></p>
+<div class="scroll"><table id="mx"></table></div>
+<div class="fnd" id="fnd"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>商品企画に渡す条件</h2>
+<p class="lead">今の商品では応えられない条件と、競合が実体（商品・価格・実績・オファー）で上回る条件（商品課題（弱み））です。訴求や後押しでは補わず、事業側に返します。<span id="pfile"></span></p>
+<div class="scroll"><table class="stack" id="pdt"></table></div>
+</div></section>
+
+<section class="band" style="background:var(--tint)"><div class="wrap">
+<h2>判断4：戦略×施策の割当（strategy_channel.tsv）</h2>
+<p class="lead">決めた戦略ごとに、施策機会と施策の役割を割り当てました。役割は工程06の初期適性から（◎＝主、○＝補助、△＝候補で07が読む）。施策ごとの工程（検索広告など）は自施策の行を読みます。</p>
+<div class="scroll"><table class="stack" id="asg"></table></div>
+<div class="fnd" id="asgnote"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>追加データ（strategy/add）</h2>
+<p class="lead">既存のファイルを書き換えずに足したデータです。区分・武器・割当に効いた行は、上の表と割当の「追加」に add_id の印が付きます。</p>
+<div class="scroll"><table class="stack" id="addt"></table></div>
+<div class="fnd" id="warn"></div>
+</div></section>
+
+<section class="band" style="background:var(--tint)"><div class="wrap">
+<h2>判断のログ（decisions.md）</h2>
+<p class="lead">どの段階で、何を、誰が決めたか。新しいものを下に足しています。</p>
+<div class="scroll"><table class="stack" id="logt"></table></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>判断の結果（strategies.tsv）</h2>
+<p class="lead">正本は案件の strategy/strategies_*.tsv（最新の日付）と strategy/strategy_channel_*.tsv です。ここで変えて試した内容は、下のTSVをコピーして渡してください。</p>
+<div class="row"><button id="copy">TSVをコピー</button><button class="ghost" id="reset">推奨案に戻す</button><span class="small" id="msg" role="status"></span></div>
+<pre id="tsv"></pre>
+<p class="small" id="src"></p>
+</div></section>
+
+<script>
+{
+const D = {"kit": "2026.12.01j", "key": "lm-strategy-iore-gpu-server-rec", "decided": false, "base": "page_data_20261202.json", "strategies_file": null, "channel_file": null, "src": {"p2": "ペルソナCEP_イオレGPUサーバー_20261202.xlsx", "p3": "照合_訴求_イオレGPUサーバー_20261202.xlsx", "p4": "施策機会DB_イオレGPUサーバー_20261202.xlsx"}, "all_cagr": -0.043, "themes": [{"id": "S05", "name": "優遇税制（経営強化税制・投資促進税制など）", "size": 22887, "judge": "拡大", "cagr": 0.011, "own": 0, "comp": 0.0, "paths": 317, "opps": [{"id": "S05-O2", "type": "O2", "size": 22887, "apt": {"SEM": "△", "SEO": "◎", "AIO": "○", "SNS・Display": "△", "LP・LPO": "○", "商品企画": "－"}, "fit": "高（情報を足せば応えられる）", "adds": [], "seg": "SEG00"}, {"id": "S05-O3", "type": "O3", "size": 22887, "apt": {"SEM": "◎", "SEO": "○", "AIO": "○", "SNS・Display": "○", "LP・LPO": "◎", "商品企画": "－"}, "fit": "高（差別化の候補あり）", "adds": [], "seg": "SEG00"}], "weapons": [{"w": "制度の中身と対象の要件", "c": "中小企業経営強化税制など使える優遇税制の名前と中身を示している", "k": "差別化の候補", "cond": "S05_K1"}, {"w": "即時償却か税額控除かを選べる", "c": "即時償却と税額控除のどちらかを選べる", "k": "差別化の候補", "cond": "S05_K2"}, {"w": "制度の中身と対象の要件", "c": "対象となる会社と設備の要件を示している", "k": "差別化の候補", "cond": "S05_K3"}], "adds": [], "mamoru": 3, "sugu": 1, "kakunin": 0, "kadai": 0, "diff": ["中小企業経営強化税制など使える優遇税制の名前と中身を示している", "即時償却と税額控除のどちらかを選べる", "対象となる会社と設備の要件を示している"], "blank": 0, "kadai_mark": [], "kadai_must": [], "rec": "重点", "why": "検索数が上位・伸びが拡大", "direct": 0, "caution": "税額控除の率は資本金の条件を必ず併記。どちらが得かは利益の状況で変わるので断定しない／適用は要件を満たし認定等を受けた場合に限る。「必ず使える」と読める表現にしない。適用の可否は顧問税理士等の確認を添える", "newpage": false, "unknown": false, "strong": true, "strong_set": true, "note": "検索の最大の入口（月2.3万・拡大）。制度の中身と対象の要件で応え、即時償却と税額控除の選択につなぐ", "note_state": "案", "guard": [], "seg_main": "SEG00:1.00", "type_main": "TYP01:1.00", "seg_set": false, "cls": "重点", "st": "1", "state": "", "reason": ""}, {"id": "C01", "name": "節税の手段を探す（全般）", "size": 22510, "judge": "縮小", "cagr": -0.139, "own": 0, "comp": 0.0, "paths": 502, "opps": [{"id": "C01-O2", "type": "O2", "size": 22510, "apt": {"SEM": "△", "SEO": "◎", "AIO": "○", "SNS・Display": "△", "LP・LPO": "○（新しいページ）", "商品企画": "－"}, "fit": "高（情報を足せば応えられる）", "adds": [], "seg": "SEG00"}, {"id": "C01-O1", "type": "O1", "size": 22177, "apt": {"SEM": "△", "SEO": "◎", "AIO": "◎", "SNS・Display": "○", "LP・LPO": "－", "商品企画": "－"}, "fit": "中（解決手段の情報で応える。商品の差は別）", "adds": [], "seg": "SEG00"}, {"id": "C01-O3", "type": "O3", "size": 1596, "apt": {"SEM": "◎", "SEO": "○", "AIO": "○", "SNS・Display": "○", "LP・LPO": "◎", "商品企画": "－"}, "fit": "中（同質・一部）", "adds": [], "seg": "SEG00"}], "weapons": [{"w": "課税の繰延の正直な説明", "c": "お金が出ていく手段と課税の繰延になる手段の違いを示している", "k": "共通の空白", "cond": "C01_K2"}], "adds": [], "mamoru": 1, "sugu": 2, "kakunin": 0, "kadai": 0, "diff": [], "blank": 1, "kadai_mark": [], "kadai_must": [], "rec": "重点", "why": "検索数が上位", "direct": 977, "caution": "即時償却は課税の繰延であり、税額そのものが減るとは書かない", "newpage": true, "unknown": false, "strong": true, "strong_set": true, "note": "規模は大きいが縮小。保険・共済など身近な手段と並べ、設備投資型（課税の繰延）の位置づけを先に説明する", "note_state": "案", "guard": [], "seg_main": "SEG00:1.00", "type_main": "", "seg_set": false, "cls": "重点", "st": "2", "state": "", "reason": ""}, {"id": "S02", "name": "資産運用・投資", "size": 7161, "judge": "拡大", "cagr": 0.122, "own": 0, "comp": 0.0, "paths": 59, "opps": [{"id": "S02-O2", "type": "O2", "size": 7161, "apt": {"SEM": "△", "SEO": "◎", "AIO": "○", "SNS・Display": "△", "LP・LPO": "○", "商品企画": "－"}, "fit": "高（情報を足せば応えられる）", "adds": [], "seg": "SEG00"}, {"id": "S02-O3", "type": "O3", "size": 7161, "apt": {"SEM": "◎", "SEO": "○", "AIO": "○", "SNS・Display": "○", "LP・LPO": "◎", "商品企画": "－"}, "fit": "高（差別化の候補あり）", "adds": [], "seg": "SEG00"}], "weapons": [{"w": "想定の収益と受け取り方", "c": "設備投資として得られる想定の収益（利回り）がわかる", "k": "同質", "cond": "S02_K1"}, {"w": "想定の収益と受け取り方", "c": "収益を受け取る期間と受け取り方がわかる", "k": "同質", "cond": "S02_K2"}, {"w": "リスクと否認への備え", "c": "主なリスク（収益の変動・稼働・電力など）を示している", "k": "差別化の候補", "cond": "S02_K3"}], "adds": [], "mamoru": 3, "sugu": 1, "kakunin": 0, "kadai": 0, "diff": ["主なリスク（収益の変動・稼働・電力など）を示している"], "blank": 0, "kadai_mark": [], "kadai_must": [], "rec": "重点", "why": "検索数が上位・伸びが拡大", "direct": 745, "caution": "120%は想定でシミュレーション、保証しないと同じ視界に書く。「安定した利回り」「確実」とは書かない。金融商品と同じに見える「利回り」の言い方を避ける", "newpage": false, "unknown": false, "strong": true, "strong_set": true, "note": "拡大。想定の収益（3年で120%）は保証しない点と変動の要因を必ず同じ文に書く", "note_state": "案", "guard": [], "seg_main": "SEG00:1.00", "type_main": "TYP01:0.76", "seg_set": false, "cls": "重点", "st": "3", "state": "", "reason": ""}, {"id": "S03", "name": "GPU・AIデータセンター", "size": 4165, "judge": "拡大", "cagr": 0.437, "own": 0, "comp": 0.039, "paths": 76, "opps": [{"id": "S03-O3", "type": "O3", "size": 4165, "apt": {"SEM": "◎", "SEO": "○", "AIO": "○", "SNS・Display": "○", "LP・LPO": "◎", "商品企画": "－"}, "fit": "高（差別化の候補あり）", "adds": [], "seg": "SEG00"}, {"id": "S03-O4", "type": "O4", "size": 4165, "apt": {"SEM": "○", "SEO": "－", "AIO": "－", "SNS・Display": "○", "LP・LPO": "◎", "商品企画": "－"}, "fit": "中（同質・一部）", "adds": [], "seg": "SEG00"}, {"id": "S03-O5", "type": "O5", "size": 4165, "apt": {"SEM": "－", "SEO": "－", "AIO": "－", "SNS・Display": "－", "LP・LPO": "－", "商品企画": "◎"}, "fit": "低（商品では応えられない）", "adds": [], "seg": "SEG00"}], "weapons": [{"w": "GPUの用途と需要の背景", "c": "GPUサーバーの用途と需要の背景を示している", "k": "同質", "cond": "S03_K1"}, {"w": "リスクと否認への備え", "c": "節税の手段として使うときの対象条件と注意点（繰延・実態の要件）を示している", "k": "差別化の候補", "cond": "S03_K4"}, {"w": "3年無償保証", "c": "初めてでも試しやすい（返金・返品保証、お試し、解約・回数の縛りなし）", "k": "差別化の候補", "cond": "S03_O"}], "adds": [], "mamoru": 4, "sugu": 1, "kakunin": 1, "kadai": 1, "diff": ["節税の手段として使うときの対象条件と注意点（繰延・実態の要件）を示している", "初めてでも試しやすい（返金・返品保証、お試し、解約・回数の縛りなし）"], "blank": 1, "kadai_mark": [], "kadai_must": [], "rec": "商品課題", "why": "今の商品では応えられない条件がある：選ばれている実績・第三者の裏付け（レビュー・受賞・認証・掲載など）がある", "direct": 4165, "caution": "要件を満たさない場合は適用されないことを明記。税務調査で「否認されない」とは書かない", "newpage": false, "unknown": false, "strong": true, "strong_set": true, "note": "最も伸びている（3年で年44%）。実績・第三者の裏付けがどの社にもなく商品課題。機種・仕様は自社が不明（保留）", "note_state": "案", "guard": [], "seg_main": "SEG00:1.00", "type_main": "", "seg_set": false, "cls": "商品課題", "st": "", "state": "", "reason": ""}, {"id": "S06", "name": "即時償却", "size": 3759, "judge": "拡大", "cagr": 0.052, "own": 0, "comp": 0.0, "paths": 277, "opps": [{"id": "S06-O2", "type": "O2", "size": 3759, "apt": {"SEM": "△", "SEO": "◎", "AIO": "○", "SNS・Display": "△", "LP・LPO": "○（新しいページ）", "商品企画": "－"}, "fit": "高（情報を足せば応えられる）", "adds": [], "seg": "SEG00"}, {"id": "S06-O3", "type": "O3", "size": 3759, "apt": {"SEM": "◎", "SEO": "○", "AIO": "○", "SNS・Display": "○", "LP・LPO": "◎", "商品企画": "－"}, "fit": "高（差別化の候補あり）", "adds": [], "seg": "SEG00"}], "weapons": [{"w": "課税の繰延の正直な説明", "c": "課税の繰延になる点・翌年以降の影響・赤字の年に効果がない点を示している", "k": "共通の空白", "cond": "S06_K3"}, {"w": "制度の中身と対象の要件", "c": "即時償却に必要な制度と設備の条件を示している", "k": "差別化の候補", "cond": "S06_K2"}, {"w": "税理士法人の申請支援", "c": "経営力向上計画の申請を支援してくれる", "k": "差別化の候補", "cond": "S06_K4"}], "adds": [], "mamoru": 3, "sugu": 1, "kakunin": 0, "kadai": 0, "diff": ["即時償却に必要な制度と設備の条件を示している", "経営力向上計画の申請を支援してくれる"], "blank": 1, "kadai_mark": [], "kadai_must": [], "rec": "重点", "why": "・伸びが拡大", "guard": [{"c": "即時償却（初年度に取得価額の全額を損金）の対象になる", "k": "同質", "cond": "S06_K1"}], "direct": 43, "caution": "「申請実績」は件数・期間の根拠を確かめてから出す。認定・適用を約束する表現にしない／即時償却は全社が出す出場条件。要件を満たした場合に限ると明記し、繰延であることも添える", "newpage": true, "unknown": false, "strong": true, "strong_set": true, "note": "拡大。繰延になる点・赤字の年に効果がない点を正直に示し、税理士法人の申請支援で差を出す", "note_state": "案", "seg_main": "SEG00:1.00", "type_main": "TYP01:0.34", "seg_set": false, "cls": "重点", "st": "4", "state": "", "reason": ""}, {"id": "S07", "name": "申請・手続き", "size": 3122, "judge": "拡大", "cagr": 0.007, "own": 0, "comp": 0.0, "paths": 75, "opps": [{"id": "S07-O2", "type": "O2", "size": 3122, "apt": {"SEM": "△", "SEO": "◎", "AIO": "○", "SNS・Display": "△", "LP・LPO": "○", "商品企画": "－"}, "fit": "高（情報を足せば応えられる）", "adds": [], "seg": "SEG00"}, {"id": "S07-O3", "type": "O3", "size": 3122, "apt": {"SEM": "◎", "SEO": "○", "AIO": "○", "SNS・Display": "○", "LP・LPO": "◎", "商品企画": "－"}, "fit": "高（差別化の候補あり）", "adds": [], "seg": "SEG00"}, {"id": "S07-O4", "type": "O4", "size": 3122, "apt": {"SEM": "○", "SEO": "－", "AIO": "－", "SNS・Display": "○", "LP・LPO": "◎", "商品企画": "－"}, "fit": "中（同質・一部）", "adds": [], "seg": "SEG00"}, {"id": "S07-O5", "type": "O5", "size": 3122, "apt": {"SEM": "－", "SEO": "－", "AIO": "－", "SNS・Display": "－", "LP・LPO": "－", "商品企画": "◎"}, "fit": "低（商品では応えられない）", "adds": [], "seg": "SEG00"}], "weapons": [{"w": "税理士法人の申請支援", "c": "経営力向上計画の申請を支援してくれる", "k": "差別化の候補", "cond": "S07_K1"}, {"w": "3年無償保証", "c": "初めてでも試しやすい（返金・返品保証、お試し、解約・回数の縛りなし）", "k": "差別化の候補", "cond": "S07_O"}], "adds": [], "mamoru": 2, "sugu": 2, "kakunin": 1, "kadai": 1, "diff": ["経営力向上計画の申請を支援してくれる", "初めてでも試しやすい（返金・返品保証、お試し、解約・回数の縛りなし）"], "blank": 1, "kadai_mark": [], "kadai_must": [], "rec": "商品課題", "why": "今の商品では応えられない条件がある：選ばれている実績・第三者の裏付け（レビュー・受賞・認証・掲載など）がある", "direct": 0, "caution": "保証は「稼働日から3年以内」「経年劣化による故障」に限る。収益・税務の保証ではない／認定の可否は審査次第で約束しない。申告・適用の判断は顧問税理士等に確認する旨を添える", "newpage": false, "unknown": false, "strong": false, "strong_set": true, "note": "申請支援はイオレだけの強み。ただし実績・裏付けがなく商品課題。適用期限・日程は自社が不明（保留）", "note_state": "案", "guard": [], "seg_main": "SEG00:1.00", "type_main": "TYP01:1.00", "seg_set": false, "cls": "商品課題", "st": "", "state": "", "reason": ""}, {"id": "C02", "name": "中小企業", "size": 2016, "judge": "縮小", "cagr": -0.129, "own": 0, "comp": 0.0, "paths": 27, "opps": [{"id": "C02-O3", "type": "O3", "size": 2016, "apt": {"SEM": "◎", "SEO": "○", "AIO": "○", "SNS・Display": "○", "LP・LPO": "◎", "商品企画": "－"}, "fit": "高（差別化の候補あり）", "adds": [], "seg": "SEG00"}], "weapons": [{"w": "制度の中身と対象の要件", "c": "中小企業の要件など、自社が対象かを見分ける材料を示している", "k": "差別化の候補", "cond": "C02_K1"}, {"w": "即時償却か税額控除かを選べる", "c": "特別償却（即時償却）と税額控除から選べる", "k": "差別化の候補", "cond": "C02_K2"}, {"w": "制度の中身と対象の要件", "c": "事前の手続きの有無と時期を示している", "k": "差別化の候補", "cond": "C02_K3"}], "adds": [], "mamoru": 3, "sugu": 0, "kakunin": 0, "kadai": 0, "diff": ["中小企業の要件など、自社が対象かを見分ける材料を示している", "特別償却（即時償却）と税額控除から選べる", "事前の手続きの有無と時期を示している"], "blank": 0, "kadai_mark": [], "kadai_must": [], "rec": "維持", "why": "規模が小さく伸びも縮小・並み。今のLPで受けている条件を守る", "direct": 0, "caution": "税額控除の率は資本金の条件を併記。特別償却の他の制度と混同しない／要件の詳細は公募要領に従う旨を添える。中小企業者等の定義は出典を示す", "newpage": false, "unknown": false, "strong": false, "strong_set": true, "note": "縮小。対象かを見分ける要件と、購入前に手続きが要る点を示す", "note_state": "案", "guard": [], "seg_main": "SEG00:1.00", "type_main": "TYP01:0.67", "seg_set": false, "cls": "維持", "st": "", "state": "", "reason": ""}, {"id": "S08", "name": "その他の選び方", "size": 1892, "judge": "拡大", "cagr": 0.141, "own": 0, "comp": 0.0, "paths": 109, "opps": [{"id": "S08-O2", "type": "O2", "size": 1892, "apt": {"SEM": "△", "SEO": "◎", "AIO": "○", "SNS・Display": "△", "LP・LPO": "○（新しいページ）", "商品企画": "－"}, "fit": "高（情報を足せば応えられる）", "adds": [], "seg": "SEG00"}, {"id": "S08-O3", "type": "O3", "size": 1892, "apt": {"SEM": "◎", "SEO": "○", "AIO": "○", "SNS・Display": "○", "LP・LPO": "◎", "商品企画": "－"}, "fit": "高（差別化の候補あり）", "adds": [], "seg": "SEG00"}], "weapons": [{"w": "誰も示していない情報", "c": "制度の類型（A類型・B類型など）の違いを示している", "k": "共通の空白", "cond": "S08_K3"}, {"w": "即時償却か税額控除かを選べる", "c": "即時償却と税額控除から選べる", "k": "差別化の候補", "cond": "S08_K1"}, {"w": "即時償却か税額控除かを選べる", "c": "税額控除・特別償却・即時償却の違いと選び方を示している", "k": "差別化の候補", "cond": "S08_K2"}], "adds": [], "mamoru": 2, "sugu": 1, "kakunin": 0, "kadai": 0, "diff": ["即時償却と税額控除から選べる", "税額控除・特別償却・即時償却の違いと選び方を示している"], "blank": 1, "kadai_mark": [], "kadai_must": [], "rec": "重点", "why": "・伸びが拡大", "direct": 86, "caution": "どちらが有利かは個別の状況で変わるので断定しない。類型（A・B類型など）は今のLPに記載がないので書かない／税額控除の率は資本金の条件を併記", "newpage": true, "unknown": false, "strong": false, "strong_set": true, "note": "拡大。税額控除・特別償却・即時償却の違いと類型の説明で、どの社も示していない空白を取る", "note_state": "案", "guard": [], "seg_main": "SEG00:1.00", "type_main": "TYP01:0.86", "seg_set": false, "cls": "重点", "st": "5", "state": "", "reason": ""}, {"id": "C03", "name": "その他の悩み", "size": 1385, "judge": "カテゴリ並み", "cagr": -0.075, "own": 0, "comp": 0.0, "paths": 270, "opps": [{"id": "C03-O2", "type": "O2", "size": 1385, "apt": {"SEM": "△", "SEO": "◎", "AIO": "○", "SNS・Display": "△", "LP・LPO": "○（新しいページ）", "商品企画": "－"}, "fit": "高（情報を足せば応えられる）", "adds": [], "seg": "SEG00"}, {"id": "C03-O1", "type": "O1", "size": 1266, "apt": {"SEM": "△", "SEO": "◎", "AIO": "◎", "SNS・Display": "○", "LP・LPO": "－", "商品企画": "－"}, "fit": "中（解決手段の情報で応える。商品の差は別）", "adds": [], "seg": "SEG00"}, {"id": "C03-O3", "type": "O3", "size": 119, "apt": {"SEM": "◎", "SEO": "○", "AIO": "○", "SNS・Display": "○", "LP・LPO": "◎", "商品企画": "－"}, "fit": "高（差別化の候補あり）", "adds": [], "seg": "SEG00"}], "weapons": [{"w": "課税の繰延の正直な説明", "c": "課税の繰延と本当の節税の違いを示している", "k": "共通の空白", "cond": "C03_K4"}, {"w": "リスクと否認への備え", "c": "否認されやすい点と確かめるべき要件を示している", "k": "差別化の候補", "cond": "C03_K3"}], "adds": [], "mamoru": 2, "sugu": 1, "kakunin": 1, "kadai": 0, "diff": ["否認されやすい点と確かめるべき要件を示している"], "blank": 1, "kadai_mark": [], "kadai_must": [], "rec": "維持", "why": "規模が小さく伸びも縮小・並み。今のLPで受けている条件を守る", "direct": 119, "caution": "即時償却で税額が消えると読める表現にしない。翌年以降の課税にも触れる", "newpage": true, "unknown": false, "strong": true, "strong_set": true, "note": "決算前の駆け込みと否認の不安。デメリット・リスクを先に示す。決算に間に合う時期は自社が不明（保留）", "note_state": "案", "guard": [], "seg_main": "SEG00:1.00", "type_main": "TYP01:0.05", "seg_set": false, "cls": "維持", "st": "", "state": "", "reason": ""}, {"id": "C04", "name": "一人社長・マイクロ法人", "size": 588, "judge": "カテゴリ並み", "cagr": -0.027, "own": null, "comp": null, "paths": null, "opps": [], "weapons": [], "adds": [], "mamoru": null, "sugu": null, "kakunin": null, "kadai": null, "diff": [], "blank": 0, "rec": "保留", "why": "照合していない（工程05の対象外）", "direct": null, "caution": "", "newpage": false, "unknown": false, "strong": false, "strong_set": true, "note": "照合していない。投資信託などの運用の話が多く、ターゲットから遠い（P4で見送り）", "note_state": "案", "guard": [], "kadai_mark": [], "seg_main": "SEG00:1.00", "type_main": "", "seg_set": false, "cls": "保留", "st": "", "state": "", "reason": ""}, {"id": "C05", "name": "個人事業主", "size": 461, "judge": "カテゴリ並み", "cagr": -0.058, "own": 0, "comp": 0.0, "paths": 24, "opps": [{"id": "C05-O2", "type": "O2", "size": 461, "apt": {"SEM": "△", "SEO": "◎", "AIO": "○", "SNS・Display": "△", "LP・LPO": "○（新しいページ）", "商品企画": "－"}, "fit": "高（情報を足せば応えられる）", "adds": [], "seg": "SEG00"}, {"id": "C05-O3", "type": "O3", "size": 461, "apt": {"SEM": "◎", "SEO": "○", "AIO": "○", "SNS・Display": "○", "LP・LPO": "◎", "商品企画": "－"}, "fit": "中（同質・一部）", "adds": [], "seg": "SEG00"}], "weapons": [{"w": "誰も示していない情報", "c": "少額減価償却資産の特例と即時償却の違いを示している", "k": "共通の空白", "cond": "C05_K2"}, {"w": "個人事業主も使える", "c": "個人事業主も使える", "k": "同質", "cond": "C05_K1"}], "adds": [], "mamoru": 1, "sugu": 2, "kakunin": 0, "kadai": 0, "diff": [], "blank": 1, "kadai_mark": [], "kadai_must": [], "rec": "維持", "why": "規模が小さく伸びも縮小・並み。今のLPで受けている条件を守る", "direct": 0, "caution": "少額減価償却資産の特例と経営強化税制は別の制度と明記して混同しない。個人事業主の適用は公募要領の要件を満たす場合に限る", "newpage": true, "unknown": false, "strong": false, "strong_set": true, "note": "小さい。少額特例との違いが共通の空白", "note_state": "案", "guard": [], "seg_main": "SEG00:1.00", "type_main": "TYP01:0.16", "seg_set": false, "cls": "維持", "st": "", "state": "", "reason": ""}, {"id": "S01", "name": "カテゴリ全般", "size": 431, "judge": "縮小", "cagr": -0.165, "own": 0, "comp": 0.083, "paths": 12, "opps": [], "weapons": [], "adds": [], "mamoru": null, "sugu": null, "kakunin": null, "kadai": null, "diff": [], "blank": 0, "rec": "保留", "why": "照合していない（工程05の対象外）", "direct": null, "caution": "", "newpage": false, "unknown": false, "strong": false, "strong_set": true, "note": "照合していない（P4で見送り）", "note_state": "案", "guard": [], "kadai_mark": [], "seg_main": "SEG00:1.00", "type_main": "", "seg_set": false, "cls": "保留", "st": "", "state": "", "reason": ""}, {"id": "C06", "name": "医療法人・公益法人など", "size": 215, "judge": "拡大", "cagr": 0.017, "own": null, "comp": null, "paths": null, "opps": [], "weapons": [], "adds": [], "mamoru": null, "sugu": null, "kakunin": null, "kadai": null, "diff": [], "blank": 0, "rec": "保留", "why": "照合していない（工程05の対象外）", "direct": null, "caution": "", "newpage": false, "unknown": false, "strong": false, "strong_set": true, "note": "照合していない。ターゲット外の可能性（P4で見送り）", "note_state": "案", "guard": [], "kadai_mark": [], "seg_main": "SEG00:1.00", "type_main": "", "seg_set": false, "cls": "保留", "st": "", "state": "", "reason": ""}, {"id": "S04", "name": "リース", "size": 79, "judge": "縮小", "cagr": -0.134, "own": 0, "comp": 0.333, "paths": 3, "opps": [], "weapons": [], "adds": [], "mamoru": null, "sugu": null, "kakunin": null, "kadai": null, "diff": [], "blank": 0, "rec": "保留", "why": "照合していない（工程05の対象外）", "direct": null, "caution": "", "newpage": false, "unknown": false, "strong": false, "strong_set": true, "note": "照合していない。小さい（P4で見送り）", "note_state": "案", "guard": [], "kadai_mark": [], "seg_main": "SEG00:1.00", "type_main": "TYP01:1.00", "seg_set": false, "cls": "保留", "st": "", "state": "", "reason": ""}], "strategies": [{"no": "1", "name": "優遇税制（経営強化税制・投資促進税制など）の戦略（仮）", "themes": ["S05"]}, {"no": "2", "name": "節税の手段を探す（全般）の戦略（仮）", "themes": ["C01"]}, {"no": "3", "name": "資産運用・投資の戦略（仮）", "themes": ["S02"]}, {"no": "4", "name": "即時償却の戦略（仮）", "themes": ["S06"]}, {"no": "5", "name": "その他の選び方の戦略（仮）", "themes": ["S08"]}], "weapons": ["制度の中身と対象の要件", "即時償却か税額控除かを選べる", "税理士法人の申請支援", "課税の繰延の正直な説明", "リスクと否認への備え", "3年無償保証", "想定の収益と受け取り方", "GPUの用途と需要の背景", "個人事業主も使える", "誰も示していない情報"], "winfo": {"制度の中身と対象の要件": {"words": "中小企業経営強化税制／中小企業 優遇税制／ブリーフ06：制度の中身と対象・要件を知りたい", "state": "案", "note": "使える優遇税制の名前と中身、対象になる会社・設備の要件、事前の手続きを制度名を出して示す"}, "即時償却か税額控除かを選べる": {"words": "即時償却 税額控除／ブリーフ06：税額控除・特別償却・一括償却の違い", "state": "案", "note": "要件を満たせば即時償却と税額控除のどちらかを選べ、違いと選び方を示す"}, "税理士法人の申請支援": {"words": "経営力向上計画 申請／ブリーフ06：申請の方法・書類・期限を知りたい", "state": "案", "note": "提携税理士法人が経営力向上計画の認定申請とスケジュール管理を支援する"}, "課税の繰延の正直な説明": {"words": "gpuサーバー節税 デメリット／ブリーフ06：即時償却のメリットと注意点", "state": "案", "note": "課税の繰延になる点、翌年以降の影響、赤字の年に効果がない点を先に示す"}, "リスクと否認への備え": {"words": "gpuサーバー節税 デメリット／ブリーフ07：否認や落とし穴がないか確かめたい", "state": "案", "note": "収益の変動・稼働などのリスク、否認されやすい点と確かめる要件、税務調査への対応を示す"}, "3年無償保証": {"words": "gpuサーバー 節税／ブリーフ06：デメリット・リスクを確かめたい", "state": "案", "note": "稼働日から3年以内の経年劣化の故障を無償で保証する"}, "想定の収益と受け取り方": {"words": "gpuサーバー 投資／ブリーフ06：データセンター投資とは", "state": "案", "note": "想定の収益（保証しない）と受け取る期間・受け取り方を示す"}, "GPUの用途と需要の背景": {"words": "gpuサーバー／ブリーフ06：GPUサーバーとは・日本のAIデータセンターの動向", "state": "案", "note": "GPUサーバーの用途とAIデータセンターの需要の背景を示す"}, "個人事業主も使える": {"words": "即時償却 個人事業主／ブリーフ06：個人事業主でも即時償却を使えるか", "state": "案", "note": "個人事業主も制度を使える"}, "誰も示していない情報": {"words": "減価償却 個人事業主／ブリーフ06：制度の類型（A類型・B類型）", "state": "案", "note": "どの社も示していない情報（少額特例との違い・制度の類型など）"}}, "product": [{"theme_id": "S03", "テーマ": "GPU・AIデータセンター", "テーマの区分": "商品課題", "条件ID": "S03_P", "条件": "続けたときの1日あたりの価格が手ごろ（他社との相対比較）", "種類": "価格", "比較の区分": "弱み", "基本フローの分類": "すぐ打てる", "商品課題（弱み）": "○", "施策機会（O5）": "S03-O5", "理由": "競合が自社より上（比較の区分＝弱み・種類＝価格）。訴求・後押しでは解決しない", "区分": "不明"}, {"theme_id": "S03", "テーマ": "GPU・AIデータセンター", "テーマの区分": "商品課題", "条件ID": "S03_R", "条件": "選ばれている実績・第三者の裏付け（レビュー・受賞・認証・掲載など）がある", "種類": "実績", "比較の区分": "共通の空白", "基本フローの分類": "商品課題", "商品課題（弱み）": "", "施策機会（O5）": "S03-O5", "理由": "今の商品では応えられない（基本フローの分類＝商品課題）", "区分": "不明"}, {"theme_id": "S03", "テーマ": "GPU・AIデータセンター", "テーマの区分": "商品課題", "条件ID": "S03_K3", "条件": "購入価格がわかる", "種類": "商品", "比較の区分": "弱み", "基本フローの分類": "守る", "商品課題（弱み）": "○", "施策機会（O5）": "S03-O5", "理由": "競合が自社より上（比較の区分＝弱み・種類＝商品）。訴求・後押しでは解決しない", "区分": "不明"}, {"theme_id": "S07", "テーマ": "申請・手続き", "テーマの区分": "商品課題", "条件ID": "S07_P", "条件": "続けたときの1日あたりの価格が手ごろ（他社との相対比較）", "種類": "価格", "比較の区分": "弱み", "基本フローの分類": "すぐ打てる", "商品課題（弱み）": "○", "施策機会（O5）": "S07-O5", "理由": "競合が自社より上（比較の区分＝弱み・種類＝価格）。訴求・後押しでは解決しない", "区分": "不明"}, {"theme_id": "S07", "テーマ": "申請・手続き", "テーマの区分": "商品課題", "条件ID": "S07_R", "条件": "選ばれている実績・第三者の裏付け（レビュー・受賞・認証・掲載など）がある", "種類": "実績", "比較の区分": "共通の空白", "基本フローの分類": "商品課題", "商品課題（弱み）": "", "施策機会（O5）": "S07-O5", "理由": "今の商品では応えられない（基本フローの分類＝商品課題）", "区分": "不明"}], "product_file": "商品企画_イオレGPUサーバー_20261202.tsv", "weapon_common": ["誰も示していない情報", "実績・第三者の裏付け"], "assign": [], "say": [], "notes": [], "low": 0.1, "lowp": "10%", "cond_max": 7, "add_rows": [], "canceled": [], "warnings": ["④ strategies_*.tsv がない。重点テーマを1つずつ仮の戦略にした（束ね方は人が決める）"], "log": [], "lead": "需要の中心は「優遇税制」「節税の手段」の一般語で、指名は小さい。重点のテーマで制度の中身・選び方・申請支援を武器にし、GPU・申請は商品課題（実績・裏付け）を事業側に返す。", "headline": "制度を知りたい人に、制度の中身と選び方で応える", "rule_text": "照合した10テーマのうち、検索数の上位30%（3テーマ）か伸びが「拡大」で、今の商品で応えられるものを重点にしています。商品で応えられない条件があれば商品課題、照合していなければ保留です。", "v2": true, "segments": [{"id": "SEG00", "layer": "セグメント", "name": "即時償却を求める法人（共通）", "share": "1", "under": ""}, {"id": "TYP01", "layer": "タイプ", "name": "制度の中身で選ぶ", "share": "0.0188", "under": "○"}]};
+const COL = {重点:'var(--rose)',維持:'var(--lilac)',商品課題:'var(--amber)',保留:'var(--grey)',見送り:'var(--sub)'};
+const CLASSES = ['重点','維持','商品課題','保留','見送り'];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = n => n == null ? '－' : Number(n).toLocaleString('ja-JP');
+const pct = (x,d=1) => x == null ? '未計測' : (x*100).toFixed(d) + '%';
+const KEY = D.key;
+const rec = () => ({
+  cls: Object.fromEntries(D.themes.map(t => [t.id, t.cls])),
+  st: Object.fromEntries(D.themes.map(t => [t.id, (D.strategies.find(s => s.themes.includes(t.id)) || {}).no || ''])),
+  names: Object.fromEntries(D.strategies.map(s => [s.no, s.name])),
+  order: Object.fromEntries(D.strategies.map(s => [s.no, s.no]))
+});
+let S = rec();
+try { const v = JSON.parse(localStorage.getItem(KEY)); if (v && v.cls) S = v; } catch(e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} };
+const R = rec();
+const growth = t => (t.cagr - D.all_cagr) * 100;
+
+function figs(){
+  const foc = D.themes.filter(t => S.cls[t.id] === '重点');
+  const sz = foc.reduce((a,t) => a + t.size, 0), all = D.themes.reduce((a,t) => a + t.size, 0);
+  const nst = new Set(foc.map(t => S.st[t.id]).filter(Boolean)).size;
+  const unk = foc.filter(t => t.unknown).length;
+  const changed = D.themes.filter(t => S.cls[t.id] !== R.cls[t.id] || S.st[t.id] !== R.st[t.id]).length;
+  document.getElementById('figs').innerHTML = [
+    [fmt(sz), `重点テーマの月間検索数（全体の${(sz/all*100).toFixed(0)}%）`],
+    [`${foc.length}テーマ`, `重点（${nst}つの戦略）`],
+    [`${unk}テーマ`, '重点のうち価格が未確定'],
+    [`${changed}か所`, D.decided ? '決めた案から変えたところ' : '推奨案から変えたところ']
+  ].map(([b,s]) => `<div class="fg"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+  const nf = foc.length, ttl = document.getElementById('ttl');
+  ttl.textContent = changed ? `重点${nf}テーマ・${nst}つの戦略に変更中。${D.decided ? '決めた案' : '推奨案'}から${changed}か所を変えています` : (D.headline || `重点${nf}テーマを${nst}つの戦略に束ねる案。区分と束ね方を決めてください`);
+  document.getElementById('key').innerHTML = CLASSES.map(c => `<div><i style="background:${COL[c]}"></i>${c}<em>${D.themes.filter(t => S.cls[t.id] === c).length}</em></div>`).join('');
+}
+
+const svg = document.getElementById('svg');
+function draw(){
+  const box = document.getElementById('map'), W = box.clientWidth, H = box.clientHeight;
+  const m = {l:58, r:24, t:24, b:46};
+  const xs = D.themes.map(growth), lo = Math.min(-16, Math.floor(Math.min(...xs)/4)*4), hi = Math.max(16, Math.ceil(Math.max(...xs)/4)*4);
+  const X = v => m.l + (v - lo) / (hi - lo) * (W - m.l - m.r);
+  const ymin = 100, ymax = 1e6, Y = v => H - m.b - (Math.log10(Math.max(v,ymin)) - 2) / 4 * (H - m.t - m.b);
+  const small = W < 520;
+  let g = '';
+  [100,1000,10000,100000,1000000].forEach(v => { g += `<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="var(--sub)">${v>=10000? (v/10000)+'万' : fmt(v)}</text>`; });
+  g += `<line x1="${X(0)}" x2="${X(0)}" y1="${m.t}" y2="${H-m.b}" stroke="var(--sub)" stroke-dasharray="4 4"/>`;
+  g += `<text x="${X(0)+6}" y="${m.t+12}" font-size="12" fill="var(--sub)">カテゴリ並み</text>`;
+  for (let v = lo; v <= hi; v += small ? 8 : 4) g += `<text x="${X(v)}" y="${H-m.b+18}" text-anchor="middle" font-size="12" fill="var(--sub)">${v>0?'+':''}${v}pt</text>`;
+  g += `<text x="${(m.l+W-m.r)/2}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--sub)">カテゴリ全体と比べた伸び（年平均成長率の差）</text>`;
+  const pts = D.themes.map(t => ({t, x:X(growth(t)), y:Y(t.size), r: 6 + Math.sqrt(t.size)/40})).sort((a,b) => b.r - a.r);
+  const placed = [];
+  pts.forEach(p => {
+    const c = S.cls[p.t.id];
+    g += `<circle class="b" cx="${p.x}" cy="${p.y}" r="${p.r}" fill="${COL[c]}" fill-opacity="${c==='重点'?0.85:0.55}" stroke="var(--bg)" stroke-width="1.5"><title>${esc(p.t.name)}：${fmt(p.t.size)}</title></circle>`;
+  });
+  pts.slice().sort((a,b) => a.y - b.y).forEach(p => {
+    if (small && S.cls[p.t.id] !== '重点' && p.t.size < 2000) return;
+    let ly = p.y + 4, lx = p.x + p.r + 5, anchor = 'start';
+    if (lx + 90 > W - m.r) { lx = p.x - p.r - 5; anchor = 'end'; }
+    while (placed.some(q => Math.abs(q.y - ly) < 15 && Math.abs(q.x - lx) < 110)) ly += 15;
+    placed.push({x:lx, y:ly});
+    const nm = p.t.name.replace(/（.*）/,'');
+    g += `<text x="${lx}" y="${ly}" text-anchor="${anchor}" font-size="13" font-weight="${S.cls[p.t.id]==='重点'?700:400}" fill="var(--ink)">${esc(nm)}</text>`;
+  });
+  svg.innerHTML = g;
+}
+const ro = new ResizeObserver(draw); ro.observe(document.getElementById('map'));
+
+function table(){
+  const nos = D.strategies.map(s => s.no);
+  const tb = document.querySelector('#tbl tbody');
+  tb.innerHTML = D.themes.map(t => {
+    const tot = (t.mamoru||0)+(t.sugu||0)+(t.kakunin||0)+(t.kadai||0);
+    const bar = tot ? `<div class="bar" title="守る${t.mamoru}・すぐ打てる${t.sugu}・要確認${t.kakunin}・商品課題${t.kadai}">${[['mamoru','var(--lilac)'],['sugu','var(--rose)'],['kakunin','var(--grey)'],['kadai','var(--amber)']].map(([k,c]) => `<span style="width:${t[k]/D.cond_max*100}%;background:${c}"></span>`).join('')}</div>` : '<span class="small">照合なし</span>';
+    const diff = (t.diff||[]).map(x => `<span class="tag w">${esc(x)}</span>`).join('') + (t.blank ? `<span class="tag">共通の空白${t.blank}</span>` : '');
+    const changed = S.cls[t.id] !== R.cls[t.id] || S.st[t.id] !== R.st[t.id];
+    const stSel = S.cls[t.id] === '重点' ? `<select id="st-${t.id}" data-t="${t.id}" class="sst" aria-label="${esc(t.name)}の戦略">${nos.map(n => `<option value="${n}" ${S.st[t.id]===n?'selected':''}>戦略${n}</option>`).join('')}</select>` : '<span class="small">－</span>';
+    return `<tr class="${changed?'chg':''}"><td data-l="テーマ"><b>${esc(t.name)}</b><div class="small">${esc(t.note || t.why)}${t.note && t.note_state==='案' ? '<span class="tag">案</span>' : ''}</div></td>
+      <td class="n" data-l="月間検索数">${fmt(t.size)}</td>
+      <td class="n" data-l="伸び">${esc(t.judge)}<div class="small">${(t.cagr*100).toFixed(1)}%/年</div></td>
+      <td data-l="照合の条件">${bar}</td>
+      <td class="dif" data-l="差別化・空白">${diff || '<span class="small">－</span>'}</td>
+      <td class="n" data-l="競合だけに届く">${pct(t.comp)}</td>
+      <td class="cau" data-l="表現の注意">${t.strong ? '<span class="tag" style="color:var(--rose)">強い</span>' : (t.caution ? '<span class="tag">あり</span>' : '－')}${t.strong_set && t.note_state==='案' ? '<span class="tag">案</span>' : ''}<div class="small">${esc((t.caution||'').slice(0,34))}${(t.caution||'').length>34?'…':''}</div></td>
+      <td data-l="推奨"><span class="tag" style="border:1px solid ${COL[t.rec]}">${esc(t.rec)}</span>${(t.adds||[]).map(a => `<span class="tag">追加 ${esc(a)}</span>`).join('')}</td>
+      <td data-l="区分"><select id="cls-${t.id}" data-t="${t.id}" class="scls" aria-label="${esc(t.name)}の区分">${CLASSES.map(c => `<option ${S.cls[t.id]===c?'selected':''}>${c}</option>`).join('')}</select></td>
+      <td data-l="戦略">${stSel}</td></tr>`;
+  }).join('');
+}
+
+const SYM = ['－','△','○','◎'], rank = v => String(v).startsWith('◎')?3:String(v).startsWith('○')?2:String(v).startsWith('△')?1:0;
+const CH = [['SEM','検索広告'],['SEO','SEO'],['AIO','生成AI'],['SNS・Display','SNS'],['LP・LPO','LP'],['商品企画','商品企画']];
+function strats(){
+  const box = document.getElementById('strats');
+  const groups = D.strategies.map(s => ({...s, ts: D.themes.filter(t => S.cls[t.id]==='重点' && S.st[t.id]===s.no)}));
+  box.innerHTML = groups.sort((a,b) => S.order[a.no] - S.order[b.no]).map(s => {
+    if (!s.ts.length) return `<div class="st"><header><span class="no">${s.no}</span><b>戦略${s.no}</b></header><div class="empty">重点のテーマが割り当てられていません。使わない戦略として扱います。</div></div>`;
+    const size = s.ts.reduce((a,t) => a+t.size, 0), direct = s.ts.reduce((a,t) => a+(t.direct||0), 0);
+    const ops = s.ts.flatMap(t => t.opps.filter(o => o.type !== 'O5' && o.size >= t.size*D.low));
+    const ready = s.ts.some(t => t.opps.some(o => o.type==='O3' && o.size >= t.size*0.5 && !String(o.apt['LP・LPO']).includes('新しいページ')));
+    const flags = [
+      ready ? ['ok','今のLPで始められる'] : ['ng','新しい情報ページから始める'],
+      ready && s.ts.some(t => t.newpage) ? ['ng','情報ページも要る'] : null,
+      s.ts.some(t => t.unknown) ? ['ng','価格の確認待ち'] : null,
+      s.ts.some(t => t.strong) ? ['ng','表現の注意が強い'] : ['ok','表現の注意は軽い'],
+      s.ts.some(t => (t.diff||[]).length) ? ['ok','差別化の候補あり'] : null
+    ].filter(Boolean);
+    const ch = CH.map(([k,l]) => { const r = Math.max(0, ...ops.map(o => rank(o.apt[k]))); return `<span>${l}<b>${SYM[r]}</b></span>`; }).join('');
+    const types = [...new Set(ops.map(o => o.type))].sort().join('・');
+    return `<div class="st"><header><span class="no">${s.no}</span><input type="text" id="nm-${s.no}" data-s="${s.no}" class="snm" value="${esc(S.names[s.no])}" aria-label="戦略${s.no}の名前"></header>
+      <div><span class="big">${fmt(size)}</span> <span class="small">月間検索数（うち商品・ブランドの語 ${fmt(direct)}）</span></div>
+      <div>${s.ts.map(t => `<span class="tag w">${esc(t.name)}</span>`).join('')}</div>
+      <div class="flags">${flags.map(([c,l]) => `<span class="fl ${c}">${esc(l)}</span>`).join('')}</div>
+      <div class="small">主な施策機会の型：${esc(types)}（${ops.length}件・テーマ規模の${D.lowp}以上）</div>
+      <div class="ch">${ch}</div>
+      <div class="row"><label for="od-${s.no}" class="small">取り組む順番</label><select id="od-${s.no}" data-s="${s.no}" class="sod">${D.strategies.map((_,i) => `<option value="${i+1}" ${String(S.order[s.no])===String(i+1)?'selected':''}>${i+1}番目</option>`).join('')}</select></div></div>`;
+  }).join('');
+}
+
+function tsv(){
+  const head = ['theme_id','テーマ','区分','戦略番号','戦略名','順番','推奨区分','推奨から変更','理由','状態'].concat(['主なセグメント','タイプ']);
+  const rows = D.themes.map(t => { const z = S.cls[t.id]==='重点' ? S.st[t.id] : ''; const same = S.cls[t.id]===R.cls[t.id]&&S.st[t.id]===R.st[t.id]&&D.decided; return [t.id, t.name, S.cls[t.id], z, z ? S.names[z] : '', z ? S.order[z] : '', t.rec, (S.cls[t.id]!==t.rec) ? 'はい' : '', same ? (t.reason||'') : '', same ? (t.state||'') : '案'].concat([t.seg_main||'', t.type_main||'']); });
+  document.getElementById('tsv').textContent = [head, ...rows].map(r => r.join('\t')).join('\n');
+}
+
+
+let AX = 'weapon';
+try { AX = localStorage.getItem(KEY+'-ax') || 'weapon'; } catch(e) {}
+const STAGES = [['O1','解決手段の認知'],['O2','理解・不安の解消'],['O3','比較で選ばれる'],['O4','購入の後押し'],['O5','商品の改善']];
+const WEAP = D.weapons;
+const COMMON = D.weapon_common;
+const wsub = w => { const i = (D.winfo||{})[w]; if (!i) return COMMON.includes(w) ? '' : '<div class="small">weapons.tsv にない</div>'; return `<div class="small">消費者の言葉：${i.words ? esc(i.words) : '<span style="color:var(--rose)">未記入</span>'}</div>${i.state==='案' ? '<span class="tag">案</span>' : ''}`; };
+const sameOnly = w => D.themes.every(t => (t.weapons||[]).filter(x => x.w===w).every(x => x.k==='同質'));
+function axes(){
+  document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.ax === AX)));
+  const live = D.strategies.filter(s => D.themes.some(t => S.cls[t.id]==='重点' && S.st[t.id]===s.no)).sort((a,b) => S.order[a.no]-S.order[b.no]);
+  const tsOf = no => D.themes.filter(t => S.cls[t.id]==='重点' && S.st[t.id]===no);
+  const off = D.themes.filter(t => S.cls[t.id] !== '重点');
+  const head = `<thead><tr><th></th>${live.map(s => `<th>戦略${s.no}<div class="small">${esc(S.names[s.no])}</div></th>`).join('')}<th>重点外のテーマ</th></tr></thead>`;
+  const F = [];
+  let rows = '', note = '';
+  if (AX === 'seg') {
+    note = '行＝主なセグメント×タイプの組（判断の結果の「主なセグメント」「タイプ」、空なら属性表の値）。セル＝その組を主に狙うテーマ。同じ組が2つ以上の戦略にあれば重なり。';
+    const ids = v => String(v||'').split(/[／\/]/).map(x => x.split(':')[0].trim()).filter(Boolean);
+    const combos = t => { const ss = ids(t.seg_main); const ys = ids(t.type_main); return (ss.length ? ss : ['SEG00']).flatMap(a => (ys.length ? ys : ['']).map(y => a + '|' + y)); };
+    const nm = id => { const g = (D.segments||[]).find(x => x.id === id); return g && g.name ? `${id} ${g.name}` : id; };
+    const keys = [...new Set(D.themes.flatMap(combos))];
+    keys.forEach(k => {
+      const [sg, ty] = k.split('|'); const lab = `${nm(sg)}×${ty ? nm(ty) : 'タイプなし'}`;
+      const cells = live.map(s => tsOf(s.no).filter(t => combos(t).includes(k)));
+      const offs = off.filter(t => combos(t).includes(k));
+      const used = cells.filter(c => c.length).length;
+      rows += `<tr><th>${esc(nm(sg))}<div class="small">${ty ? esc(nm(ty)) : 'タイプなし'}</div></th>${cells.map(c => `<td class="cell ${c.length && used>1 ? 'hit' : ''}">${c.map(t => `<div>${esc(t.name)}</div>`).join('') || '<span class="small">－</span>'}</td>`).join('')}<td class="cell">${offs.map(t => `<div class="small">${esc(t.name)}</div>`).join('') || '<span class="small">－</span>'}</td></tr>`;
+      if (used > 1) F.push(`<b>重なり</b>　${esc(lab)}を${used}つの戦略で狙っています（${cells.flatMap(c => c.map(t => t.name)).map(esc).join('・')}）。言い方をそろえるか、どちらかを主にしてください。`);
+    });
+    const unset = live.flatMap(s => tsOf(s.no)).filter(t => !t.seg_set);
+    if (unset.length) F.push(`<b>未確定</b>　${unset.map(t => esc(t.name)).join('・')}の主なセグメント・タイプは属性表の値（案）です。判断の結果のTSVで確かめてください。`);
+  } else if (AX === 'theme') {
+    note = '今の束ね方そのもの。各戦略に入れたテーマと月間検索数。';
+    rows = `<tr><th>テーマ</th>${live.map(s => `<td class="cell">${tsOf(s.no).map(t => `<div>${esc(t.name)} <span class="small">${fmt(t.size)}</span></div>`).join('')}</td>`).join('')}<td class="cell">${off.map(t => `<div class="small">${esc(t.name)}（${esc(S.cls[t.id])}）</div>`).join('')}</td></tr>`;
+    F.push(`重点の${live.length}つの戦略に、${D.themes.filter(t => S.cls[t.id]==='重点').length}テーマが入っています。武器・段階の表示で、重なりと抜けを確かめてください。`);
+  } else if (AX === 'weapon') {
+    note = '行＝照合で自社が応えている条件（差別化の候補・同質）と、どの社も示していない情報。セル＝その武器を持つテーマ。';
+    WEAP.forEach(w => {
+      const cells = live.map(s => tsOf(s.no).filter(t => (t.weapons||[]).some(x => x.w===w)));
+      const offs = off.filter(t => (t.weapons||[]).some(x => x.w===w));
+      const used = cells.filter(c => c.length).length;
+      rows += `<tr><th>${esc(w)}${wsub(w)}</th>${cells.map(c => `<td class="cell ${c.length && used>1 && !COMMON.includes(w) ? 'hit' : ''}">${c.map(t => `<div>${esc(t.name)}</div>`).join('') || '<span class="small">－</span>'}</td>`).join('')}<td class="cell ${offs.length && !used ? 'gap' : ''}">${offs.map(t => `<div class="small">${esc(t.name)}</div>`).join('') || '<span class="small">－</span>'}</td></tr>`;
+      if (used > 1 && !COMMON.includes(w)) F.push(`<b>重なり</b>　「${esc(w)}」を${used}つの戦略で使っています（${cells.flatMap(c => c.map(t => t.name)).map(esc).join('・')}）。訴求の言い方をそろえるか、どちらかを主にしてください。`);
+      if (!used && offs.length && !sameOnly(w)) F.push(`<b>使っていない武器</b>　「${esc(w)}」は重点外のテーマ（${offs.map(t => esc(t.name)).join('・')}）にしかありません。重点の戦略で使えないか確かめてください。`);
+    });
+    { const G = t => (t.guard||[]); const gs = live.map(s => tsOf(s.no).filter(t => G(t).length)); const go = off.filter(t => G(t).length);
+      if (gs.some(c => c.length) || go.length) rows += `<tr><th>守る（出場条件）<div class="small">必須の条件。武器・重なりに入れない</div></th>${gs.map(c => `<td class="cell">${c.map(t => `<div>${esc(t.name)}<div class="small">${G(t).map(g => esc(g.c)).join('・')}</div></div>`).join('') || '<span class="small">－</span>'}</td>`).join('')}<td class="cell">${go.map(t => `<div class="small">${esc(t.name)}：${G(t).map(g => esc(g.c)).join('・')}</div>`).join('') || '<span class="small">－</span>'}</td></tr>`; }
+    const blank = live.map(s => tsOf(s.no).filter(t => (t.weapons||[]).some(x => x.w===COMMON[0])).length);
+    live.forEach((s,i) => { if (!blank[i] && !tsOf(s.no).some(t => (t.diff||[]).length)) F.push(`<b>武器なし</b>　戦略${s.no}のテーマには差別化の候補も共通の空白もありません。`); });
+  } else {
+    note = `行＝工程06の変化の型。セル＝主な施策機会（テーマ規模の${D.lowp}以上と、判断4で割り当てたもの）の月間検索数。施策機会どうしでKWが重なるため、足し合わせない。`;
+    STAGES.forEach(([k,l]) => {
+      const cells = live.map(s => tsOf(s.no).flatMap(t => t.opps.filter(o => o.type===k && (o.size >= t.size*D.low || inA(o)))));
+      const offs = off.flatMap(t => t.opps.filter(o => o.type===k && o.size >= t.size*D.low).map(o => ({...o, t})));
+      const n = cells.filter(c => c.length).length;
+      rows += `<tr><th>${k} ${esc(l)}</th>${cells.map(c => `<td class="cell ${c.length ? 'hit' : (k!=='O5' ? '' : '')}">${c.map(o => `<div>${esc(o.id)} <span class="small">${fmt(o.size)}</span></div>`).join('') || '<span class="small">－</span>'}</td>`).join('')}<td class="cell">${offs.map(o => `<div class="small">${esc(o.id)} ${fmt(o.size)}</div>`).join('') || '<span class="small">－</span>'}</td></tr>`;
+      if (k!=='O5' && n === 1) F.push(`<b>偏り</b>　${k} ${esc(l)}は戦略${live[cells.findIndex(c => c.length)].no}だけが担っています。ほかの戦略の人が比較・購入に進んだときの受け皿を、その戦略に任せてよいか確かめてください。`);
+      if (k!=='O5' && n === 0) F.push(`<b>抜け</b>　${k} ${esc(l)}を担う戦略がありません。`);
+      if (k==='O5' && offs.length) F.push(`<b>商品の改善</b>　${offs.map(o => esc(o.t.name)).join('・')}は商品で応えられない条件があり、戦略の外で商品企画に回しています。`);
+    });
+  }
+  document.getElementById('axnote').textContent = note;
+  document.getElementById('mx').innerHTML = head + '<tbody>' + rows + '</tbody>';
+  document.getElementById('fnd').innerHTML = F.length ? F.map(x => `<div>${x}</div>`).join('') : '<div>重なりや抜けは見つかりませんでした。</div>';
+}
+document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => { AX = b.dataset.ax; try { localStorage.setItem(KEY+'-ax', AX); } catch(e) {} axes(); }));
+
+const inA = o => (D.assign||[]).some(a => a.opp === o.id);
+function asg(){
+  const A = (D.assign||[]).filter(a => S.cls[a.theme]==='重点' && S.st[a.theme]===a.no);
+  const head = `<thead><tr><th>戦略</th><th>施策機会</th><th>変化の型</th><th>月間検索数</th>${CH.map(([k,l]) => `<th>${l}</th>`).join('')}<th>遷移先</th><th>入れた理由</th></tr></thead>`;
+  const lab = v => v.startsWith('◎') ? '◎主' : v.startsWith('○') ? '○補助' : v.startsWith('△') ? '△候補' : '－';
+  const body = A.map(a => `<tr><td data-l="戦略">戦略${a.no}</td><td data-l="施策機会">${esc(a.opp)}<div class="small">${esc((D.themes.find(t => t.id===a.theme)||{}).name)}</div></td><td data-l="変化の型">${esc(a.type)}</td><td data-l="月間検索数">${fmt(a.size)}</td>${CH.map(([k,l]) => `<td data-l="${l}">${lab(a.ch[k]||'－')}</td>`).join('')}<td data-l="遷移先">${esc(a.dest)}</td><td data-l="入れた理由" class="small">${esc(a.why)}${a.say ? `<div>言い方：${esc(a.say)}</div>` : ''}${(a.adds||[]).map(x => `<span class="tag">追加 ${esc(x)}</span>`).join('')}</td></tr>`).join('');
+  document.getElementById('asg').innerHTML = head + '<tbody>' + body + '</tbody>';
+  const N = [];
+  (D.say||[]).forEach(w => N.push(`<b>言い方（戦略${esc(w.no)}${w.weapon ? '・' + esc(w.weapon) : ''}${(w.targets||[]).length ? '・' + (w.targets||[]).map(esc).join('・') : ''}）</b>　${esc(w.text)}<span class="tag">追加 ${esc(w.add_id)}</span><div class="small">消費者の言葉：${w.words ? esc(w.words) : '<span style="color:var(--rose)">未記入</span>'}</div>`));
+  (D.notes||[]).forEach(x => N.push(x));
+  if (!(D.assign||[]).length) N.push('<b>割当なし</b>　まだ strategy_channel_*.tsv を作っていません。区分と束ね方を決めたら assign.py で作ります。');
+  if ((D.assign||[]).length !== A.length) N.push('<b>試している内容</b>　区分・束ね方を変えたため、割当は決めた内容のうち今も重点の行だけを出しています。割当の作り直しは assign.py で行います。');
+  document.getElementById('asgnote').innerHTML = N.map(x => `<div>${x}</div>`).join('');
+}
+function addt(){
+  const rows = D.add_rows||[];
+  document.getElementById('addt').innerHTML = rows.length ? `<thead><tr><th>add_id</th><th>種類</th><th>対象</th><th>効く先</th><th>内容</th><th>出典・日付</th><th>使う施策</th></tr></thead><tbody>${rows.map(r => `<tr><td data-l="add_id"><b>${esc(r.add_id)}</b></td><td data-l="種類">${esc(r.kind_name)}</td><td data-l="対象">${esc(r.targets.join('・'))}</td><td data-l="効く先">${esc(r.effects.join('・'))}</td><td data-l="内容">${esc(r.text)}</td><td data-l="出典・日付" class="small">${esc(r.src)}<div>${esc(r.date)}</div></td><td data-l="使う施策" class="small">${esc(r.channels.join('／') || '－')}</td></tr>`).join('')}</tbody>` : '<tbody><tr><td>追加データはまだありません。</td></tr></tbody>';
+  const W = D.warnings||[];
+  document.getElementById('warn').innerHTML = (W.length ? W.map(w => `<div><b>警告</b>　${esc(w)}</div>`) : ['<div>追加データの警告はありません。</div>']).join('') + ((D.canceled||[]).length ? `<div><b>取消</b>　${esc(D.canceled.join('・'))}</div>` : '');
+  const L = D.log||[];
+  document.getElementById('logt').innerHTML = L.length ? `<thead><tr>${L[0].map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${L.slice(1).map(r => `<tr>${r.map((c,i) => `<td data-l="${esc(L[0][i])}" class="${i===4?'small':''}">${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody>` : '<tbody><tr><td>判断のログはまだありません。</td></tr></tbody>';
+}
+function pdt(){
+  const P = D.product||[];
+  document.getElementById('pfile').textContent = D.product_file ? `ファイル：${D.product_file}` : '';
+  document.getElementById('pdt').innerHTML = P.length ? `<thead><tr><th>テーマ</th><th>条件</th><th>区分</th><th>種類</th><th>比較の区分</th><th>分類</th><th style="white-space:nowrap">弱み</th><th>理由</th></tr></thead><tbody>${P.map(r => `<tr><td data-l="テーマ"><b>${esc(r['テーマ'])}</b><div class="small">${esc(r['theme_id'])}・今の区分 ${esc(r['テーマの区分'])}${r['施策機会（O5）'] ? '・' + esc(r['施策機会（O5）']) : ''}</div></td><td data-l="条件">${esc(r['条件'])}<div class="small">${esc(r['条件ID'])}</div></td><td data-l="区分">${esc(r['区分']||'不明')}</td><td data-l="種類">${esc(r['種類'])}</td><td data-l="比較の区分">${esc(r['比較の区分'])}</td><td data-l="分類">${esc(r['基本フローの分類'])}</td><td data-l="弱み">${esc(r['商品課題（弱み）']||'－')}</td><td data-l="理由" class="small">${esc(r['理由'])}</td></tr>`).join('')}</tbody>` : '<tbody><tr><td>商品企画に渡す条件はありません。</td></tr></tbody>';
+}
+function all(){ figs(); draw(); table(); strats(); axes(); asg(); tsv(); save(); }
+document.addEventListener('change', e => {
+  const el = e.target;
+  if (el.classList.contains('scls')) { S.cls[el.dataset.t] = el.value; if (el.value==='重点' && !S.st[el.dataset.t]) S.st[el.dataset.t] = D.strategies[0].no; }
+  else if (el.classList.contains('sst')) S.st[el.dataset.t] = el.value;
+  else if (el.classList.contains('sod')) S.order[el.dataset.s] = Number(el.value);
+  else return;
+  all();
+});
+document.addEventListener('input', e => { if (e.target.classList.contains('snm')) { S.names[e.target.dataset.s] = e.target.value; tsv(); figs(); axes(); save(); } });
+document.getElementById('reset').addEventListener('click', () => { S = rec(); all(); document.getElementById('msg').textContent = D.decided ? '決めた案に戻しました' : '推奨案に戻しました'; });
+document.getElementById('copy').addEventListener('click', async () => {
+  const m = document.getElementById('msg');
+  try { await navigator.clipboard.writeText(document.getElementById('tsv').textContent); m.textContent = 'コピーしました'; }
+  catch(e) { m.textContent = 'コピーできませんでした。下の枠を選択してコピーしてください'; }
+});
+document.getElementById('src').textContent = `元データ：${D.src.p2}／${D.src.p3}／${D.src.p4}（抜き出し ${D.base}${D.strategies_file ? '・判断 ' + D.strategies_file : ''}${D.channel_file ? '・割当 ' + D.channel_file : ''}）。検索数はGoogleの概数で、購入者数や売上ではありません。判定・推奨はすべて案です。kit ${D.kit}。`;
+document.getElementById('lead').textContent = D.lead;
+document.getElementById('rule').textContent = D.rule_text;
+document.querySelectorAll('.lowp').forEach(e => e.textContent = D.lowp);
+addt();
+pdt();
+all();
+}
+</script>
+</body>
+</html>
