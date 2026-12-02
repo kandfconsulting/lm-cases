@@ -1,0 +1,74 @@
+{
+  "type": "flex",
+  "altText": "経営強化税制、自社は対象？",
+  "contents": {
+    "type": "bubble",
+    "header": {
+      "type": "box",
+      "layout": "vertical",
+      "contents": [
+        {
+          "type": "text",
+          "text": "経営強化税制、自社は対象？",
+          "weight": "bold",
+          "size": "md",
+          "wrap": true
+        }
+      ]
+    },
+    "body": {
+      "type": "box",
+      "layout": "vertical",
+      "contents": [
+        {
+          "type": "text",
+          "text": "中小企業経営強化税制は、経済産業省（中小企業庁）所管の認定制度です。",
+          "wrap": true,
+          "size": "sm",
+          "color": "#333333",
+          "margin": "md"
+        },
+        {
+          "type": "text",
+          "text": "要件を満たし、経営力向上計画の認定等を受けると、即時償却か税額控除のどちらかを選べます。",
+          "wrap": true,
+          "size": "sm",
+          "color": "#333333",
+          "margin": "md"
+        },
+        {
+          "type": "text",
+          "text": "・即時償却：設備の取得価額の全額を、その事業年度の損金に算入",
+          "wrap": true,
+          "size": "sm",
+          "color": "#333333",
+          "margin": "md"
+        },
+        {
+          "type": "text",
+          "text": "・税額控除：取得価額の10%（資本金3,000万円超の法人は7%）",
+          "wrap": true,
+          "size": "sm",
+          "color": "#333333",
+          "margin": "md"
+        },
+        {
+          "type": "text",
+          "text": "適用には5つの要件がすべて必要です：中小企業者等／対象設備／取得時期と事業供用／指定事業／経営力向上計画の認定等",
+          "wrap": true,
+          "size": "sm",
+          "color": "#333333",
+          "margin": "md"
+        },
+        {
+          "type": "text",
+          "text": "※購入だけで自動的に適用されるものではありません。適用の可否は顧問税理士等にご確認ください。",
+          "wrap": true,
+          "size": "xs",
+          "color": "#888888",
+          "margin": "md"
+        }
+      ]
+    }
+  }
+}

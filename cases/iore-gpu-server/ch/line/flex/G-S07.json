@@ -1,0 +1,82 @@
+{
+  "type": "flex",
+  "altText": "経営力向上計画の申請の流れ",
+  "contents": {
+    "type": "bubble",
+    "header": {
+      "type": "box",
+      "layout": "vertical",
+      "contents": [
+        {
+          "type": "text",
+          "text": "経営力向上計画の申請の流れ",
+          "weight": "bold",
+          "size": "md",
+          "wrap": true
+        }
+      ]
+    },
+    "body": {
+      "type": "box",
+      "layout": "vertical",
+      "contents": [
+        {
+          "type": "text",
+          "text": "申請は、おおまかに次の順番で進みます。",
+          "wrap": true,
+          "size": "sm",
+          "color": "#333333",
+          "margin": "md"
+        },
+        {
+          "type": "text",
+          "text": "① 設備が要件に合うかを確かめる（工業会などの証明書が要る場合があります）",
+          "wrap": true,
+          "size": "sm",
+          "color": "#333333",
+          "margin": "md"
+        },
+        {
+          "type": "text",
+          "text": "② 経営力向上計画を作り、申請する（電子申請ではGビズIDを使います）",
+          "wrap": true,
+          "size": "sm",
+          "color": "#333333",
+          "margin": "md"
+        },
+        {
+          "type": "text",
+          "text": "③ 認定を受け、設備を取得して事業に使い始める",
+          "wrap": true,
+          "size": "sm",
+          "color": "#333333",
+          "margin": "md"
+        },
+        {
+          "type": "text",
+          "text": "④ 決算・申告で税制の適用を受ける",
+          "wrap": true,
+          "size": "sm",
+          "color": "#333333",
+          "margin": "md"
+        },
+        {
+          "type": "text",
+          "text": "※設備の取得と認定の順番、間に合う日程は状況によって変わります。顧問税理士等と早めにご確認ください。",
+          "wrap": true,
+          "size": "xs",
+          "color": "#888888",
+          "margin": "md"
+        },
+        {
+          "type": "text",
+          "text": "※イオレでは、提携税理士法人と連携して、認定申請の手続きとスケジュール管理をサポートしています。",
+          "wrap": true,
+          "size": "xs",
+          "color": "#888888",
+          "margin": "md"
+        }
+      ]
+    }
+  }
+}

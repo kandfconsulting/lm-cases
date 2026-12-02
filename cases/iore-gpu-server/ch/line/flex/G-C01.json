@@ -1,0 +1,74 @@
+{
+  "type": "flex",
+  "altText": "節税の手段を種類で整理",
+  "contents": {
+    "type": "bubble",
+    "header": {
+      "type": "box",
+      "layout": "vertical",
+      "contents": [
+        {
+          "type": "text",
+          "text": "節税の手段を種類で整理",
+          "weight": "bold",
+          "size": "md",
+          "wrap": true
+        }
+      ]
+    },
+    "body": {
+      "type": "box",
+      "layout": "vertical",
+      "contents": [
+        {
+          "type": "text",
+          "text": "法人の節税の手段は、お金の動き方で性格が分かれます。",
+          "wrap": true,
+          "size": "sm",
+          "color": "#333333",
+          "margin": "md"
+        },
+        {
+          "type": "text",
+          "text": "・お金が出ていくもの：経費の支出など（手元の資金は減る）",
+          "wrap": true,
+          "size": "sm",
+          "color": "#333333",
+          "margin": "md"
+        },
+        {
+          "type": "text",
+          "text": "・資産として残るもの：設備投資など（資産が手元に残る）",
+          "wrap": true,
+          "size": "sm",
+          "color": "#333333",
+          "margin": "md"
+        },
+        {
+          "type": "text",
+          "text": "・税額から差し引くもの：税額控除（要件を満たす場合）",
+          "wrap": true,
+          "size": "sm",
+          "color": "#333333",
+          "margin": "md"
+        },
+        {
+          "type": "text",
+          "text": "設備投資と即時償却を組み合わせると、費用を前倒しにできます。ただし翌年以降の償却がなくなるため、課税の繰延であり、税額そのものが減るわけではありません。",
+          "wrap": true,
+          "size": "sm",
+          "color": "#333333",
+          "margin": "md"
+        },
+        {
+          "type": "text",
+          "text": "※どの手段が向くかは、利益の規模と時期によって変わります。顧問税理士等にご相談ください。",
+          "wrap": true,
+          "size": "xs",
+          "color": "#888888",
+          "margin": "md"
+        }
+      ]
+    }
+  }
+}

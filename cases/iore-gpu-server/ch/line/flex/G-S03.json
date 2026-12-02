@@ -1,0 +1,74 @@
+{
+  "type": "flex",
+  "altText": "GPUサーバーの仕組みと注意点",
+  "contents": {
+    "type": "bubble",
+    "header": {
+      "type": "box",
+      "layout": "vertical",
+      "contents": [
+        {
+          "type": "text",
+          "text": "GPUサーバーの仕組みと注意点",
+          "weight": "bold",
+          "size": "md",
+          "wrap": true
+        }
+      ]
+    },
+    "body": {
+      "type": "box",
+      "layout": "vertical",
+      "contents": [
+        {
+          "type": "text",
+          "text": "・何に使う？：画像認識・自然言語処理・自動運転など、AIの計算に使われるサーバーです",
+          "wrap": true,
+          "size": "sm",
+          "color": "#333333",
+          "margin": "md"
+        },
+        {
+          "type": "text",
+          "text": "・どう収益になる？：提携データセンターに設置し、パートナー企業がAI関連企業へ計算力を販売。利用料が毎月還元されます",
+          "wrap": true,
+          "size": "sm",
+          "color": "#333333",
+          "margin": "md"
+        },
+        {
+          "type": "text",
+          "text": "・注意点：収益と売却価格は保証されません（稼働状況・需要・電力費などで変動）",
+          "wrap": true,
+          "size": "sm",
+          "color": "#333333",
+          "margin": "md"
+        },
+        {
+          "type": "text",
+          "text": "・税制：要件を満たし経営力向上計画の認定等を受けた場合に限り、即時償却か税額控除を選べます",
+          "wrap": true,
+          "size": "sm",
+          "color": "#333333",
+          "margin": "md"
+        },
+        {
+          "type": "text",
+          "text": "・税務調査：購入証明書と稼働実績証明書を提出でき、現物の確認もできます",
+          "wrap": true,
+          "size": "sm",
+          "color": "#333333",
+          "margin": "md"
+        },
+        {
+          "type": "text",
+          "text": "※即時償却は課税の繰延で、税額そのものが減るわけではありません。",
+          "wrap": true,
+          "size": "xs",
+          "color": "#888888",
+          "margin": "md"
+        }
+      ]
+    }
+  }
+}

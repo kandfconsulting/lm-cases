@@ -1,0 +1,66 @@
+{
+  "type": "flex",
+  "altText": "即時償却の条件と翌年への影響",
+  "contents": {
+    "type": "bubble",
+    "header": {
+      "type": "box",
+      "layout": "vertical",
+      "contents": [
+        {
+          "type": "text",
+          "text": "即時償却の条件と翌年への影響",
+          "weight": "bold",
+          "size": "md",
+          "wrap": true
+        }
+      ]
+    },
+    "body": {
+      "type": "box",
+      "layout": "vertical",
+      "contents": [
+        {
+          "type": "text",
+          "text": "・即時償却とは：設備の取得価額の全額を、その事業年度の損金に算入する方法",
+          "wrap": true,
+          "size": "sm",
+          "color": "#333333",
+          "margin": "md"
+        },
+        {
+          "type": "text",
+          "text": "・使える条件：中小企業経営強化税制の要件を満たし、経営力向上計画の認定等を受けること",
+          "wrap": true,
+          "size": "sm",
+          "color": "#333333",
+          "margin": "md"
+        },
+        {
+          "type": "text",
+          "text": "・翌年以降への影響：初年度に全額を費用にした分、翌年以降は償却できる額がありません（課税の繰延）",
+          "wrap": true,
+          "size": "sm",
+          "color": "#333333",
+          "margin": "md"
+        },
+        {
+          "type": "text",
+          "text": "・赤字の年：利益が出ていない年に即時償却をしても、その年の法人税の負担は減りません",
+          "wrap": true,
+          "size": "sm",
+          "color": "#333333",
+          "margin": "md"
+        },
+        {
+          "type": "text",
+          "text": "※税額そのものが減るわけではありません。利益の見通しとあわせて、顧問税理士等にご確認ください。",
+          "wrap": true,
+          "size": "xs",
+          "color": "#888888",
+          "margin": "md"
+        }
+      ]
+    }
+  }
+}
