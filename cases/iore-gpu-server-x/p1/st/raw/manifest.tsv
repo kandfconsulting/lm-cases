@@ -1,0 +1,17 @@
+種類	段階	起点	ファイル
+intent	S2	全KW	intent_finder_keyword_list_20261202T022643Z_cc58bdea.json
+intent	S2	全KW	intent_finder_keyword_list_20261202T022656Z_9a493eaa.json
+kwinfo	S2	todo_01.json	keyword_info_20261202T022936Z_d064fa96.json
+path	S3	中小企業経営強化税制	path_finder_20261202T023743Z_a61eabbe.json
+path	S3	法人節税対策	path_finder_20261202T023752Z_a03c6fba.json
+path	S3	即時償却	path_finder_20261202T023805Z_4d0f29e1.json
+path	S3	法人節税	path_finder_20261202T023814Z_8c8bbbf1.json
+path	S3	経営力向上計画 即時償却	path_finder_20261202T023825Z_6d0642c0.json
+path	S3	gpuサーバー 節税	path_finder_20261202T023834Z_ab6a0c40.json
+path	S3	gpuサーバー節税 デメリット	path_finder_20261202T023842Z_9aabc727.json
+path	S3	決算対策 節税	path_finder_20261202T023850Z_0b8077d0.json
+path	S3	法人 節税 最強	path_finder_20261202T023859Z_2624d89a.json
+path	S3	イオレ データ センター	path_finder_20261202T023906Z_165958b6.json
+kwinfo	S3	todo_01.json	keyword_info_20261202T024019Z_eb6fdf1e.json
+intent	S3	gpuサーバー／中小企業投資促進税制／節税対策／節税 スキーム	intent_finder_keyword_list_20261202T024231Z_505b2250.json
+kwinfo	S3	todo_01.json	keyword_info_20261202T024252Z_f2aac007.json
