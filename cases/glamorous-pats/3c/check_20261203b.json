@@ -1,0 +1,70 @@
+{
+ "results": [
+  {
+   "scope": "both",
+   "ok": true,
+   "level": "error",
+   "message": "すべての行がIDを持つ"
+  },
+  {
+   "scope": "both",
+   "ok": true,
+   "level": "error",
+   "message": "参照しているIDがすべて元データにある"
+  },
+  {
+   "scope": "both",
+   "ok": true,
+   "level": "error",
+   "message": "数字がすべて元データ（特徴・検索データ）と一致"
+  },
+  {
+   "scope": "both",
+   "ok": true,
+   "level": "error",
+   "message": "表現の制約の注記が付いている"
+  },
+  {
+   "scope": "persona",
+   "ok": true,
+   "level": "error",
+   "message": "除外ルールどおり（表示2人）"
+  },
+  {
+   "scope": "c3",
+   "ok": true,
+   "level": "error",
+   "message": "外した判断基準を表示していない"
+  },
+  {
+   "scope": "c3",
+   "ok": true,
+   "level": "warn",
+   "message": "勝ちの軸がどれかのペルソナの訴求で使われている"
+  },
+  {
+   "scope": "both",
+   "ok": true,
+   "level": "warn",
+   "message": "直接競合がペルソナに出てくる"
+  },
+  {
+   "scope": "persona",
+   "ok": true,
+   "level": "warn",
+   "message": "主な離脱理由に、訴求か商品の課題で答えている"
+  },
+  {
+   "scope": "persona",
+   "ok": false,
+   "level": "warn",
+   "message": "主な離脱理由に答える事実がない（商品の課題）：P2"
+  },
+  {
+   "scope": "persona",
+   "ok": true,
+   "level": "warn",
+   "message": "主な離脱理由が重なっていない"
+  }
+ ]
+}

@@ -1,0 +1,1608 @@
+{
+ "project": "glamorous-pats",
+ "category": "compression-leggings",
+ "category_name": "着圧レギンス",
+ "date": "2026-12-03",
+ "lps": [
+  {
+   "id": "L01",
+   "brand": "グラマラスパッツ（自社）",
+   "page": "グラマラスパッツ 特設LP",
+   "url": "https://ybl-store.net/lp?u=pnaitr",
+   "page_type": "特設LP",
+   "shot": "captures/glamorous-pats/20261127/own_lp.png",
+   "x_range": [
+    456,
+    1464
+   ],
+   "parts": [
+    {
+     "no": 1,
+     "y": [
+      0,
+      1880
+     ],
+     "fv": "○",
+     "display": "開いている",
+     "part_type": "メインビジュアル",
+     "consumer": [
+      "オールインワン"
+     ],
+     "unconfirmed": [
+      "補整力",
+      "履き心地",
+      "痩せ見え",
+      "シェイプ"
+     ],
+     "elements": [
+      "E01",
+      "E02",
+      "E07"
+     ],
+     "expressions": [
+      "X01",
+      "X02",
+      "X11"
+     ],
+     "heading": "オールインワンの補整力×履き心地",
+     "body": "シリーズ累計720万枚突破・楽天ジャンル賞・楽天215冠・Qoo10 AWARDS。待望のリニューアル8つのNEW SPEC。履いた瞬間痩せ見え。気になる悩みをまとめてシェイプ",
+     "image_text": "",
+     "source": "画像",
+     "evidence": "※着用中の着圧による補整作用によるものであり、持続的な補整作用を保証するものではありません",
+     "note": "",
+     "themes": "C01／C03／C07"
+    },
+    {
+     "no": 2,
+     "y": [
+      1880,
+      2420
+     ],
+     "fv": "一部",
+     "display": "開いている",
+     "part_type": "購入導線・フッター",
+     "consumer": [],
+     "unconfirmed": [],
+     "elements": [
+      "E09",
+      "E11"
+     ],
+     "expressions": [
+      "X10",
+      "X11"
+     ],
+     "heading": "グレードアップしたグラマラスパッツを今すぐ購入する",
+     "body": "まとめ買いで最大2着無料（5着+2着セット）",
+     "image_text": "",
+     "source": "画像",
+     "evidence": "",
+     "note": "",
+     "themes": ""
+    },
+    {
+     "no": 3,
+     "y": [
+      2440,
+      4380
+     ],
+     "fv": "",
+     "display": "開いている",
+     "part_type": "特長",
+     "consumer": [
+      "サイズ・破れ",
+      "サイズ",
+      "cica"
+     ],
+     "unconfirmed": [
+      "股部分",
+      "フィット感",
+      "黄金比設計の段階圧"
+     ],
+     "elements": [
+      "E06",
+      "E05",
+      "E07"
+     ],
+     "expressions": [
+      "X01",
+      "X11"
+     ],
+     "heading": "皆さまのお声から改良！“王道”オールインワン加圧インナーがリニューアル",
+     "body": "股部分を改良（破れにくい）／足首までフィット／2サイズ追加で全4サイズ／黄金比設計の段階圧／美容成分CICAを生地に配合",
+     "image_text": "",
+     "source": "画像",
+     "evidence": "※着用中の着圧による補整作用によるものであり、持続的な補整作用を保証するものではありません",
+     "note": "",
+     "themes": "C05／S06"
+    },
+    {
+     "no": 4,
+     "y": [
+      4380,
+      4960
+     ],
+     "fv": "",
+     "display": "開いている",
+     "part_type": "機能一覧",
+     "consumer": [
+      "抗菌",
+      "防臭",
+      "吸水速乾",
+      "uvカット"
+     ],
+     "unconfirmed": [],
+     "elements": [
+      "E07"
+     ],
+     "expressions": [
+      "X01"
+     ],
+     "heading": "さらに嬉しい機能も追加！",
+     "body": "抗菌防臭加工／吸水速乾素材／UVカット99.9%・UPF50+",
+     "image_text": "",
+     "source": "画像",
+     "evidence": "",
+     "note": "",
+     "themes": "S05"
+    },
+    {
+     "no": 5,
+     "y": [
+      4960,
+      7250
+     ],
+     "fv": "",
+     "display": "開いている",
+     "part_type": "口コミ",
+     "consumer": [
+      "サイズ・破れ"
+     ],
+     "unconfirmed": [
+      "フィット感"
+     ],
+     "elements": [
+      "E03",
+      "E01"
+     ],
+     "expressions": [
+      "X01",
+      "X03",
+      "X11"
+     ],
+     "heading": "実際にユーザー様体験企画で大絶賛！",
+     "body": "リニューアル版が良いと回答した方100%。旧タイプより足首まで細く見える、破れやすく他社に変えたがまた使いたい",
+     "image_text": "",
+     "source": "画像",
+     "evidence": "自社調べ・2023/2/17-3/3・10名・旧グラマラスパッツと比較",
+     "note": "",
+     "themes": "C01"
+    },
+    {
+     "no": 6,
+     "y": [
+      7250,
+      9350
+     ],
+     "fv": "",
+     "display": "開いている",
+     "part_type": "商品選択ガイド",
+     "consumer": [
+      "サイズ",
+      "プラスサイズ"
+     ],
+     "unconfirmed": [],
+     "elements": [
+      "E14"
+     ],
+     "expressions": [
+      "X09"
+     ],
+     "heading": "あなたに合った着圧スパッツの選び方 SIZE CHART",
+     "body": "S-M〜プラスサイズの身長・ウエスト・ヒップ。身長・体重を入れるとおすすめのサイズが分かる",
+     "image_text": "",
+     "source": "画像",
+     "evidence": "",
+     "note": "",
+     "themes": "C05"
+    },
+    {
+     "no": 7,
+     "y": [
+      9350,
+      13300
+     ],
+     "fv": "",
+     "display": "開いている",
+     "part_type": "商品・価格カード",
+     "consumer": [
+      "価格"
+     ],
+     "unconfirmed": [],
+     "elements": [
+      "E09",
+      "E11"
+     ],
+     "expressions": [
+      "X01",
+      "X10"
+     ],
+     "heading": "セット購入で最大2着分が無料！",
+     "body": "8割以上が3枚SET。3着+1着無料 11,880円（税別）・1枚あたり2,970円／5着+2着無料 19,980円（税別）・1枚あたり2,854円。送料無料",
+     "image_text": "",
+     "source": "画像",
+     "evidence": "",
+     "note": "",
+     "themes": ""
+    },
+    {
+     "no": 8,
+     "y": [
+      13350,
+      14560
+     ],
+     "fv": "",
+     "display": "開いている",
+     "part_type": "商品・価格カード",
+     "consumer": [
+      "サイズ",
+      "サイズ・破れ"
+     ],
+     "unconfirmed": [],
+     "elements": [
+      "E12"
+     ],
+     "expressions": [
+      "X11"
+     ],
+     "heading": "安心の30日間サイズ交換保証付き",
+     "body": "到着から30日以内の未開封品は枚数に関係なくサイズ交換可。返送料はお客様負担",
+     "image_text": "",
+     "source": "両方",
+     "evidence": "",
+     "note": "",
+     "themes": "C05"
+    },
+    {
+     "no": 9,
+     "y": [
+      14560,
+      16950
+     ],
+     "fv": "",
+     "display": "開いている",
+     "part_type": "権威づけ",
+     "consumer": [],
+     "unconfirmed": [],
+     "elements": [
+      "E01",
+      "E02"
+     ],
+     "expressions": [
+      "X01",
+      "X02",
+      "X11"
+     ],
+     "heading": "シリーズ累計販売枚数720万0,000枚突破",
+     "body": "楽天デイリー1位・ジャンル賞、Qoo10累積金額順2位、Amazonベストセラー・おすすめ",
+     "image_text": "",
+     "source": "画像",
+     "evidence": "2025年11月時点。リニューアル前の商品も含む",
+     "note": "",
+     "themes": ""
+    },
+    {
+     "no": 10,
+     "y": [
+      17100,
+      18800
+     ],
+     "fv": "",
+     "display": "開いている",
+     "part_type": "権威づけ",
+     "consumer": [],
+     "unconfirmed": [
+      "ボディメイク"
+     ],
+     "elements": [
+      "E02",
+      "E04"
+     ],
+     "expressions": [
+      "X01",
+      "X02",
+      "X11"
+     ],
+     "heading": "美容分野の専門家100名が選ぶ着圧レギンス部門でNo.1",
+     "body": "ボディメイクに使いたい・脚がきれいに見える・コスパなど6項目で第1位",
+     "image_text": "",
+     "source": "画像",
+     "evidence": "ビューズ調べ・2021年5月・美容専門家100名・イメージ調査",
+     "note": "",
+     "themes": "C01"
+    },
+    {
+     "no": 11,
+     "y": [
+      18850,
+      21150
+     ],
+     "fv": "",
+     "display": "開いている",
+     "part_type": "権威づけ",
+     "consumer": [
+      "くびれ"
+     ],
+     "unconfirmed": [
+      "体型を変える"
+     ],
+     "elements": [
+      "E04"
+     ],
+     "expressions": [
+      "X02",
+      "X11"
+     ],
+     "heading": "体のことを熟知する専門トレーナーも推薦！体型を変える優れたスパッツです",
+     "body": "ストレッチ屋さん代表のコメント：履くだけでくびれから脚にかけて6個の機能",
+     "image_text": "",
+     "source": "画像",
+     "evidence": "※着用中の着圧による補整作用によるものであり、持続的な補整作用を保証するものではありません",
+     "note": "「体型を変える」に※の注記",
+     "themes": "C07／C01"
+    },
+    {
+     "no": 12,
+     "y": [
+      21550,
+      22950
+     ],
+     "fv": "",
+     "display": "開いている",
+     "part_type": "キャッチコピー",
+     "consumer": [
+      "下半身",
+      "お尻",
+      "ウエスト"
+     ],
+     "unconfirmed": [
+      "贅肉"
+     ],
+     "elements": [
+      "E07"
+     ],
+     "expressions": [
+      "X04",
+      "X01",
+      "X11"
+     ],
+     "heading": "引き締めたいと思う身体の悩みは？",
+     "body": "1位下半身の太さ31%／2位ブヨブヨな贅肉／3位垂れたお尻／4位ウエスト付近。解消に使っているのは着圧アイテム約60%",
+     "image_text": "",
+     "source": "画像",
+     "evidence": "自社調べ",
+     "note": "",
+     "themes": "C03／C07"
+    },
+    {
+     "no": 13,
+     "y": [
+      22950,
+      24560
+     ],
+     "fv": "",
+     "display": "開いている",
+     "part_type": "キャッチコピー",
+     "consumer": [],
+     "unconfirmed": [
+      "機能性インナー"
+     ],
+     "elements": [
+      "E16"
+     ],
+     "expressions": [],
+     "heading": "そんな悩みにアプローチするオススメの機能性インナーは グラマラスパッツ一択！",
+     "body": "",
+     "image_text": "",
+     "source": "画像",
+     "evidence": "",
+     "note": "",
+     "themes": ""
+    },
+    {
+     "no": 14,
+     "y": [
+      24600,
+      27000
+     ],
+     "fv": "",
+     "display": "開いている",
+     "part_type": "口コミ",
+     "consumer": [
+      "産後",
+      "プラスサイズ",
+      "寝る"
+     ],
+     "unconfirmed": [],
+     "elements": [
+      "E03"
+     ],
+     "expressions": [
+      "X03"
+     ],
+     "heading": "Instagramでの投稿数〇万件突破！",
+     "body": "産後から使っている／デニムの下に／宅トレ中に／太めな人ほどプラスサイズが嬉しい／寝る時も履いていられそう",
+     "image_text": "",
+     "source": "画像",
+     "evidence": "",
+     "note": "投稿数の数字は画像の演出で読めない",
+     "themes": "C06／C05／S03／S02"
+    },
+    {
+     "no": 15,
+     "y": [
+      27000,
+      28350
+     ],
+     "fv": "",
+     "display": "開いている",
+     "part_type": "口コミ",
+     "consumer": [
+      "在宅"
+     ],
+     "unconfirmed": [],
+     "elements": [
+      "E03"
+     ],
+     "expressions": [
+      "X03"
+     ],
+     "heading": "公式ECサイトでも高評価の口コミが盛りだくさん",
+     "body": "お風呂以外ずっと履いている／在宅勤務で太ってしまい、元に戻れるよう頑張る",
+     "image_text": "",
+     "source": "両方",
+     "evidence": "",
+     "note": "",
+     "themes": "C05"
+    },
+    {
+     "no": 16,
+     "y": [
+      28350,
+      29650
+     ],
+     "fv": "",
+     "display": "開いている",
+     "part_type": "権威づけ",
+     "consumer": [],
+     "unconfirmed": [],
+     "elements": [
+      "E02",
+      "E16"
+     ],
+     "expressions": [],
+     "heading": "展示会にも多数出展しております！",
+     "body": "Rakuten GirlsAward 2024・SAITAMA子育てフェスタ・恵比寿ガーデンプレイス",
+     "image_text": "",
+     "source": "画像",
+     "evidence": "",
+     "note": "",
+     "themes": ""
+    },
+    {
+     "no": 17,
+     "y": [
+      29650,
+      31500
+     ],
+     "fv": "",
+     "display": "開いている",
+     "part_type": "権威づけ",
+     "consumer": [
+      "美脚",
+      "くびれ"
+     ],
+     "unconfirmed": [],
+     "elements": [
+      "E02"
+     ],
+     "expressions": [
+      "X02"
+     ],
+     "heading": "有名女性誌でも多数掲載！",
+     "body": "MORE・JJ・CLASSY・ar ほか。美脚・くびれを作る話題の多機能加圧インナー",
+     "image_text": "",
+     "source": "画像",
+     "evidence": "グラマラスシリーズにおいて",
+     "note": "",
+     "themes": "C01／C07"
+    },
+    {
+     "no": 18,
+     "y": [
+      31500,
+      33150
+     ],
+     "fv": "",
+     "display": "開いている",
+     "part_type": "特長",
+     "consumer": [
+      "ヒップ",
+      "太もも"
+     ],
+     "unconfirmed": [
+      "補整"
+     ],
+     "elements": [
+      "E07"
+     ],
+     "expressions": [
+      "X07",
+      "X11"
+     ],
+     "heading": "女性のスタイル悩みに応えてしっかり補整してくれるから！",
+     "body": "ググっと持ち上げるヒップライン／引き締める／太ももラインをスラっと補整",
+     "image_text": "",
+     "source": "画像",
+     "evidence": "※着用中の着圧による補整作用によるものであり、持続的な補整作用を保証するものではありません",
+     "note": "",
+     "themes": "C03／C01"
+    },
+    {
+     "no": 19,
+     "y": [
+      33150,
+      34700
+     ],
+     "fv": "",
+     "display": "開いている",
+     "part_type": "キャッチコピー",
+     "consumer": [
+      "安全性（締め付け・使ってよいか）",
+      "サイズ・破れ"
+     ],
+     "unconfirmed": [
+      "動きやすさ"
+     ],
+     "elements": [
+      "E03"
+     ],
+     "expressions": [
+      "X04",
+      "X03"
+     ],
+     "heading": "しかし一方でこのようなお声も",
+     "body": "もっと丈夫に／着圧が強すぎて苦しいのは正直イヤ／普段使いでもっと動きやすく",
+     "image_text": "",
+     "source": "画像",
+     "evidence": "",
+     "note": "",
+     "themes": "S06"
+    },
+    {
+     "no": 20,
+     "y": [
+      34700,
+      36350
+     ],
+     "fv": "",
+     "display": "開いている",
+     "part_type": "キャッチコピー",
+     "consumer": [],
+     "unconfirmed": [
+      "快適さ",
+      "筋肉活動量"
+     ],
+     "elements": [
+      "E07"
+     ],
+     "expressions": [
+      "X11"
+     ],
+     "heading": "かつてない快適さを追求して スタイル補整機能をグレードアップ",
+     "body": "筋肉活動量もサポート",
+     "image_text": "",
+     "source": "画像",
+     "evidence": "※着用中の着圧による補整作用によるものであり、持続的な補整作用を保証するものではありません",
+     "note": "",
+     "themes": ""
+    },
+    {
+     "no": 21,
+     "y": [
+      36350,
+      37450
+     ],
+     "fv": "",
+     "display": "開いている",
+     "part_type": "機能一覧",
+     "consumer": [
+      "サイズ",
+      "cica",
+      "抗菌",
+      "防臭",
+      "吸水速乾",
+      "uvカット"
+     ],
+     "unconfirmed": [
+      "段階圧"
+     ],
+     "elements": [
+      "E06",
+      "E07"
+     ],
+     "expressions": [
+      "X01",
+      "X11"
+     ],
+     "heading": "POINT（8つ）",
+     "body": "股部分改良／足首までフィット／全4サイズ／黄金比設計の段階圧／CICA／抗菌防臭／吸水速乾／UVカット",
+     "image_text": "",
+     "source": "画像",
+     "evidence": "※着用中の着圧による補整作用によるものであり、持続的な補整作用を保証するものではありません",
+     "note": "",
+     "themes": "C05／S06／S05"
+    },
+    {
+     "no": 22,
+     "y": [
+      37550,
+      39500
+     ],
+     "fv": "",
+     "display": "開いている",
+     "part_type": "技術",
+     "consumer": [
+      "サイズ・破れ"
+     ],
+     "unconfirmed": [
+      "透け防止"
+     ],
+     "elements": [
+      "E06"
+     ],
+     "expressions": [
+      "X04",
+      "X06",
+      "X01"
+     ],
+     "heading": "股部分の設計を改良！",
+     "body": "股の摩擦で破れる声に対し、股部分を改良・内側の素材をブラックに統一・伸縮率1.5倍",
+     "image_text": "",
+     "source": "画像",
+     "evidence": "旧設計対比",
+     "note": "",
+     "themes": ""
+    },
+    {
+     "no": 23,
+     "y": [
+      39500,
+      40750
+     ],
+     "fv": "",
+     "display": "開いている",
+     "part_type": "技術",
+     "consumer": [],
+     "unconfirmed": [
+      "足首",
+      "フィット感"
+     ],
+     "elements": [
+      "E06"
+     ],
+     "expressions": [
+      "X04",
+      "X06"
+     ],
+     "heading": "足首にまでフィット感を追加！",
+     "body": "足首のたるみをなくし細く見せたい足首まで着圧",
+     "image_text": "",
+     "source": "画像",
+     "evidence": "",
+     "note": "",
+     "themes": "C01"
+    },
+    {
+     "no": 24,
+     "y": [
+      40750,
+      42150
+     ],
+     "fv": "",
+     "display": "開いている",
+     "part_type": "商品選択ガイド",
+     "consumer": [
+      "サイズ",
+      "プラスサイズ"
+     ],
+     "unconfirmed": [],
+     "elements": [
+      "E14"
+     ],
+     "expressions": [
+      "X04",
+      "X09"
+     ],
+     "heading": "新たに2サイズを追加！",
+     "body": "私の体型に合ったサイズがない声に対し、S-Mとプラスサイズを追加し4サイズ展開",
+     "image_text": "",
+     "source": "画像",
+     "evidence": "",
+     "note": "",
+     "themes": "C05"
+    },
+    {
+     "no": 25,
+     "y": [
+      42200,
+      43600
+     ],
+     "fv": "",
+     "display": "開いている",
+     "part_type": "技術",
+     "consumer": [
+      "hpa",
+      "お腹"
+     ],
+     "unconfirmed": [
+      "段階圧"
+     ],
+     "elements": [
+      "E06"
+     ],
+     "expressions": [
+      "X01",
+      "X04",
+      "X11"
+     ],
+     "heading": "部位に適した段階圧設計を採用！",
+     "body": "ウエスト4・お腹まわり13・太もも14・ふくらはぎ20・足首23hPa。お腹だけがキツい声に対応",
+     "image_text": "",
+     "source": "画像",
+     "evidence": "※着用中の着圧による補整作用によるものであり、持続的な補整作用を保証するものではありません",
+     "note": "",
+     "themes": "S06／C07"
+    },
+    {
+     "no": 26,
+     "y": [
+      43600,
+      44750
+     ],
+     "fv": "",
+     "display": "開いている",
+     "part_type": "成分",
+     "consumer": [
+      "cica",
+      "ツボクサ"
+     ],
+     "unconfirmed": [],
+     "elements": [
+      "E05"
+     ],
+     "expressions": [
+      "X08",
+      "X04",
+      "X11"
+     ],
+     "heading": "生地に美容成分CICAを配合！",
+     "body": "着圧以外にも同時にできたら…の声に。肌悩みの根源にアプローチ",
+     "image_text": "",
+     "source": "画像",
+     "evidence": "肌ざわり・着心地のこと",
+     "note": "",
+     "themes": ""
+    },
+    {
+     "no": 27,
+     "y": [
+      44800,
+      46300
+     ],
+     "fv": "",
+     "display": "開いている",
+     "part_type": "機能一覧",
+     "consumer": [
+      "抗菌",
+      "防臭",
+      "吸水速乾",
+      "uvカット"
+     ],
+     "unconfirmed": [],
+     "elements": [
+      "E07"
+     ],
+     "expressions": [
+      "X01"
+     ],
+     "heading": "汗やニオイ、紫外線にも徹底対策！",
+     "body": "抗菌防臭加工／吸水速乾素材／UVカット99.9%・UPF50+",
+     "image_text": "",
+     "source": "画像",
+     "evidence": "",
+     "note": "",
+     "themes": "S05"
+    },
+    {
+     "no": 28,
+     "y": [
+      46300,
+      48450
+     ],
+     "fv": "",
+     "display": "開いている",
+     "part_type": "技術",
+     "consumer": [
+      "くびれ",
+      "ぽっこり",
+      "お腹",
+      "骨盤",
+      "お尻",
+      "ハイウエスト"
+     ],
+     "unconfirmed": [
+      "特殊ダイヤデザイン"
+     ],
+     "elements": [
+      "E06",
+      "E07"
+     ],
+     "expressions": [
+      "X06",
+      "X11"
+     ],
+     "heading": "独自開発の設計が美シルエットに導く6つのアプローチ",
+     "body": "くびれを作る（特殊ダイヤデザイン）／ポッコリお腹をシェイプ（ハイウエスト）／骨盤をサポート（360度）／お尻を丸く整えシェイプアップ",
+     "image_text": "",
+     "source": "画像",
+     "evidence": "※着用中の着圧による補整作用によるものであり、持続的な補整作用を保証するものではありません",
+     "note": "",
+     "themes": "C07／C03"
+    },
+    {
+     "no": 29,
+     "y": [
+      48450,
+      49450
+     ],
+     "fv": "",
+     "display": "開いている",
+     "part_type": "技術",
+     "consumer": [
+      "ふくらはぎ",
+      "太もも"
+     ],
+     "unconfirmed": [
+      "テーピング加工"
+     ],
+     "elements": [
+      "E06"
+     ],
+     "expressions": [
+      "X06",
+      "X11"
+     ],
+     "heading": "独自設計のテーピング加工",
+     "body": "ふくらはぎ&太ももを引き締める",
+     "image_text": "",
+     "source": "画像",
+     "evidence": "※着用中の着圧による補整作用によるものであり、持続的な補整作用を保証するものではありません",
+     "note": "",
+     "themes": "C01"
+    },
+    {
+     "no": 30,
+     "y": [
+      49450,
+      50100
+     ],
+     "fv": "",
+     "display": "開いている",
+     "part_type": "特長",
+     "consumer": [
+      "ハイウエスト",
+      "お腹"
+     ],
+     "unconfirmed": [
+      "食べ過ぎ防止"
+     ],
+     "elements": [
+      "E07"
+     ],
+     "expressions": [
+      "X11"
+     ],
+     "heading": "ハイウエスト着圧だから",
+     "body": "お腹までしっかり着圧。ただ履くだけで無意識に食べ過ぎ防止をサポート",
+     "image_text": "",
+     "source": "画像",
+     "evidence": "感じ方には個人差・効果効能を保証しない",
+     "note": "「食べ過ぎ防止」は痩身に近い表現",
+     "themes": "C07／C04"
+    },
+    {
+     "no": 31,
+     "y": [
+      50100,
+      52000
+     ],
+     "fv": "",
+     "display": "開いている",
+     "part_type": "キャッチコピー",
+     "consumer": [
+      "くびれ",
+      "お腹",
+      "骨盤",
+      "お尻",
+      "太もも",
+      "ふくらはぎ"
+     ],
+     "unconfirmed": [
+      "補整"
+     ],
+     "elements": [
+      "E07"
+     ],
+     "expressions": [
+      "X06",
+      "X11"
+     ],
+     "heading": "6つの着圧設計が引き締めたいところをすべて補整して美しいスタイルに！",
+     "body": "くびれ・お腹・骨盤・お尻・太もも・ふくらはぎ",
+     "image_text": "",
+     "source": "画像",
+     "evidence": "※着用中の着圧による補整作用によるものであり、持続的な補整作用を保証するものではありません",
+     "note": "",
+     "themes": "C01／C03／C07"
+    },
+    {
+     "no": 32,
+     "y": [
+      52050,
+      54150
+     ],
+     "fv": "",
+     "display": "開いている",
+     "part_type": "技術",
+     "consumer": [
+      "下半身"
+     ],
+     "unconfirmed": [
+      "筋肉活動量",
+      "筋電位"
+     ],
+     "elements": [
+      "E06",
+      "E07"
+     ],
+     "expressions": [
+      "X02",
+      "X06",
+      "X04",
+      "X11"
+     ],
+     "heading": "ただ履くだけで筋肉活動量がアップ！",
+     "body": "脱いだら元の体型？の声に。すね（前脛骨筋）の筋電位84.1%UP・約1.8倍。筋肉量が少ないと下半身の血流が悪くなり下半身太りの原因に",
+     "image_text": "",
+     "source": "画像",
+     "evidence": "ユニチカガーメンテック調べ・3名・踏み台昇降運動",
+     "note": "3名の測定。「下半身太りの原因に」は商品の説明として効果に近い",
+     "themes": "C04／C03"
+    },
+    {
+     "no": 33,
+     "y": [
+      54150,
+      60650
+     ],
+     "fv": "",
+     "display": "開いている",
+     "part_type": "口コミ",
+     "consumer": [
+      "ダイエット",
+      "むくみ",
+      "ふくらはぎ",
+      "お腹"
+     ],
+     "unconfirmed": [],
+     "elements": [
+      "E03",
+      "E07"
+     ],
+     "expressions": [
+      "X03",
+      "X01",
+      "X06",
+      "X11"
+     ],
+     "heading": "どこまで変わる？！1.5ヶ月ダイエットプロジェクト",
+     "body": "3名の着用前後の写真。体重-2.9kg・ウエスト-5.8cm・太もも-3.7cmなど。むくみでパンパンだった脚がスッキリ・食べ過ぎ防止",
+     "image_text": "",
+     "source": "画像",
+     "evidence": "着用し適度な運動と適切な食事制限をした結果・個人の感想・2023/1/31〜3/14",
+     "note": "体重・サイズの減少値を掲載。痩身効果に読める",
+     "themes": "C04／C02"
+    },
+    {
+     "no": 34,
+     "y": [
+      60650,
+      62300
+     ],
+     "fv": "",
+     "display": "開いている",
+     "part_type": "使い方",
+     "consumer": [
+      "洗濯機"
+     ],
+     "unconfirmed": [],
+     "elements": [
+      "E13",
+      "E14"
+     ],
+     "expressions": [
+      "X09"
+     ],
+     "heading": "お手入れカンタン ネットに入れれば洗濯機で洗えます",
+     "body": "洗い替え用に、こまめに洗う派は3着以上・週末まとめて洗う派は5着以上がおすすめ",
+     "image_text": "",
+     "source": "画像",
+     "evidence": "",
+     "note": "",
+     "themes": ""
+    },
+    {
+     "no": 35,
+     "y": [
+      62300,
+      64650
+     ],
+     "fv": "",
+     "display": "開いている",
+     "part_type": "キャッチコピー",
+     "consumer": [],
+     "unconfirmed": [
+      "履き心地",
+      "着圧設計",
+      "快適性能"
+     ],
+     "elements": [
+      "E07"
+     ],
+     "expressions": [
+      "X01",
+      "X11"
+     ],
+     "heading": "“グラマラスパッツ”で、わたしはスタイルを変える",
+     "body": "オシャレを楽しみながら気軽に引き締め。6つの着圧設計×8つの快適性能",
+     "image_text": "",
+     "source": "画像",
+     "evidence": "※着用中の着圧による補整作用によるものであり、持続的な補整作用を保証するものではありません",
+     "note": "全画面の画像は65,000pxで切れ、以降（サイズ表・口コミ・注文）は本文のみ",
+     "themes": ""
+    }
+   ]
+  },
+  {
+   "id": "L02",
+   "brand": "レグエース",
+   "page": "レグエース LP",
+   "url": "https://precious-light-store.jp/shopping/lp.php?p=legace",
+   "page_type": "特設LP",
+   "shot": "captures/glamorous-pats/20261127/legace_lp.png",
+   "x_range": [
+    576,
+    1336
+   ],
+   "parts": [
+    {
+     "no": 1,
+     "y": [
+      0,
+      1380
+     ],
+     "fv": "○",
+     "display": "開いている",
+     "part_type": "メインビジュアル",
+     "consumer": [
+      "ダイエット",
+      "下半身",
+      "ウエスト",
+      "美脚"
+     ],
+     "unconfirmed": [
+      "日本製",
+      "フリーサイズ"
+     ],
+     "elements": [
+      "E07",
+      "E17"
+     ],
+     "expressions": [
+      "X06"
+     ],
+     "heading": "日本人の脚を細くするためのダイエット専用パンツ",
+     "body": "履くだけで実感できる美しい下半身メイク。最新ダイエットロングパンツ。下半身とウエスト周りを同時にスッキリ。日本製・フリーサイズ・外履き内履き兼用",
+     "image_text": "",
+     "source": "画像",
+     "evidence": "",
+     "note": "ダイエット専用・下半身痩せに読める",
+     "themes": "C04／C03／C01"
+    },
+    {
+     "no": 2,
+     "y": [
+      1380,
+      2050
+     ],
+     "fv": "一部",
+     "display": "開いている",
+     "part_type": "口コミ",
+     "consumer": [],
+     "unconfirmed": [],
+     "elements": [
+      "E03"
+     ],
+     "expressions": [
+      "X03"
+     ],
+     "heading": "SNSでも大人気！",
+     "body": "着用写真",
+     "image_text": "",
+     "source": "画像",
+     "evidence": "",
+     "note": "",
+     "themes": ""
+    },
+    {
+     "no": 3,
+     "y": [
+      2050,
+      2800
+     ],
+     "fv": "",
+     "display": "開いている",
+     "part_type": "キャッチコピー",
+     "consumer": [],
+     "unconfirmed": [
+      "パッケージ"
+     ],
+     "elements": [
+      "E16"
+     ],
+     "expressions": [],
+     "heading": "パッケージ変更のご案内",
+     "body": "原価高騰で箱からポリ袋に。本体の変更なし",
+     "image_text": "",
+     "source": "画像",
+     "evidence": "",
+     "note": "",
+     "themes": ""
+    },
+    {
+     "no": 4,
+     "y": [
+      2800,
+      4950
+     ],
+     "fv": "",
+     "display": "開いている",
+     "part_type": "商品・価格カード",
+     "consumer": [
+      "下半身",
+      "むくみ",
+      "価格"
+     ],
+     "unconfirmed": [],
+     "elements": [
+      "E09",
+      "E11",
+      "E14"
+     ],
+     "expressions": [
+      "X01",
+      "X10",
+      "X09"
+     ],
+     "heading": "ご注文はコチラから",
+     "body": "単品9,800円／2枚14,800円／3枚19,800円／5枚24,800円（税込・送料無料）。セットごとにおすすめの人（下半身太りが少し気になる・むくみ解消・セルライト解消・短期集中）",
+     "image_text": "",
+     "source": "画像",
+     "evidence": "",
+     "note": "",
+     "themes": "S01"
+    },
+    {
+     "no": 5,
+     "y": [
+      5000,
+      6100
+     ],
+     "fv": "",
+     "display": "開いている",
+     "part_type": "キャッチコピー",
+     "consumer": [
+      "ダイエット",
+      "下腹",
+      "骨盤",
+      "産後",
+      "お尻"
+     ],
+     "unconfirmed": [],
+     "elements": [
+      "E07"
+     ],
+     "expressions": [
+      "X04"
+     ],
+     "heading": "こんなお悩みありませんか？",
+     "body": "ダイエットしても失敗ばかり／脚を細くしたい／下腹をひっこめたい／骨盤を補正したい／出産してから体型が戻らない／お尻が垂れてきた",
+     "image_text": "",
+     "source": "画像",
+     "evidence": "",
+     "note": "",
+     "themes": "C04／C01／C07／C06／C03"
+    },
+    {
+     "no": 6,
+     "y": [
+      6100,
+      8650
+     ],
+     "fv": "",
+     "display": "開いている",
+     "part_type": "技術",
+     "consumer": [
+      "痩せ"
+     ],
+     "unconfirmed": [
+      "ドレナージュ",
+      "リンパ"
+     ],
+     "elements": [
+      "E06",
+      "E07"
+     ],
+     "expressions": [
+      "X02"
+     ],
+     "heading": "ドレナージュ効果で短期集中 極上の美脚ケア",
+     "body": "リンパドレナージュの説明。履くだけでドレナージュ効果を発揮するダイエットスパッツ",
+     "image_text": "",
+     "source": "画像",
+     "evidence": "",
+     "note": "「痩せやすいボディメイク」「ドレナージュ効果を発揮」",
+     "themes": "C01／C02"
+    },
+    {
+     "no": 7,
+     "y": [
+      8650,
+      11150
+     ],
+     "fv": "",
+     "display": "開いている",
+     "part_type": "技術",
+     "consumer": [
+      "お腹",
+      "骨盤",
+      "美脚",
+      "お尻",
+      "浮腫"
+     ],
+     "unconfirmed": [
+      "ゲルマニウム",
+      "脂肪燃焼",
+      "スリム立体裁断",
+      "小尻ポケット"
+     ],
+     "elements": [
+      "E05",
+      "E06",
+      "E07"
+     ],
+     "expressions": [
+      "X06"
+     ],
+     "heading": "日本人女性の体型に合わせて研究開発されたダイエットスパッツ！",
+     "body": "お腹周りダイエット（360度骨盤）／スリム立体裁断／高純度ゲルマニウムで脂肪燃焼をサポート／正しい姿勢／小尻ポケットで美尻・浮腫みを取る",
+     "image_text": "",
+     "source": "画像",
+     "evidence": "",
+     "note": "脂肪燃焼・浮腫みを取るは効果の表現",
+     "themes": "C07／C01／C03／C02"
+    },
+    {
+     "no": 8,
+     "y": [
+      11150,
+      12200
+     ],
+     "fv": "",
+     "display": "開いている",
+     "part_type": "特長",
+     "consumer": [
+      "外出"
+     ],
+     "unconfirmed": [
+      "重ね履き"
+     ],
+     "elements": [
+      "E08"
+     ],
+     "expressions": [],
+     "heading": "外出用の私服に合わせても違和感なく履ける",
+     "body": "ボトムに響きにくく重ね履きしてもむれない",
+     "image_text": "",
+     "source": "画像",
+     "evidence": "",
+     "note": "",
+     "themes": "S04"
+    },
+    {
+     "no": 9,
+     "y": [
+      12200,
+      12400
+     ],
+     "fv": "",
+     "display": "開いている",
+     "part_type": "使い方",
+     "consumer": [
+      "就寝"
+     ],
+     "unconfirmed": [],
+     "elements": [
+      "E13"
+     ],
+     "expressions": [],
+     "heading": "もちろん就寝時の着用もOK！",
+     "body": "",
+     "image_text": "",
+     "source": "画像",
+     "evidence": "",
+     "note": "",
+     "themes": "S03"
+    },
+    {
+     "no": 10,
+     "y": [
+      12400,
+      13500
+     ],
+     "fv": "",
+     "display": "開いている",
+     "part_type": "口コミ",
+     "consumer": [
+      "産後",
+      "ダイエット"
+     ],
+     "unconfirmed": [],
+     "elements": [
+      "E03"
+     ],
+     "expressions": [
+      "X03"
+     ],
+     "heading": "産後ダイエットに悩むママさんからも支持を獲得！",
+     "body": "難しいと言われている産後ダイエットにも効果てきめんの声多数",
+     "image_text": "",
+     "source": "画像",
+     "evidence": "",
+     "note": "効果を断定する表現",
+     "themes": "C06"
+    },
+    {
+     "no": 11,
+     "y": [
+      13500,
+      16000
+     ],
+     "fv": "",
+     "display": "開いている",
+     "part_type": "商品・価格カード",
+     "consumer": [
+      "価格"
+     ],
+     "unconfirmed": [],
+     "elements": [
+      "E09",
+      "E11"
+     ],
+     "expressions": [
+      "X01",
+      "X10"
+     ],
+     "heading": "結果にこだわるレグエーススパッツ まずはお試しください！",
+     "body": "価格（2回目）",
+     "image_text": "",
+     "source": "画像",
+     "evidence": "",
+     "note": "",
+     "themes": "S01"
+    },
+    {
+     "no": 12,
+     "y": [
+      16000,
+      18550
+     ],
+     "fv": "",
+     "display": "開いている",
+     "part_type": "特長",
+     "consumer": [
+      "むくみ",
+      "ふくらはぎ",
+      "お尻"
+     ],
+     "unconfirmed": [
+      "ドレナージュ",
+      "段階着圧",
+      "小尻ポケット"
+     ],
+     "elements": [
+      "E06",
+      "E07"
+     ],
+     "expressions": [
+      "X06"
+     ],
+     "heading": "なぜレグエーススパッツは人気なの？",
+     "body": "履くだけダイエット効果／立体裁断で下半身痩せ／段階着圧でむくみを取りふくらはぎを細く／小尻ポケットで美尻",
+     "image_text": "",
+     "source": "画像",
+     "evidence": "",
+     "note": "",
+     "themes": "C04／C01／C02／C03"
+    },
+    {
+     "no": 13,
+     "y": [
+      18550,
+      22550
+     ],
+     "fv": "",
+     "display": "開いている",
+     "part_type": "口コミ",
+     "consumer": [
+      "寝る",
+      "太もも",
+      "むくみ",
+      "立ち仕事"
+     ],
+     "unconfirmed": [
+      "セルライト"
+     ],
+     "elements": [
+      "E03"
+     ],
+     "expressions": [
+      "X03"
+     ],
+     "heading": "お客様のお声をご紹介します",
+     "body": "夜つけて寝るだけで太ももがほっそり／2週間程で太ももに隙間／立ち仕事のむくみ・セルライトが減った",
+     "image_text": "",
+     "source": "画像",
+     "evidence": "",
+     "note": "効果の口コミに注記なし",
+     "themes": "S03／C01／C02／C05"
+    },
+    {
+     "no": 14,
+     "y": [
+      22550,
+      24750
+     ],
+     "fv": "",
+     "display": "開いている",
+     "part_type": "商品・価格カード",
+     "consumer": [
+      "価格"
+     ],
+     "unconfirmed": [],
+     "elements": [
+      "E09",
+      "E11"
+     ],
+     "expressions": [
+      "X01",
+      "X10"
+     ],
+     "heading": "ご注文はコチラから",
+     "body": "価格（3回目）",
+     "image_text": "",
+     "source": "画像",
+     "evidence": "",
+     "note": "",
+     "themes": "S01"
+    },
+    {
+     "no": 15,
+     "y": [
+      24750,
+      28950
+     ],
+     "fv": "",
+     "display": "開いている",
+     "part_type": "よくある質問",
+     "consumer": [
+      "痩せる",
+      "サイズ",
+      "安全性（締め付け・使ってよいか）",
+      "就寝",
+      "妊娠中・産後に使えるか",
+      "産後"
+     ],
+     "unconfirmed": [
+      "日本製"
+     ],
+     "elements": [
+      "E19",
+      "E13",
+      "E17"
+     ],
+     "expressions": [],
+     "heading": "Q&A",
+     "body": "履くだけで痩せる？→下半身痩せ効果を発揮／サイズ→フリーサイズ／苦しくない／日本製／就寝時も可・日中+夜／初めは1日3時間から／妊娠中は控え産後は医師に相談",
+     "image_text": "",
+     "source": "両方",
+     "evidence": "",
+     "note": "「履くだけで下半身痩せ効果を発揮します」",
+     "themes": "C04／C05／S03／C06"
+    },
+    {
+     "no": 16,
+     "y": [
+      28950,
+      31319
+     ],
+     "fv": "",
+     "display": "開いている",
+     "part_type": "購入導線・フッター",
+     "consumer": [],
+     "unconfirmed": [],
+     "elements": [
+      "E18"
+     ],
+     "expressions": [],
+     "heading": "注文フォーム",
+     "body": "",
+     "image_text": "",
+     "source": "テキスト",
+     "evidence": "",
+     "note": "",
+     "themes": ""
+    }
+   ]
+  }
+ ],
+ "firecrawl_log": [
+  {
+   "stage": "2026-11-27の取得物を使う",
+   "tool": "firecrawl_scrape",
+   "formats": "markdown+screenshot",
+   "target": "L01",
+   "purpose": "仕様・メッセージ",
+   "result": "200",
+   "credits": 0
+  },
+  {
+   "stage": "2026-11-27の取得物を使う",
+   "tool": "firecrawl_scrape",
+   "formats": "markdown+screenshot",
+   "target": "L02（レグエース、11-27はL03）",
+   "purpose": "仕様・メッセージ",
+   "result": "200",
+   "credits": 0
+  },
+  {
+   "stage": "確かめ（2026-12-03）",
+   "tool": "WebFetch",
+   "formats": "本文の要約",
+   "target": "L02",
+   "purpose": "11-27の値が今も同じかの確認",
+   "result": "200",
+   "credits": 0
+  }
+ ]
+}
