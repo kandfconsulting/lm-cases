@@ -66,6 +66,32 @@ def outputs(case_dir):
     return rows
 
 
+def persona_cep(case_dir):
+    """最新のペルソナCEPから、ペルソナ・CEP・選び方のIDと名前を返す（数値は書かない）。"""
+    files = glob.glob(os.path.join(case_dir, "p2/ペルソナCEP_*.xlsx"))
+    if not files:
+        return None
+    try:
+        import openpyxl
+    except ImportError:
+        return None
+    latest = max(files, key=version_key)
+    wb = openpyxl.load_workbook(latest, read_only=True)
+    out = {}
+    for sheet, label, id_col, name_col in [("ペルソナ一覧", "ペルソナ", 0, 1),
+                                           ("CEP", "CEP", 0, 1),
+                                           ("選び方・手段の入口", "選び方・手段", 1, 2)]:
+        if sheet not in wb.sheetnames:
+            continue
+        items = []
+        for row in wb[sheet].iter_rows(min_row=2, values_only=True):
+            if row and row[id_col] and row[name_col]:
+                items.append(f"{row[id_col]} {row[name_col]}")
+        if items:
+            out[label] = items
+    return os.path.relpath(latest, case_dir), out
+
+
 def first_line(case_dir, label):
     """進捗.md の「- <label>：」の行を返す（なければ —）。"""
     p = os.path.join(case_dir, "進捗.md")
@@ -103,6 +129,11 @@ def main():
         L += ["| 工程 | 出力物 | 最新 | 版の数 |", "|---|---|---|---|"]
         for step, name, path, n in rows:
             L.append(f"| {step} | {name} | {path} | {n} |")
+        pc = persona_cep(d)
+        if pc and pc[1]:
+            L += ["", f"ペルソナ・CEP（{pc[0]} から）", ""]
+            for label, items in pc[1].items():
+                L.append(f"- **{label}**：" + "／".join(items))
     L.append("")
     with open(out, "w", encoding="utf-8") as f:
         f.write("\n".join(L))
