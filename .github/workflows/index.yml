@@ -1,0 +1,39 @@
+name: index
+
+# INDEX.md（案件ごとの出力物の索引）を main への push のたびに作り直す。
+
+on:
+  push:
+    branches: [main]
+    paths: ["cases/**", "tools/build_index.py"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lm-cases-index
+  cancel-in-progress: false
+
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 tools/build_index.py
+      - name: 変わっていたらコミット
+        run: |
+          if [ -n "$(git status --porcelain INDEX.md)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add INDEX.md
+            git commit -m "索引（INDEX.md）を作り直した"
+            git pull --rebase
+            git push
+          fi

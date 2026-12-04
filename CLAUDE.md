@@ -23,6 +23,11 @@ ListeningMindの基本フロー（共通のプロセス1〜4と、その先の�
 | LINE・遷移マップ | lm-line-planner（遷移マップ。lm_kit の channel/line/line_map.py、2026.11.30s 以降。手順は channel/line/docs/遷移マップ.md。後段とは別の会話） | 必須：ch/line/LINE後段_*.xlsx（これだけを読む。前段の .json・選択TSV・conf は読まない）。あると使う：前に図にした後段の xlsx（--prev で変更を表示） | ch/line/遷移マップ_*.html（アーティファクト。設計シートは直さない）（仕様は lm_kit/docs/07_line_遷移マップ_仕様.md） |
 | 検索広告・後段（新規アカウント） | lm-sem-planner（後段） | 必須：ch/sem/SEM前段_*.xlsx | ch/sem/SEM後段_*.xlsx・ch/sem/upload/（仕様は lm_kit/docs/07_sem_後段_仕様.md） |
 
+## 索引
+- INDEX.md：案件ごとに、工程の出力物（基本DB・ペルソナCEP・共通ブリーフ・事業者側DB・照合・施策機会DB・戦略判断・検索広告・LINE）の最新の版と、dictionary-jp・lp-captures の案件名の対応を並べる。main への push のたびに GitHub Actions が `tools/build_index.py` で作り直す（手で直さない）。
+- 別の案件の出力物を参照するときは、INDEX.md で場所を確かめてから、そのファイルだけを読む。正本・状態は 進捗.md を見る。
+- 新しい出力物の種類を足したら、`tools/build_index.py` の OUTPUTS に1行足す。
+
 ## フォルダ
 ```
 cases/<案件>/
