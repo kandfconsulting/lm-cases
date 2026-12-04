@@ -41,6 +41,9 @@ DICT_PROJECT = {
     "iore-gpu-server-x": "eole-gpu",
     "jobpal-high-income": None,
 }
+# 索引に載せない案件（試作など）
+SKIP = {"iore-gpu-server-x"}
+
 CAPTURES = {
     "lepeel-mametetsu": "mametetsu",
     "iore-gpu-server-x": "iore-gpu-server",
@@ -106,7 +109,7 @@ def first_line(case_dir, label):
 
 def main():
     out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "INDEX.md")
-    cases = sorted(d for d in glob.glob(os.path.join(ROOT, "cases", "*")) if os.path.isdir(d))
+    cases = sorted(d for d in glob.glob(os.path.join(ROOT, "cases", "*")) if os.path.isdir(d) and os.path.basename(d) not in SKIP)
     today = datetime.date.today().isoformat()
     L = [f"# lm-cases 索引（{today} 更新）", "",
          "案件ごとの工程の出力物の、最新の版だけを並べた一覧です。`python3 tools/build_index.py` で作り直します。手で直さないでください。", "",

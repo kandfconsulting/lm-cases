@@ -11,7 +11,6 @@
 |---|---|---|---|
 | glamorous-pats | 着圧レギンス（dictionary-jp：compression-leggings） | glamorous-pats | glamorous-pats |
 | iore-gpu-server | GPUサーバー投資・即時償却の節税商品（法人向け） | eole-gpu | iore-gpu-server |
-| iore-gpu-server-x | GPUサーバー投資・即時償却の節税商品（法人向け） | eole-gpu | iore-gpu-server |
 | jobpal-high-income | 製造派遣・期間工の求人（全国） | — | — |
 | lepeel-mametetsu | 鉄分サプリ | lepeel-mamatetsu | mametetsu |
 
@@ -60,20 +59,6 @@
 | LINE | 遷移図 | ch/line/遷移図_イオレGPUサーバー_20261202.html | 1 |
 | LINE | 後段 | ch/line/LINE後段_イオレGPUサーバー_20261202b.xlsx | 2 |
 | LINE | 遷移マップ | ch/line/遷移マップ_イオレGPUサーバー_20261202.html | 1 |
-
-ペルソナ・CEP（p2/ペルソナCEP_イオレGPUサーバー_20261202.xlsx から）
-
-- **ペルソナ**：P1 節税の手段を探す経営者／P2 設備を経費にしたい個人事業主／P3 優遇税制を調べる中小企業の経営者／P4 会社の余剰資金を運用したい一人社長／P5 役員報酬も含めて節税したい社長／P6 法人の資金運用を担う医療法人・公益法人の担当者
-- **CEP**：C01 節税の手段を探す（全般）／C02 中小企業／C03 その他の悩み／C04 一人社長・マイクロ法人／C05 個人事業主／C06 医療法人・公益法人など
-- **選び方・手段**：S01 カテゴリ全般／S02 資産運用・投資／S03 GPU・AIデータセンター／S04 リース／S05 優遇税制（経営強化税制・投資促進税制など）／S06 即時償却／S07 申請・手続き／S08 その他の選び方
-
-## iore-gpu-server-x
-
-| 工程 | 出力物 | 最新 | 版の数 |
-|---|---|---|---|
-| プロセス1 | 基本DB | p1/基本データベース_イオレGPUサーバー_20261202d.xlsx | 4 |
-| プロセス2 | ペルソナCEP | p2/ペルソナCEP_イオレGPUサーバー_20261202.xlsx | 1 |
-| プロセス3 | 事業者側DB | p3/事業者側DB_イオレGPUサーバー_20261202.xlsx | 1 |
 
 ペルソナ・CEP（p2/ペルソナCEP_イオレGPUサーバー_20261202.xlsx から）
 
